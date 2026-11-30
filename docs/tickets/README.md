@@ -99,7 +99,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P3-11](P3-11.md)   | Load/Store Backup (USB)                                        | L    | done   |
 | [P3-12](P3-12.md)   | FW-Update                                                      | L    | done   |
 | [P3-13](P3-13.md)   | User modified Parameters                                       | S    | done   |
-| [P3-14](P3-14.md)   | Create New User                                                | L    | todo   |
+| [P3-14](P3-14.md)   | Create New User                                                | L    | done   |
 | [P3-15](P3-15.md)   | User Settings list                                             | S    | todo   |
 | [P3-16a](P3-16a.md) | User Management, L1/L2 face                                    | M    | todo   |
 | [P3-16b](P3-16b.md) | User Management, L3 face                                       | L    | todo   |

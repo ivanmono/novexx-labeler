@@ -55,3 +55,44 @@ describe('text and IP', () => {
     expect(validateText({ max: 5 }, 'abcdef')).toEqual({ ok: false, error: 'max' });
   });
 });
+
+import { passwordPolicy, checkPassword, validateUserName } from '../../src/core/validate.js';
+import { grantableLevels } from '../../src/ui/screens/users/CreateUser.js';
+
+describe('users (P3-14)', () => {
+  const policy = passwordPolicy((id) => ({ 621: 6, 622: true, 623: true, 624: true, 625: true })[id]);
+
+  it('password rules follow User Settings 621-625', () => {
+    const r = checkPassword('abc', policy);
+    expect(r.ok).toBe(false);
+    expect(r.rules.map((x) => [x.key, x.ok])).toEqual([
+      ['length', false],
+      ['small', true],
+      ['capital', false],
+      ['number', false],
+      ['symbol', false],
+    ]);
+    expect(checkPassword('abC1!x', policy).ok).toBe(true);
+    expect(checkPassword('Äbc1!x', policy).ok).toBe(true); // umlauts count as letters
+    const loose = passwordPolicy((id) => ({ 621: 4 })[id]);
+    expect(checkPassword('1234', loose).rules.map((x) => x.key)).toEqual(['length']);
+    expect(checkPassword('1234', loose).ok).toBe(true);
+  });
+
+  it('user names: length, characters, unique (case-insensitive, disabled ones included)', () => {
+    const users = [{ name: 'm.mustermann' }, { name: 'old.account', enabled: false }];
+    expect(validateUserName('', users)).toBe('empty');
+    expect(validateUserName('ab', users)).toBe('short');
+    expect(validateUserName('a'.repeat(25), users)).toBe('long');
+    expect(validateUserName('j smith', users)).toBe('chars');
+    expect(validateUserName('M.Mustermann', users)).toBe('duplicate');
+    expect(validateUserName('Old.Account', users)).toBe('duplicate');
+    expect(validateUserName('j.smith', users)).toBe('');
+  });
+
+  it('a creator hands out up to their own level, never above L3', () => {
+    expect(grantableLevels(3)).toEqual([1, 2, 3]);
+    expect(grantableLevels(4)).toEqual([1, 2, 3]);
+    expect(grantableLevels(2)).toEqual([1, 2]);
+  });
+});

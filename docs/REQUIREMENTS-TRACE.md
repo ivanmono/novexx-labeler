@@ -39,7 +39,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §8.10 FW-Update | Versions side by side; own progress view; success/restart/failure/invalid signature; downgrade allowed; L3 | P3-12 | e2e update | done 2026-11-10 |
 | §8.11 Reporting QR | Scannable from 30 cm; text; regenerated; configurable URL template; L1 | P3-19 | e2e | todo |
 | §8.12 Search | From 2 chars; name, path, value; empty / no-match / too-many; back to results; filtered by level | P3-20 | e2e search | todo |
-| §8.13 Create New User | Five fields; masked password with policy feedback (618-627); Save gated; duplicate inline; L3 | P3-14 | validate.test, e2e | todo |
+| §8.13 Create New User | Five fields; masked password with policy feedback (618-627); Save gated; duplicate inline; L3 | P3-14 | validate.test, e2e | done 2026-11-30 |
 | §8.14 User Management | Two faces; temp language reset; disable own role confirmed; users disabled never deleted; black/white lists | P3-16a, P3-16b | e2e at L1/L2/L3 | todo |
 | §8.15 Secure Code | Explanation first; two paths; L4 open until hh:mm on screen and status bar; generate confirmed; device-only; audit entries | P3-17, P1-04, P1-08, P3-08 | e2e secure code | todo |
 | §8.16 Setup wizard | First start and from Service; forced password step; progress %; skips in summary; L3 | P3-21 | e2e wizard | todo |
@@ -111,7 +111,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | reportingqr | Reporting QR | mask qr | P3-19 | todo |
 | search | Search Field | mask search | P3-20 | todo |
 | usermgmt | Users and Authentication | menu | P2-02 | todo |
-| createuser | Create New User | mask form | P3-14 | todo |
+| createuser | Create New User | mask form | P3-14 | done 2026-11-30 |
 | usersettings | User Settings | list (11) | P3-15 | todo |
 | usermanage | User Management | mask usermgmt | P3-16a, P3-16b | todo |
 | securecode | Secure Code | mask qr | P3-17 | todo |

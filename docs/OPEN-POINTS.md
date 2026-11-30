@@ -80,3 +80,6 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 58 | docx §8.9 also names internal storage as a target; the masks entry only USB | USB only; internal storage would add a storage switch above the path bar | P3-11 | open |
 | 59 | FW-Update while the machine runs: docx §8.10 says the update stops the machine; refuse instead? | Refused with a toast while running (as Load backup); the confirmation says the machine stops and restarts. PID to confirm | P3-12 | open |
 | 60 | Firmware file naming and how the HMI reads an image's version and signature state before installing | Version from the name (`_v0.02`); the signature is checked as the first install phase. PID to define | P3-12 | open |
+| 61 | Passwords must be stored as a hash (CRA); the prototype keeps dummy plain text | State it in the spec; the prototype says so in users.json and CreateUser.js | P3-14 | open |
+| 62 | Forced password change at first login (618 User_PW_Change_first_login): what does the flow look like? | New accounts carry `mustChangePassword` from 618; the login flow does not ask yet | P3-14, P3-16a | open |
+| 63 | Maximum number of users; user-name rules | No limit; names 3–24 of letters, digits, . _ -, unique incl. disabled accounts | P3-14 | open |

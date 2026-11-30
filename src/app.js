@@ -131,7 +131,17 @@ export async function boot(root, { skipBoot = false } = {}) {
     go: (route) => router.go(route),
     goScreen: (id) => router.go(toScreenRoute(id)),
     // an open editor page / sheet is closed first (DT-28): nav back leaves the editor, not the screen
-    back: () => (ctx.busy ? ctx.shell.toast.reject(ctx.busy) : ctx.shell.sheet.isOpen ? ctx.shell.sheet.close() : router.back('home')),
+    back: () => (ctx.busy ? ctx.shell.toast.reject(ctx.busy) : ctx.shell.sheet.isOpen ? ctx.shell.sheet.close() : ctx.leave(() => router.back('home'))),
+    /** Set by a screen holding an unsaved entry (Create User): async () => true to leave. back / menu / user ask it first. */
+    leaveGuard: null,
+    leave(go) {
+      if (!ctx.leaveGuard) return go();
+      ctx.leaveGuard().then((ok) => {
+        if (!ok) return;
+        ctx.leaveGuard = null;
+        go();
+      });
+    },
     /** Set while a long operation must not be left (backup, firmware): back / menu / home refuse with this text. */
     busy: null,
     /** Restart the machine (FW-Update): back to the start-up screen and through the boot; the session ends. */
@@ -151,11 +161,11 @@ export async function boot(root, { skipBoot = false } = {}) {
         router.go('login');
         return;
       }
-      router.go(toScreenRoute('root'));
+      ctx.leave(() => router.go(toScreenRoute('root')));
     },
     openUser() {
       if (ctx.busy) return ctx.shell.toast.reject(ctx.busy);
-      router.go(ctx.level === 0 ? 'login' : 'user');
+      ctx.leave(() => router.go(ctx.level === 0 ? 'login' : 'user'));
     },
     canOpen: (node) => canOpenNode(node, ctx.level, paramsById),
     // the favourites slice is a plain array: `store.set` merges patches, so it is replaced whole

@@ -91,3 +91,52 @@ export function validateDate(param, { d, m, y }) {
   if (max && key({ d, m, y }) > key(max)) return { ok: false, error: 'max' };
   return { ok: true, value: formatDate({ d, m, y }) };
 }
+
+// ---- users (docx §8.13, plan P3-14) -----------------------------------------------------------
+
+/** Password policy from User Settings (ParamID 621-625). */
+export function passwordPolicy(getParam) {
+  return {
+    minLength: Math.max(1, Number(getParam(621) ?? 6)),
+    small: !!getParam(622),
+    capital: !!getParam(623),
+    symbol: !!getParam(624),
+    number: !!getParam(625),
+  };
+}
+
+/** Longest password the field takes. */
+export const PASSWORD_MAX = 32;
+
+/**
+ * Every rule of the policy with whether `pw` meets it, in display order (only the rules that are
+ * switched on; the length rule always).
+ * @returns {{ ok:boolean, rules:{ key:'length'|'small'|'capital'|'number'|'symbol', ok:boolean, n?:number }[] }}
+ */
+export function checkPassword(pw, policy) {
+  const s = String(pw ?? '');
+  const rules = [{ key: 'length', n: policy.minLength, ok: s.length >= policy.minLength }];
+  if (policy.small) rules.push({ key: 'small', ok: /\p{Ll}/u.test(s) });
+  if (policy.capital) rules.push({ key: 'capital', ok: /\p{Lu}/u.test(s) });
+  if (policy.number) rules.push({ key: 'number', ok: /\p{N}/u.test(s) });
+  if (policy.symbol) rules.push({ key: 'symbol', ok: /[^\p{L}\p{N}\s]/u.test(s) });
+  return { ok: rules.every((r) => r.ok), rules };
+}
+
+export const USERNAME_MIN = 3;
+export const USERNAME_MAX = 24;
+
+/**
+ * User name: 3-24 characters of letters, digits and . _ - (like "m.mustermann"), unique among all
+ * accounts including disabled ones (they stay in the audit trail, docx §8.14), case-insensitive.
+ * @returns {''|'empty'|'short'|'long'|'chars'|'duplicate'}
+ */
+export function validateUserName(name, users = []) {
+  const s = String(name ?? '').trim();
+  if (!s) return 'empty';
+  if (s.length < USERNAME_MIN) return 'short';
+  if (s.length > USERNAME_MAX) return 'long';
+  if (!/^[\p{L}\p{N}._-]+$/u.test(s)) return 'chars';
+  if (users.some((u) => String(u.name).toLowerCase() === s.toLowerCase())) return 'duplicate';
+  return '';
+}

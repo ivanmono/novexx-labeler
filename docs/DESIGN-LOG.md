@@ -675,3 +675,15 @@ Source: menu tree `usermodified` (diagram note: "list of user modified parameter
 Change: the Favourites card per parameter (screen it lives on, name, ParamID, value with the changed dot) with "default <value>" in faint caption under the value, so the difference reads without opening anything; a one-line count above the list. Tapping edits in place; a row that is back at its default leaves.
 Where: `src/ui/screens/service/UserModified.js`, `components/ParamRow.js` (`defaultText`), `screens/ParamListScreen.js`
 Status: both (Figma: special-screens frame; ParamRow has no card variant yet)
+
+## DT-70 · Create New User (2026-11-30, P3-14)
+
+Source: docx §8.13
+Change:
+- One form, keyboard on demand: tapping name or password unfolds the keyboard under that field and folds the rest (as Reporting, DT-66).
+- Password rules as live chips under the field: grey (not yet), green with a bold check (met), red after a blocked Save; only the rules switched on in User Settings appear.
+- Level, auto log-off and language as choice chips (brand fill = chosen), 68 px high; levels above the creator's are not offered at all.
+- The primary "Create user" carries the bold check (DT-65) and stays dimmed until valid; a tap on it then explains instead of doing nothing.
+- Leaving with an entry asks "Discard the new user?" (Discard / Keep editing), also from back, menu and user.
+Where: `src/ui/screens/users/CreateUser.js`, `src/core/validate.js`, `src/app.js` (`leaveGuard`)
+Status: code (Figma deferred)
