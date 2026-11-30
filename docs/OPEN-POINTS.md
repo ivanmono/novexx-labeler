@@ -39,7 +39,7 @@ Sources: docx = Frontend_Design_Requirements_Labeller_HMI_v1.6; Excel = Paramete
 | 24 | Rewinder screen only for the D-Series, enabled via crypto chip | drawio note | Tile hidden unless seed/machine.json says D-Series; placeholder content | P2-01 | open |
 | 25 | Bus and Network card: dynamic tile name "comes later" | drawio note | Disabled placeholder tile; name from the detected card in the seed | P2-01 | open |
 | 26 | Text resources: many parameters have no TextResID, and chrome texts have no ID range yet | docx §11; Excel column TextResID 1 | Keys tr<N> where present, param.<id> / opt.<id> otherwise; chrome keys free-form | P1-05, P4-03 | open |
-| 27 | Setup wizard parameter list and order | docx §8.16, §11 | 5-20 dummy parameters over several steps | P3-21 | open |
+| 27 | Setup wizard parameter list and order | docx §8.16, §11 | 5-20 dummy parameters over several steps | P3-21 | open — dummy list of 14 in src/core/wizard.js (2026-11-30) |
 | 28 | Help texts in every language | docx §7.1, §11 | Placeholders with real lengths (40 / 600 characters) | P2-11 | open |
 | 29 | Login UI, auto log-off time per user: unit and default | docx §8.13 | Minutes, default 10 | P1-13, P3-14 | open |
 | 30 | IO count and pin assignment per machine type | docx §8.5 | Seed with one MIO card group and one "further IO" group | P3-06 | open |
@@ -93,3 +93,4 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 71 | The QR code needs a scan test on the real panel (size, contrast, distance ~30 cm) | Own encoder, version picked by length (the request link is version 6, 41 modules, 248 px) | P3-17, P3-19 | open |
 | 72 | Reporting QR with no serial number set (docx §8.11 open) | No code; a note says which field is missing | P3-19 | open |
 | 73 | Search: over English names only or translated ones too; offer recently used parameters before typing? (docx §8.12 open) | Both languages indexed; nothing before typing; many TextResID labels still lack German text, so the HMI shows English names in German | P3-20, P4-03 | open |
+| 74 | Setup wizard: which account the password step resets at the first start (the delivery L3 account?) and whether re-running it from Service must reset the password again | First start: the first enabled L3 account; from Service: the logged-in L3 account, password step again | P3-21 | open |

@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 import { open } from './helpers.js';
 
 test.describe('shell', () => {
-  test('start-up screen has no bars, progresses, then lands on home', async ({ page }, testInfo) => {
+  test('start-up screen has no bars, progresses, then lands on the setup wizard (first start, P3-21)', async ({ page }, testInfo) => {
     await page.goto('/#/');
     await page.waitForFunction(() => window.__hmi?.ctx);
     await expect(page.locator('.hmi')).toHaveAttribute('data-bars', 'off');
     await expect(page.locator('[data-startup] [data-bar]')).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`startup-${testInfo.project.name}.png`) });
     await expect(page.locator('.hmi')).toHaveAttribute('data-bars', 'on', { timeout: 15_000 });
-    await expect(page.locator('[data-home]')).toBeVisible();
+    await expect(page.locator('[data-wizard="password"]')).toBeVisible();
   });
 
   test('status bar follows machine state; nav badge follows level', async ({ page }, testInfo) => {

@@ -745,3 +745,15 @@ Change:
 - The found row flashes once in the brand tint on its own screen, scrolled into the middle.
 Where: `src/ui/screens/help/Search.js`, `src/core/search.js`, `ParamListScreen.js`, `components.css` (hmi-found)
 Status: code (Figma deferred)
+
+## DT-77 · Setup wizard (2026-11-30, P3-21)
+
+Source: docx §8.16
+Change:
+- Every step: "Step n of 5" with the percentage in Ioskeley and a progress bar on top; the step title (title size) and what it is for; required entries named in warning ink.
+- Navigation as three equal buttons: "‹ Back", "Skip" (only when nothing is required), "Next ›" (arrow after the label); Finish with the bold check on the summary.
+- The parameters are the normal parameter rows with their normal editors (a frame, not a second editor).
+- Summary: one card per step with a status chip (Done / Skipped / Open) and per parameter Changed (old → new) / Confirmed / Skipped.
+- Landscape: the step text on the left (42 %), the rows on the right; the password step drops the progress header so the keyboard fits.
+Where: `src/ui/screens/wizard/SetupWizard.js`, `src/core/wizard.js`, `src/app.js`
+Status: code (Figma deferred)

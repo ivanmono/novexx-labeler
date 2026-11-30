@@ -36,6 +36,10 @@ export async function boot(root, { skipBoot = false } = {}) {
   const settingsNode = treeJson.children.find((n) => n.id === 'settings');
   if (settingsNode && !settingsNode.children.some((n) => n.id === 'favourites'))
     settingsNode.children.unshift({ id: 'favourites', title: 'Favourites', subtitle: null, icon: 'listeye', kind: 'favourites', branch: 'settings', depth: 2, parent: 'settings', path: ['Main Menu', 'Settings', 'Favourites'], children: [] });
+  // Setup wizard (docx §8.16, P3-21): not in the diagram; runs at the first start and from Service
+  const serviceNode = treeJson.children?.find((n) => n.id === 'service');
+  if (serviceNode && !serviceNode.children.some((n) => n.id === 'wizard'))
+    serviceNode.children.push({ id: 'wizard', title: 'Setup wizard', subtitle: null, icon: 'start', kind: 'mask', mask: 'wizard', branch: 'service', depth: 2, parent: 'service', path: ['Main Menu', 'Service', 'Setup wizard'], accessRead: 3, accessAction: 3, children: [] });
   const nodesById = new Map();
   (function walk(n) {
     nodesById.set(n.id, n);
@@ -323,7 +327,8 @@ export async function boot(root, { skipBoot = false } = {}) {
   if (!store.get('machine').booted) {
     router.replace('startup');
     sim.boot().then((ok) => {
-      if (ok) router.replace('home');
+      // the very first start of a machine opens the setup wizard (docx §8.16)
+      if (ok) router.replace(store.get('settings').firstStartDone ? 'home' : toScreenRoute('wizard'));
     });
   }
   return { ctx, api, stop: () => { sim.stop(); stopAutoSave(); ctx.shell.unmount(); } };

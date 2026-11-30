@@ -42,7 +42,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §8.13 Create New User | Five fields; masked password with policy feedback (618-627); Save gated; duplicate inline; L3 | P3-14 | validate.test, e2e | done 2026-11-30 |
 | §8.14 User Management | Two faces; temp language reset; disable own role confirmed; users disabled never deleted; black/white lists | P3-16a, P3-16b | e2e at L1/L2/L3 | done 2026-11-30 |
 | §8.15 Secure Code | Explanation first; two paths; L4 open until hh:mm on screen and status bar; generate confirmed; device-only; audit entries | P3-17, P1-04, P1-08, P3-08 | e2e secure code | done 2026-11-30 |
-| §8.16 Setup wizard | First start and from Service; forced password step; progress %; skips in summary; L3 | P3-21 | e2e wizard | todo |
+| §8.16 Setup wizard | First start and from Service; forced password step; progress %; skips in summary; L3 | P3-21 | e2e wizard | done 2026-11-30 |
 | §8.17 Start-up screen | Logo, device name, continuous progress, still-starting and failed states, machine type + FW line, every orientation | P1-11 | e2e boot | todo |
 | §9 Icons | Outline, single colour, recolourable per state and theme; Mono's icons take precedence | P0-04 | data:validate, styleguide | done |
 | §9.1 Icon list | 67 names mapped to screens | P0-04, P0-02 | data:validate | done |
@@ -126,5 +126,5 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | Login | §4.1 | P1-13 | todo |
 | Stand-by | §5.4, param 613 | P1-16 | todo |
 | Favourites | §6.2 | P2-12 | todo |
-| Setup wizard | §8.16 | P3-21 | todo |
+| Setup wizard | §8.16 | P3-21 | done 2026-11-30 |
 | Styleguide / dev panel (not a product screen) | plan | P1-10b, P1-14 | in progress |
