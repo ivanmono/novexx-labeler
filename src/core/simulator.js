@@ -284,6 +284,22 @@ export function createSimulator(store, { machine, now = () => Date.now(), interv
       setM({ io });
     },
     /**
+     * Teaching (801 sensor, 802 label length; P2-10): the machine feeds a few labels, so it must
+     * not run. 801 learns the gap sensor's switching point; 802 measures the label on the web.
+     * Returns { ok, reason? , gapMm? , lengthMm? }.
+     */
+    teach(pid) {
+      const cur = m();
+      if (cur.state === 'run') return { ok: false, reason: 'running' };
+      if (cur.errors?.length) return { ok: false, reason: 'alarm' };
+      if (pid === 801) return { ok: true, gapMm: Math.round((3 + Math.random() * 0.4) * 10) / 10 };
+      if (pid === 802) {
+        const real = machine?.label?.lengthMm ?? 82.4;
+        return { ok: true, lengthMm: Math.round((real + (Math.random() - 0.5) * 0.2) * 10) / 10 };
+      }
+      return { ok: false, reason: 'unknown' };
+    },
+    /**
      * Applicator test buttons (P3-07): 803–806 switch an actuator on or off; 807 runs a full test cycle
      * and writes its four times (722–725, ms); 808 runs the next step of the cycle and writes that
      * step's time. Returns { ok, on? , step? }.

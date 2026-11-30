@@ -757,3 +757,10 @@ Change:
 - Landscape: the step text on the left (42 %), the rows on the right; the password step drops the progress header so the keyboard fits.
 Where: `src/ui/screens/wizard/SetupWizard.js`, `src/core/wizard.js`, `src/app.js`
 Status: code (Figma deferred)
+
+## DT-78 · Teaching actions confirm and report (2026-11-30, P2-10)
+
+Source: chat — add confirmation and simulated behaviour for 801 / 802
+Change: Sensor Teaching and Teach Label Length ask first with what they do ("feeds a few labels … keep hands clear"; 802 also says the result replaces Label Length), keep the action pill pressed while asking (DT-47), refuse while running or in alarm, and report the result in the toast ("Sensor taught · gap 3.2 mm", "Label length taught · 82.4 mm").
+Where: `src/ui/screens/ParamListScreen.js`, `src/core/simulator.js` (`teach`)
+Status: code

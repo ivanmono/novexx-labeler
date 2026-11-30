@@ -120,3 +120,21 @@ describe('encoder signal and speed test abort (P3-05)', () => {
     expect(store.get('machine').speedTest.result.nextLabelMs).toBeNull();
   });
 });
+
+describe('teaching (801 / 802, P2-10)', () => {
+  it('teaches the sensor and measures the label only while stopped and without an alarm', () => {
+    const { sim } = setup();
+    const s = sim.teach(801);
+    expect(s.ok).toBe(true);
+    expect(s.gapMm).toBeGreaterThanOrEqual(3);
+    const l = sim.teach(802);
+    expect(l.ok).toBe(true);
+    expect(l.lengthMm).toBeGreaterThan(82.2);
+    expect(l.lengthMm).toBeLessThan(82.6);
+    sim.command('Run');
+    expect(sim.teach(802)).toEqual({ ok: false, reason: 'running' });
+    sim.command('Pause');
+    sim.injectError('E-114');
+    expect(sim.teach(801)).toEqual({ ok: false, reason: 'alarm' });
+  });
+});

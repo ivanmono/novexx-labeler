@@ -11,6 +11,7 @@ import { renderGroupHeader } from '../components/GroupHeader.js';
 import { canReadParam, canWriteParam, writeLevel } from '../../core/access.js';
 import { parseCondition, evalCondition, conditionRefs } from '../../core/conditions.js';
 import { formatParamValue, paramLabel } from '../format.js';
+import { fmtNumber } from '../../core/i18n.js';
 import { openEditor } from '../editors.js';
 import { openHelp } from '../components/HelpModal.js';
 import { esc, onAction } from '../html.js';
@@ -94,8 +95,10 @@ export function conditionIds(node, param) {
 
 /** Simulator commands behind the runtime action parameters (docx §7.2 Action). */
 const COMMANDS = { Run: 'Run', Pause: 'Pause', Online: 'Online', Offline: 'Offline' };
-/** Actions that move the machine confirm first (P2-10): start trigger, run, manual feed, tests. */
-const CONFIRM_ACTIONS = new Set([2, 6, 7, 800, 803, 804, 805, 806, 807, 808]);
+/** Actions that move the machine confirm first (P2-10): start trigger, run, manual feed, tests, teaching. */
+const CONFIRM_ACTIONS = new Set([2, 6, 7, 800, 801, 802, 803, 804, 805, 806, 807, 808]);
+/** Teaching feeds labels: only with the machine stopped. */
+const TEACH_ACTIONS = new Set([801, 802]);
 
 export function render(ctx, { arg }, nodeOverride = null) {
   const node = nodeOverride ?? ctx.node(arg);
@@ -200,11 +203,27 @@ export function render(ctx, { arg }, nodeOverride = null) {
             btn.dataset.armed = 'true';
             const go = await confirmAction(ctx, {
               title: paramLabel(ctx, p),
-              text: ctx.t('action.confirmMove'),
+              text: ctx.t(TEACH_ACTIONS.has(p.id) ? `action.teach.${p.id}` : 'action.confirmMove'),
               okLabel: ctx.t('action.start'),
+              whenStopped: TEACH_ACTIONS.has(p.id),
             });
             delete btn.dataset.armed;
             if (!go) return;
+          }
+          if (TEACH_ACTIONS.has(p.id)) {
+            const r = ctx.sim.teach(p.id);
+            if (!r.ok) return ctx.toast.reject(ctx.t(`action.teachRefused.${r.reason}`));
+            if (p.id === 801) {
+              ctx.log('test', `Sensor taught: gap ${r.gapMm} mm`);
+              return ctx.toast.ok(ctx.t('action.taught.801', { gap: fmtNumber(r.gapMm, 1) }));
+            }
+            const max = Number(ctx.store.getParam(176) ?? Infinity);
+            if (r.lengthMm > max) {
+              ctx.log('test', `Label length measured ${r.lengthMm} mm, above the maximum ${max} mm`);
+              return ctx.toast.reject(ctx.t('action.teachTooLong', { len: fmtNumber(r.lengthMm, 1), max: fmtNumber(max, 0) }));
+            }
+            ctx.setParam(117, r.lengthMm); // logged as a parameter change like any edit
+            return ctx.toast.ok(ctx.t('action.taught.802', { len: fmtNumber(r.lengthMm, 1) }));
           }
           if (p.id >= 803 && p.id <= 808) {
             // applicator test (P3-07): actuators toggle, the cycle buttons write the test times
@@ -219,7 +238,7 @@ export function render(ctx, { arg }, nodeOverride = null) {
               ? (ctx.sim.resetAlarm(), true)
               : COMMANDS[p.name]
                 ? ctx.sim.command(COMMANDS[p.name])
-                : true; // the remaining actions have no simulator behaviour yet (P2-10)
+                : true; // Start trigger, manual feed and the speed-test button have no simulated motion
           if (ok) ctx.toast.ok(paramLabel(ctx, p));
           else ctx.toast.reject(ctx.t('toast.rejected'));
         },
