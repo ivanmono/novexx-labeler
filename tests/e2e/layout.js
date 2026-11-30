@@ -7,11 +7,14 @@
  * - clipped:   text cut by an ancestor (or itself) that hides overflow (not a scroll area)
  * - truncated: text shortened with an ellipsis (reported; a list may decide it is acceptable)
  * - offscreen: text partly outside the device, not inside a scroll area
- * - covered:   another element is painted over the middle of the text (keyboards, toasts, rails)
+ * - spills:    text runs out of the nearest box drawn around it (a card, chip or button with a fill
+ *              or border), e.g. a chip pushed past its card
+ * - covered:   another element of the same layer is painted over the middle of the text (a sheet,
+ *              modal or toast over the page is intended; text inside them is checked like any other)
  *
  * Scroll areas (overflow auto/scroll) are fine: their content is reachable by scrolling.
  */
-export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #dev-panel, .toast' } = {}) {
+export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #dev-panel' } = {}) {
   return page.evaluate(
     ({ rootSel, ignore }) => {
       const out = [];
@@ -50,7 +53,9 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
 
         // own overflow: ellipsis or hard cut
         const ownHides = hides(cs.overflowX) || hides(cs.overflowY);
-        if (ownHides && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)) {
+        // a one-line ellipsis (truncate) only loses text sideways; tight line-height overflows vertically harmlessly
+        const oneLine = cs.whiteSpace === 'nowrap' || cs.whiteSpace === 'pre';
+        if (ownHides && (el.scrollWidth > el.clientWidth + 1 || (!oneLine && el.scrollHeight > el.clientHeight + 1))) {
           if (cs.textOverflow === 'ellipsis') item('truncated');
           else if (!cs.webkitLineClamp || cs.webkitLineClamp === 'none') item('clipped', { by: 'self' });
           else item('truncated');
@@ -79,6 +84,34 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
           item('clipped', { by: cut });
           continue;
         }
+        // the nearest drawn box around the text: a fill or a border
+        // (and that box inside the next one: a chip pushed out of its card)
+        const boxOf = (from) => {
+          for (let n = from; n && n !== rootEl; n = n.parentElement) {
+            const ns = getComputedStyle(n);
+            const filled = (ns.backgroundColor !== 'rgba(0, 0, 0, 0)' && ns.backgroundColor !== 'transparent') || ns.backgroundImage !== 'none';
+            const bordered = parseFloat(ns.borderLeftWidth) > 0 && parseFloat(ns.borderRightWidth) > 0;
+            if (filled || bordered) return n;
+          }
+          return null;
+        };
+        let spill = null;
+        let inner = r;
+        for (let n = el, depth = 0; depth < 2; depth++) {
+          const box = boxOf(n);
+          if (!box) break;
+          const br = box.getBoundingClientRect();
+          if (inner.left < br.left - 1 || inner.right > br.right + 1) {
+            spill = { box: pathOf(box), over: Math.round(Math.max(br.left - inner.left, inner.right - br.right)) };
+            break;
+          }
+          inner = br;
+          n = box.parentElement;
+        }
+        if (spill) {
+          item('spills', spill);
+          continue;
+        }
         if (!inScroll && (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1)) {
           item('offscreen', { rect: [r.left, r.top, r.right, r.bottom].map(Math.round) });
           continue;
@@ -98,7 +131,7 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
         if (!visibleInScroll) continue;
         const top = document.elementFromPoint(cx, cy);
         // a sheet or modal over the page covers it on purpose: only a cover within the same layer counts
-        const layer = (n) => n?.closest('[data-sheet], [role="dialog"], .modal') ?? null;
+        const layer = (n) => n?.closest('[data-sheet], [role="dialog"], .modal, .toast') ?? null;
         if (top && top !== el && !el.contains(top) && !top.contains(el) && !top.closest(ignore) && layer(top) === layer(el)) {
           item('covered', { by: pathOf(top) });
         }
@@ -107,4 +140,32 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
     },
     { rootSel: root, ignore },
   );
+}
+
+export const LANDSCAPES = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped', 'landscape-rh-flipped'];
+
+/**
+ * Visit each state in each landscape orientation, audit the layout and take a screenshot (P4-02a/b).
+ * STATES: [name, route, level, step?] — step(page) brings the screen into the state.
+ * @returns {Promise<Record<string, object[]|string>>} findings per `name--orientation`
+ */
+export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES }) {
+  const report = {};
+  page.setDefaultTimeout(5000);
+  for (const orientation of orientations) {
+    for (const [name, route, level, step] of STATES) {
+      const key = `${name}--${orientation}`;
+      // a fresh start for every state: earlier states saved data (formats, passwords) in this browser
+      await page.goto('/src/data/meta.json');
+      await page.evaluate(() => localStorage.clear());
+      await open(page, route, { level, orientation });
+      await hideDev(page);
+      if (step) await step(page).catch((e) => (report[`${key}-error`] = String(e).slice(0, 160)));
+      await page.waitForTimeout(300);
+      report[key] = await auditLayout(page);
+      await page.screenshot({ path: testInfo.outputPath(`${key}.png`) });
+    }
+  }
+  if (process.env.AUDIT_OUT) (await import('node:fs')).writeFileSync(process.env.AUDIT_OUT, JSON.stringify(report, null, 1));
+  return report;
 }

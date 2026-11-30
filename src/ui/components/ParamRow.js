@@ -68,7 +68,7 @@ export function renderParamRow(row) {
       <span class="col-start-1 row-start-1 mb-2 text-label font-semibold text-branch-${esc(context.branch)} truncate">${esc(context.label)}</span>
       <span class="${cx('col-start-1 row-start-2 text-label font-semibold line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
       <span class="col-start-1 row-start-3 t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
-      ${valueBox('col-start-2 row-start-2 flex items-center gap-2 max-w-[260px]', 'text-label truncate')}
+      ${valueBox('col-start-2 row-start-2 flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
       ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint truncate max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}
     </${tag}>`
     : '';
@@ -85,11 +85,11 @@ export function renderParamRow(row) {
           <span class="t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
         </span>
       </span>
-      ${valueBox('flex items-center gap-2 shrink-0 max-w-[45%]', 'text-label line-clamp-2')}
+      ${valueBox('flex items-center gap-2 shrink-0 max-w-[45%] @max-sm:max-w-[62%]', 'text-label line-clamp-2 break-words min-w-0')}
     </${tag}>`;
   // the help indicator is its own touch target (docx §7.1), so the row keeps one action
   const helpBtn = help
     ? `<button type="button" class="${cx('pressable h-touch-row grid place-items-center rounded-md text-faint shrink-0', 'w-12 justify-items-end pr-3', context ? 'self-start mt-[22px]' : 'self-center')}" data-action="help" data-help-for="${pid}" aria-label="Help">${icon('help', { size: 20 })}</button>`
     : '';
-  return `<div class="${cx('param-row-wrap flex items-stretch pr-1', !last && 'border-b border-line-soft')}" data-cmp="ParamRow" data-cmp-props="State=${state},Indent=${Math.min(indent, 2)},Help=${help ? 'yes' : 'no'},Changed=${changed ? 'yes' : 'no'}">${main}${helpBtn}</div>`;
+  return `<div class="${cx('param-row-wrap @container flex items-stretch pr-1', !last && 'border-b border-line-soft')}" data-cmp="ParamRow" data-cmp-props="State=${state},Indent=${Math.min(indent, 2)},Help=${help ? 'yes' : 'no'},Changed=${changed ? 'yes' : 'no'}">${main}${helpBtn}</div>`;
 }

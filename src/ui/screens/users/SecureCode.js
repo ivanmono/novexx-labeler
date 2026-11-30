@@ -68,7 +68,7 @@ export function render(ctx, info, opts = {}) {
       <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-secure="overview">
         <div class="flex flex-col gap-3">
           <section class="card-border" data-secure-explain><div class="p-4 flex flex-col gap-2">
-            <div class="flex items-center gap-2"><span class="text-body font-semibold flex-1">${esc(ctx.t('secure.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-surface-2 text-chrome shrink-0" data-device-only>${esc(ctx.t('secure.deviceOnly'))}</span></div>
+            <div class="flex flex-wrap items-center gap-2"><span class="text-body font-semibold flex-[1_1_auto]">${esc(ctx.t('secure.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-surface-2 text-chrome shrink-0" data-device-only>${esc(ctx.t('secure.deviceOnly'))}</span></div>
             <p class="text-label text-muted leading-snug">${esc(ctx.t('secure.explain', { min: minutes() }))}</p>
           </div></section>
           ${state()}

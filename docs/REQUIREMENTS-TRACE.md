@@ -10,8 +10,8 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §1.1 Out of scope | No firmware behaviour, no parameter wording, no brand assets beyond the logo area | all | none | n/a |
 | §2 Reference material | drawio binding for structure, Excel for parameter type and control, clickdummy for structure and function, prototype for style; docx decides conflicts | P0-02, P0-03 | data:validate | done |
 | §3 Display | 4.3", 800x480, dark primary + light required, gloves, embedded rendering with no heavy effects | P0-05, P1-06, P4-06, P0-09 | perf.spec, gate G4-3 | in progress |
-| §3.1 Six orientations | Portrait 480x800 default, landscape LH/RH 800x480 with bars on the edges, upside-down variants rotate without separate frames | P1-06, P4-02a, P4-02b | screenshot matrix | todo |
-| §3.2 Layout consequences | Max six tiles per page with paging; touch >= 60 px primary / 48 px rows; every screen works in portrait and landscape; parameter screens scroll, no content lost | P2-01, P2-04, P4-02a, P4-02b, P4-04 | touch-targets.spec, screenshot matrix | todo |
+| §3.1 Six orientations | Portrait 480x800 default, landscape LH/RH 800x480 with bars on the edges, upside-down variants rotate without separate frames | P1-06, P4-02a, P4-02b | screenshot matrix, landscape.spec, landscape-special.spec | done |
+| §3.2 Layout consequences | Max six tiles per page with paging; touch >= 60 px primary / 48 px rows; every screen works in portrait and landscape; parameter screens scroll, no content lost | P2-01, P2-04, P4-02a, P4-02b, P4-04 | touch-targets.spec, screenshot matrix, landscape walks | in progress |
 | §4 Users | Operator, technician, application engineer personas | P1-13, P3-20, P3-21 | gate G1-2 | todo |
 | §4.1 Access levels | Levels 0-4; L0 default with no menu; level always visible; unreadable not shown, read-only locked; both faces for level-dependent screens | P1-04, P1-09, P1-12, P2-03, P2-04, P3-06, P3-16a, P3-16b, P3-17 | access.test, e2e per level | todo |
 | §5.1 Tokens | Colour, status, text and typography tokens continued; Figtree / Fira Code licence-free; spacing 4-60 | P0-05, P0-06, P0-08 | gate G0-1 | done |

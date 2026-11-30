@@ -806,3 +806,15 @@ Source: open point in P4-02a (found 2026-11-09), confirmed by the landscape layo
 Change: at L4 the vertical "Elevated access until hh:mm" note in the landscape status rail was cut with an ellipsis ("Elevated access unti…"; German "Erweiterter Zugang …"). It now wraps into two balanced vertical lines ("Elevated access / until 10:25"), centred, still at most 200 px tall; portrait unchanged.
 Where: `src/ui/shell/StatusBar.js` (`land:` overrides of `truncate`), `src/styles/components.css` (`.status-bar__secure` in landscape)
 Status: code
+
+## DT-83 · Landscape: Phase 3 screens lose no content (2026-11-30, P4-02b)
+
+Source: plan P4-02b, landscape layout audit over 48 Phase 3 states × LH, RH and both 180° variants
+Change (landscape unless noted):
+- Speed Test: the live m/min and Hz numbers use the title size (32 px) instead of display (48 px); they showed as "3…" / "2…" in the narrow tiles.
+- Setup wizard: the text column is 38 % (was 42 %); in narrow rows (container under 384 px) a parameter value may take 62 % of the row instead of 45 %, so "01.01.2027" and "Jakobs XLS 224" are no longer cut. Summary labels and values wrap instead of ending in "…".
+- Secure Code: the "On this device only" chip moves under the card title when both do not fit (it ran out of the card and under the next one).
+- Wrap instead of "…" (both orientations): list-row meta lines (file size · date, "Logs you out; an administrator enables it again"), FW-Update "since <date>", the value on Favourites / User modified cards, Search result paths (values up to two lines).
+- Reporting: the empty comment field's hint uses the label size, so the whole hint fits its three lines.
+Where: `service/SpeedTest.js`, `wizard/SetupWizard.js`, `users/SecureCode.js`, `components/ListRow.js`, `components/ParamRow.js` (`@container` on the row), `service/FwUpdate.js`, `help/Search.js`, `service/Reporting.js`
+Status: code

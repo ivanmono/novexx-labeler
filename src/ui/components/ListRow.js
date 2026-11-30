@@ -56,7 +56,7 @@ export function renderListRow(row) {
       ${lead}
       <span class="flex-1 min-w-0 flex flex-col">
         <span class="${cx('text-body break-words line-clamp-2', selected ? 'font-semibold' : '')}">${esc(title)}</span>
-        ${meta ? `<span class="text-label text-muted truncate">${esc(meta)}</span>` : ''}
+        ${meta ? `<span class="text-label text-muted break-words">${esc(meta)}</span>` : ''}
       </span>
       ${tag ? `<span class="list-row__tag shrink-0 px-3 pt-[5px] pb-[3px] rounded-pill bg-brand/20 text-brand-hi t-caption" data-tag>${esc(tag)}</span>` : ''}
       ${value ? `<span class="t-param text-label text-muted shrink-0">${esc(value)}</span>` : ''}

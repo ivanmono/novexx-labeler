@@ -1,13 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { open, hideDev } from './helpers.js';
-import { auditLayout } from './layout.js';
+import { landscapeWalk } from './layout.js';
 import { readFileSync } from 'node:fs';
 
 const tree = JSON.parse(readFileSync(new URL('../../src/data/menu-tree.json', import.meta.url), 'utf8'));
 
 // P4-02a: every Phase 1-2 screen in both landscape layouts and their 180° variants loses no content:
 // no text cut off, off-screen or covered (scroll areas are fine). One screenshot per state for review.
-const ORIENTATIONS = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped', 'landscape-rh-flipped'];
 
 const nodes = [];
 const walk = (n) => {
@@ -45,21 +44,7 @@ const STATES = [
 test('landscape: Phase 1-2 screens lose no content in LH, RH and 180°', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'landscape', 'landscape layouts need the 800 × 480 viewport');
   test.setTimeout(600_000);
-  page.setDefaultTimeout(5000);
-  const report = {};
-  for (const orientation of ORIENTATIONS) {
-    for (const [name, route, level, step] of STATES) {
-      const key = `${name}--${orientation}`;
-      await page.goto('about:blank');
-      await open(page, route, { level, orientation });
-      await hideDev(page);
-      if (step) await step(page).catch((e) => (report[`${key}-error`] = String(e).slice(0, 160)));
-      await page.waitForTimeout(300);
-      report[key] = await auditLayout(page);
-      await page.screenshot({ path: testInfo.outputPath(`${key}.png`) });
-    }
-  }
-  if (process.env.AUDIT_OUT) (await import('node:fs')).writeFileSync(process.env.AUDIT_OUT, JSON.stringify(report, null, 1));
+  const report = await landscapeWalk(page, testInfo, STATES, { open, hideDev });
   const failing = Object.fromEntries(Object.entries(report).filter(([, v]) => !Array.isArray(v) || v.length));
   expect(failing).toEqual({});
 });

@@ -123,7 +123,7 @@ export function render(ctx, info, opts = {}) {
   const frame = (key, rows) => `
       <div class="flex-1 min-h-0 flex flex-col" data-wizard="${key}">
         <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-4 land:gap-5 p-3 land:pb-2">
-          <div class="flex flex-col gap-4 land:gap-3 land:w-[42%] shrink-0 land:min-h-0 land:overflow-y-auto">${header()}${intro()}</div>
+          <div class="flex flex-col gap-4 land:gap-3 land:w-[38%] shrink-0 land:min-h-0 land:overflow-y-auto">${header()}${intro()}</div>
           <div class="scroll-y flex-1 min-h-0 flex flex-col gap-3" data-scroll>${rows}</div>
         </div>
         ${footer()}
@@ -147,8 +147,8 @@ export function render(ctx, info, opts = {}) {
                 ${g.params
                   .map(
                     (p, i) => `<div class="${cx('flex items-center gap-3 px-4 py-2', i < g.params.length - 1 && 'border-b border-line-soft')}" data-sum-param="${p.id}">
-                      <span class="flex-1 min-w-0 flex flex-col"><span class="text-label truncate">${esc(paramLabel(ctx, ctx.param(p.id)))}${p.mandatory ? ' *' : ''}</span>
-                      <span class="font-mono text-label tracking-normal text-faint truncate">${p.status === 'changed' ? `${esc(fmt(p.id, p.before))} → ${esc(fmt(p.id, p.now))}` : esc(fmt(p.id, p.now))}</span></span>
+                      <span class="flex-1 min-w-0 flex flex-col"><span class="text-label break-words">${esc(paramLabel(ctx, ctx.param(p.id)))}${p.mandatory ? ' *' : ''}</span>
+                      <span class="font-mono text-label tracking-normal text-faint break-words">${p.status === 'changed' ? `${esc(fmt(p.id, p.before))} → ${esc(fmt(p.id, p.now))}` : esc(fmt(p.id, p.now))}</span></span>
                       ${chip(p.status)}
                     </div>`,
                   )

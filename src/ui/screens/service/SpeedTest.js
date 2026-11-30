@@ -25,8 +25,8 @@ export function render(ctx, { arg }) {
   let startedAt = null; // this screen's own test run
 
   const tile = (value, unit, attr) => `
-    <div class="flex-1 min-w-0 rounded-card-inner bg-surface-2/60 px-4 py-3 flex flex-col">
-      <span class="t-param text-display leading-none truncate" ${attr}>${esc(value)}</span>
+    <div class="flex-1 min-w-0 rounded-card-inner bg-surface-2/60 px-4 land:px-3 py-3 flex flex-col">
+      <span class="t-param text-display land:text-title leading-none truncate" ${attr}>${esc(value)}</span>
       <span class="text-label text-muted">${esc(unit)}</span>
     </div>`;
 
