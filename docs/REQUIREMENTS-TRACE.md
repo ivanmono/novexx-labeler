@@ -112,7 +112,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | search | Search Field | mask search | P3-20 | todo |
 | usermgmt | Users and Authentication | menu | P2-02 | todo |
 | createuser | Create New User | mask form | P3-14 | done 2026-11-30 |
-| usersettings | User Settings | list (11) | P3-15 | todo |
+| usersettings | User Settings | list (11) | P3-15 | done 2026-11-30 |
 | usermanage | User Management | mask usermgmt | P3-16a, P3-16b | todo |
 | securecode | Secure Code | mask qr | P3-17 | todo |
 | cracountry | Country Settings | list (1) | P3-18 | todo |
