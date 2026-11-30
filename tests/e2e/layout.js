@@ -158,6 +158,7 @@ export const LANDSCAPES = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped
 export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES, lang = 'en' }) {
   const report = {};
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(20_000); // page loads slow down when many workers run
   for (const orientation of orientations) {
     for (const [name, route, level, step] of STATES) {
       const key = `${name}--${orientation}`;

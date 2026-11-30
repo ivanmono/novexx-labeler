@@ -69,6 +69,7 @@ export const STATES = [
   ['search-nomatch', 'screen/search', 3, async (p) => keys(p, ['q', 'q', 'q'])],
   ['wizard-password', 'screen/wizard', 0],
   ['wizard-machine', 'screen/wizard', 0, wizardPassword],
+  ['wizard-network', 'screen/wizard', 0, async (p) => { await wizardPassword(p); for (let i = 0; i < 2; i++) await p.locator('[data-action="next"]').click(); }],
   ['wizard-summary', 'screen/wizard', 0, async (p) => { await wizardPassword(p); for (let i = 0; i < 4; i++) await p.locator('[data-action="next"]').click(); }],
 ];
 

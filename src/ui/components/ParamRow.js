@@ -85,11 +85,17 @@ export function renderParamRow(row) {
           <span class="t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
         </span>
       </span>
-      ${valueBox('flex items-center gap-2 shrink-0 max-w-[45%] @max-sm:max-w-[62%]', 'text-label line-clamp-3 break-words min-w-0')}
+      ${
+        // one token (IP address, date, number): never broken inside, may take more of the row (DT-87);
+        // text with spaces wraps at the spaces within 45 %, leaving the name its room
+        /\s/.test(String(value ?? '').trim())
+          ? valueBox('flex items-center gap-2 shrink-0 max-w-[45%]', 'text-label line-clamp-3 break-words min-w-0')
+          : valueBox('flex items-center gap-2 shrink-0 max-w-[62%]', 'text-label whitespace-nowrap')
+      }
     </${tag}>`;
   // the help indicator is its own touch target (docx §7.1), so the row keeps one action
   const helpBtn = help
     ? `<button type="button" class="${cx('pressable h-touch-row grid place-items-center rounded-md text-faint shrink-0', 'w-12 justify-items-end pr-3', context ? 'self-start mt-[22px]' : 'self-center')}" data-action="help" data-help-for="${pid}" aria-label="Help">${icon('help', { size: 20 })}</button>`
     : '';
-  return `<div class="${cx('param-row-wrap @container flex items-stretch pr-1', !last && 'border-b border-line-soft')}" data-cmp="ParamRow" data-cmp-props="State=${state},Indent=${Math.min(indent, 2)},Help=${help ? 'yes' : 'no'},Changed=${changed ? 'yes' : 'no'}">${main}${helpBtn}</div>`;
+  return `<div class="${cx('param-row-wrap flex items-stretch pr-1', !last && 'border-b border-line-soft')}" data-cmp="ParamRow" data-cmp-props="State=${state},Indent=${Math.min(indent, 2)},Help=${help ? 'yes' : 'no'},Changed=${changed ? 'yes' : 'no'}">${main}${helpBtn}</div>`;
 }

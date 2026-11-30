@@ -844,3 +844,10 @@ Source: chat — "I don't like the shift key above the German ü"; then "add a r
 Change: five rows of at most 10 keys (a four-row German DIN layout with 11 per row was tried first and dropped: keys too small). Rows: q–p · a–l · y–m ü ö ä · ⇧ - _ . @ ⌫ · 123 space ✓. The letter rows hold only letters; shift, the signs, backspace, 123, space and enter are all in the last two rows, so no umlaut sits next to or under shift (DT-22 had the umlaut row right under it). Symbols layout unchanged (five rows), both 324 px tall in portrait.
 Where: `components/Keyboard.js` (shared by every text field)
 Status: code (Figma Key frames to update with the deferred Figma pass)
+
+## DT-87 · Parameter values: IP addresses and other one-word values on one line (2026-11-30, chat)
+
+Source: chat — "On setup wizard … IP address should be in 1 row" ("123.123.123.12 / 3" broke before the last digit)
+Change: in parameter rows, a value without spaces (IP address, date, number, name like TestDHCPName) is never broken and may take up to 62 % of the row; a value with spaces wraps at the spaces within 45 % (the narrow-row 62 % rule from DT-83 is gone, so the name keeps its room: "IP-Adressmodus" no longer cut in the landscape wizard). Buttons shrink a label that is one word too long for them (German "Überspringen" in the wizard's three-button bar) and still wrap longer labels to two lines.
+Where: `components/ParamRow.js`, `components/Button.js`; layout walks gained the wizard's network step
+Status: code
