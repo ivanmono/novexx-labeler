@@ -325,7 +325,8 @@
       "default": "https://partner.pid-group.example/report?sn={serial}&type={machine}&fw={fw}",
       "accessRead": 3,
       "accessWrite": 3,
-      "why": "docx §8.11 'URL template must be configurable and is not in the parameter list yet'."
+      "max": 160,
+      "why": "docx §8.11 'URL template must be configurable and is not in the parameter list yet'. max: a URL needs more than the 32 characters of a plain text field (P3-19)."
     },
     "$comment": "Dummy ids for things the docx needs but the Excel does not define yet (recorded in OPEN-POINTS). Ids 900+ are outside the Excel range."
   }

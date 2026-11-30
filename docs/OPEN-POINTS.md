@@ -19,7 +19,7 @@ Sources: docx = Frontend_Design_Requirements_Labeller_HMI_v1.6; Excel = Paramete
 | 9 | Sensor_Type options Opt4-Opt10 (226-232) | CD "What changed" vs CD open question | Reserved on purpose, hidden in the selection list | P2-06 | open |
 | 10 | Diagnosis recording toggle has no parameter | docx §8.6 | Dummy parameter 900 Diag_Recording_Enable (R2/W3) | P3-08 | open |
 | 11 | Secure Code parameters (limit of codes, session duration) | docx §8.15, Excel backlog | Dummy 901 SecureCode_Request_Limit, 902 SecureCode_Session_Minutes | P3-17, P1-04 | open |
-| 12 | Reporting QR URL template is not in the parameter list | docx §8.11 | Dummy 906 Reporting_QR_URL_Template with {serial} {machine} {fw} placeholders | P3-19 | open |
+| 12 | Reporting QR URL template is not in the parameter list | docx §8.11 | Dummy 906 Reporting_QR_URL_Template with {serial} {machine} {fw} placeholders | P3-19 | partly resolved 2026-11-30: dummy 906 (max 160) drives the code and is editable at L3 from the screen; PID to confirm the template and its fields |
 | 13 | CRA_relevant_Target_Country (729) is a Boolean although a country is a selection; read level 4, not editable | Excel | Read-only display at L4 until PID defines the selection | P3-18 | open |
 
 ## B. Behaviour and design
@@ -91,3 +91,4 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 69 | Secure Code: who may request it, the code format, how long a request stays valid, what L4 unlocks, what "self resetting" means (docx §8.15, CRA) | 8 digits bound to machine + request, valid 24 h, used once; L4 for 902 minutes, closes by itself and on "Close now"; not over a restart | P3-17 | open |
 | 70 | What "data erase" wipes | Two scopes: logs and error history, or everything (factory reset); the erase itself is logged | P3-17 | open |
 | 71 | The QR code needs a scan test on the real panel (size, contrast, distance ~30 cm) | Own encoder, version picked by length (the request link is version 6, 41 modules, 248 px) | P3-17, P3-19 | open |
+| 72 | Reporting QR with no serial number set (docx §8.11 open) | No code; a note says which field is missing | P3-19 | open |

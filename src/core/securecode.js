@@ -72,3 +72,18 @@ export function checkCode(raw, requests, serial, now) {
   if (now - match.at > REQUEST_VALID_MS) return { ok: false, error: 'expired' };
   return { ok: true, req: match };
 }
+
+/**
+ * Reporting QR (docx §8.11, plan P3-19): fill the URL template (param 906) with the machine
+ * identity. Placeholders {serial}, {machine}, {fw}; values URL-encoded, spaces removed.
+ * @returns {{ url:string, fields:{key:string, value:string}[], missing:string[] }}
+ */
+export function fillReportTemplate(template, { serial, machine, fw }) {
+  const values = { serial, machine, fw };
+  const used = [...String(template ?? '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+  const missing = used.filter((k) => k in values && !String(values[k] ?? '').trim());
+  const url = String(template ?? '').replace(/\{(\w+)\}/g, (all, k) =>
+    k in values ? encodeURIComponent(String(values[k] ?? '').replace(/\s+/g, '')) : all,
+  );
+  return { url, fields: used.filter((k) => k in values).map((key) => ({ key, value: String(values[key] ?? '') })), missing };
+}

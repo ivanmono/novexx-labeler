@@ -37,7 +37,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §8.8 Reporting | Counters, comment, date/user without scrolling; commit resets; L3 | P3-10 | e2e reporting | done 2026-11-10 |
 | §8.9 Backup | USB browser; no-USB empty state; naming dialog; Backup vs Format; progress; L2 create L3 load | P3-11 | e2e backup | done 2026-11-10 |
 | §8.10 FW-Update | Versions side by side; own progress view; success/restart/failure/invalid signature; downgrade allowed; L3 | P3-12 | e2e update | done 2026-11-10 |
-| §8.11 Reporting QR | Scannable from 30 cm; text; regenerated; configurable URL template; L1 | P3-19 | e2e | todo |
+| §8.11 Reporting QR | Scannable from 30 cm; text; regenerated; configurable URL template; L1 | P3-19 | e2e | done 2026-11-30 |
 | §8.12 Search | From 2 chars; name, path, value; empty / no-match / too-many; back to results; filtered by level | P3-20 | e2e search | todo |
 | §8.13 Create New User | Five fields; masked password with policy feedback (618-627); Save gated; duplicate inline; L3 | P3-14 | validate.test, e2e | done 2026-11-30 |
 | §8.14 User Management | Two faces; temp language reset; disable own role confirmed; users disabled never deleted; black/white lists | P3-16a, P3-16b | e2e at L1/L2/L3 | done 2026-11-30 |
@@ -108,7 +108,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | fwupdate | FW-Update | mask browser | P3-12 | done 2026-11-10 |
 | usermodified | User modified Parameters | mask usermodified (override) | P3-13 | done 2026-11-11 |
 | help | Help/Contact/Links | menu | P2-02 | todo |
-| reportingqr | Reporting QR | mask qr | P3-19 | todo |
+| reportingqr | Reporting QR | mask qr | P3-19 | done 2026-11-30 |
 | search | Search Field | mask search | P3-20 | todo |
 | usermgmt | Users and Authentication | menu | P2-02 | todo |
 | createuser | Create New User | mask form | P3-14 | done 2026-11-30 |

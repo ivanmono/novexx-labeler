@@ -6258,7 +6258,7 @@
     "control": "text",
     "unit": null,
     "min": null,
-    "max": null,
+    "max": 160,
     "default": "https://partner.pid-group.example/report?sn={serial}&type={machine}&fw={fw}",
     "value": "https://partner.pid-group.example/report?sn={serial}&type={machine}&fw={fw}",
     "options": [],
@@ -6275,6 +6275,6 @@
     "row": null,
     "screens": [],
     "extra": true,
-    "why": "docx §8.11 'URL template must be configurable and is not in the parameter list yet'."
+    "why": "docx §8.11 'URL template must be configurable and is not in the parameter list yet'. max: a URL needs more than the 32 characters of a plain text field (P3-19)."
   }
 ]

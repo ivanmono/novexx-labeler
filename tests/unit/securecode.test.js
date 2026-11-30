@@ -45,3 +45,20 @@ describe('secure code (P3-17)', () => {
     expect(checkCode(code, reqs, 'SN 1043', now + REQUEST_VALID_MS + 1).error).toBe('expired');
   });
 });
+
+import { fillReportTemplate } from '../../src/core/securecode.js';
+
+describe('reporting QR template (P3-19)', () => {
+  const tpl = 'https://partner.pid-group.example/report?sn={serial}&type={machine}&fw={fw}';
+  it('fills serial, machine and firmware, URL-encoded without spaces', () => {
+    const r = fillReportTemplate(tpl, { serial: 'SN 1043', machine: 'XLS 224', fw: '0.01' });
+    expect(r.url).toBe('https://partner.pid-group.example/report?sn=SN1043&type=XLS224&fw=0.01');
+    expect(r.fields.map((f) => f.key)).toEqual(['serial', 'machine', 'fw']);
+    expect(r.missing).toEqual([]);
+  });
+  it('reports missing values and leaves unknown placeholders', () => {
+    const r = fillReportTemplate(`${tpl}&x={other}`, { serial: '', machine: 'XLS 224', fw: '0.01' });
+    expect(r.missing).toEqual(['serial']);
+    expect(r.url).toContain('x={other}');
+  });
+});

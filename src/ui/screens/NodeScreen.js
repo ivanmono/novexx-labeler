@@ -21,6 +21,7 @@ import * as UserModified from './service/UserModified.js';
 import * as CreateUser from './users/CreateUser.js';
 import * as UserManagement from './users/UserManagement.js';
 import * as SecureCode from './users/SecureCode.js';
+import * as ReportingQr from './help/ReportingQr.js';
 
 /** Special masks with their own screen (Phase 3), by node id. */
 const MASKS = {
@@ -38,6 +39,7 @@ const MASKS = {
   createuser: CreateUser,
   usermanage: UserManagement,
   securecode: SecureCode,
+  reportingqr: ReportingQr,
 };
 
 export function render(ctx, info) {

@@ -728,3 +728,10 @@ Source: ticket P3-18 "Hidden below L4", docx §4.1 ("what the level may not read
 Change: menu tiles whose node needs level 4 are not shown below it; they appear while a Secure Access session is open. All other level-locked tiles keep the disabled look (the menu keeps its shape). Today this affects Country Settings only.
 Where: `src/ui/screens/MenuScreen.js`
 Status: code
+
+## DT-75 · Reporting QR (2026-11-30, P3-19)
+
+Source: docx §8.11 (planned for later: shown as a preview)
+Change: the same QR tile as Secure Code (DT-73), a "Preview" pill in warning tint next to the heading, the explanation, a card "Shared in the link" with label / value rows (values in Ioskeley), the link in small mono text, and a "Link template · 906" row (lock icon below L3). Missing serial: a dashed 248 px box with the reason in place of the code.
+Where: `src/ui/screens/help/ReportingQr.js`
+Status: code (Figma deferred)
