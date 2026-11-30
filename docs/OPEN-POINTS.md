@@ -87,3 +87,7 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 65 | Should the HMI switch to a user's own language at login (docx §8.13 "a new user should see their own language at first login")? | Not yet: the account stores it, login does not apply it | P3-16b | open |
 | 66 | What black- and white-listed parameters do exactly (docx §8.14 open) | Stored per account as ParamID lists, entered by ID with the name shown; not yet applied to what the user sees or may change | P3-16b | open |
 | 67 | May an L3 administrator edit other L3 accounts? | No: only inside an L4 session; nobody changes their own level | P3-16b | open |
+| 68 | SecureCode_Request_Limit (901) = 0: no limit or no requests? Per day or per what? | 0 = no limit; counted per calendar day | P3-17 | open |
+| 69 | Secure Code: who may request it, the code format, how long a request stays valid, what L4 unlocks, what "self resetting" means (docx §8.15, CRA) | 8 digits bound to machine + request, valid 24 h, used once; L4 for 902 minutes, closes by itself and on "Close now"; not over a restart | P3-17 | open |
+| 70 | What "data erase" wipes | Two scopes: logs and error history, or everything (factory reset); the erase itself is logged | P3-17 | open |
+| 71 | The QR code needs a scan test on the real panel (size, contrast, distance ~30 cm) | Own encoder, version picked by length (the request link is version 6, 41 modules, 248 px) | P3-17, P3-19 | open |

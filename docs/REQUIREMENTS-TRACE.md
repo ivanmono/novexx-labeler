@@ -41,7 +41,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §8.12 Search | From 2 chars; name, path, value; empty / no-match / too-many; back to results; filtered by level | P3-20 | e2e search | todo |
 | §8.13 Create New User | Five fields; masked password with policy feedback (618-627); Save gated; duplicate inline; L3 | P3-14 | validate.test, e2e | done 2026-11-30 |
 | §8.14 User Management | Two faces; temp language reset; disable own role confirmed; users disabled never deleted; black/white lists | P3-16a, P3-16b | e2e at L1/L2/L3 | done 2026-11-30 |
-| §8.15 Secure Code | Explanation first; two paths; L4 open until hh:mm on screen and status bar; generate confirmed; device-only; audit entries | P3-17, P1-04, P1-08, P3-08 | e2e secure code | todo |
+| §8.15 Secure Code | Explanation first; two paths; L4 open until hh:mm on screen and status bar; generate confirmed; device-only; audit entries | P3-17, P1-04, P1-08, P3-08 | e2e secure code | done 2026-11-30 |
 | §8.16 Setup wizard | First start and from Service; forced password step; progress %; skips in summary; L3 | P3-21 | e2e wizard | todo |
 | §8.17 Start-up screen | Logo, device name, continuous progress, still-starting and failed states, machine type + FW line, every orientation | P1-11 | e2e boot | todo |
 | §9 Icons | Outline, single colour, recolourable per state and theme; Mono's icons take precedence | P0-04 | data:validate, styleguide | done |
@@ -114,7 +114,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | createuser | Create New User | mask form | P3-14 | done 2026-11-30 |
 | usersettings | User Settings | list (11) | P3-15 | done 2026-11-30 |
 | usermanage | User Management | mask usermgmt | P3-16a, P3-16b | done 2026-11-30 |
-| securecode | Secure Code | mask qr | P3-17 | todo |
+| securecode | Secure Code | mask qr | P3-17 | done 2026-11-30 |
 | cracountry | Country Settings | list (1) | P3-18 | todo |
 
 ## 3. Screens only in the docx (not in the drawio tree)

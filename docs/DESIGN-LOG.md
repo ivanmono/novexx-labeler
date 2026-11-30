@@ -709,3 +709,15 @@ Change:
 - Read-only states are shown before tapping (lock on the row, a note on the page, dimmed chips) and explained when tapped.
 Where: `src/ui/screens/users/UserAdmin.js`, `src/core/users.js`
 Status: code (Figma deferred)
+
+## DT-73 · Secure Code (2026-11-30, P3-17)
+
+Source: docx §8.15
+Change:
+- Order on the screen: explanation (with an "On this device only" pill), the state, then the two numbered paths as large cards (number disc, title, one line, icon); the destructive "Erase data…" appears only while L4 is open, as an outlined red row below the paths.
+- Open state: L4 disc, "Elevated access open until hh:mm" in the level-4 colour, "Closes by itself", "Close now"; the status bar repeats the time.
+- Request: the QR code on a white tile (248 px, quiet zone 4 modules) — portrait above the text, landscape beside it — request number in Ioskeley Mono, three numbered steps, what the link contains.
+- Code entry: 8 digits shown as "1234 5678" with placeholders, number keys below.
+- Erase: two scope cards with a red radio; red "Erase" button; destructive confirmation naming the scope.
+Where: `src/ui/screens/users/SecureCode.js`, `src/core/securecode.js`, `src/core/qr.js`
+Status: code (Figma deferred)

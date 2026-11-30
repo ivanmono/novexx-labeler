@@ -200,6 +200,13 @@ export async function boot(root, { skipBoot = false } = {}) {
       store.set('session', { level: 4, elevatedUntil: until });
       ctx.log('secure', `L4 opened until ${new Date(until).toISOString()}`);
     },
+    /** Close level 4 (Secure Code): back to the logged-in user's level, logged. */
+    closeElevation(reason = 'closed') {
+      const s = store.get('session');
+      if (s.level !== 4) return;
+      store.set('session', { level: s.user?.level ?? 0, elevatedUntil: null });
+      ctx.log('secure', `L4 ${reason}`);
+    },
     setTemporaryLanguage,
     currentLanguage,
 
@@ -257,10 +264,7 @@ export async function boot(root, { skipBoot = false } = {}) {
     const s = store.get('session');
     const m = store.get('machine');
     if (s.user && s.user.autoLogoffMin > 0 && Date.now() - m.lastActivityAt > s.user.autoLogoffMin * 60_000) ctx.logout();
-    if (s.level === 4 && s.elevatedUntil && Date.now() > s.elevatedUntil) {
-      store.set('session', { level: s.user?.level ?? 0, elevatedUntil: null });
-      ctx.log('secure', 'L4 closed');
-    }
+    if (s.level === 4 && s.elevatedUntil && Date.now() > s.elevatedUntil) ctx.closeElevation('closed (time window over)');
   }, 10_000);
 
   // ---- dev / test API ------------------------------------------------------
