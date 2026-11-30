@@ -778,3 +778,13 @@ Change (light theme only unless noted):
 - Home banner: singular "1 warning" / "1 error".
 Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered light overrides), `components/Slider.js`, `screens/HomeScreen.js`
 Status: code (Figma light variables to update with P4-09a)
+
+## DT-80 · Password entry fits the panel (2026-11-30, chat)
+
+Source: chat — "New password screen is off on dark theme, hints and keyboard are not fully visible"
+Change: on the new-password step the bottom keyboard row was cut off (Setup wizard: 24 px under the nav bar in portrait, 30 px in landscape), because an empty error line was always reserved under the rule chips. Now:
+- One line above the field says what to enter; an error takes that same line in red (no reserved empty line).
+- Landscape: that line is hidden and the title bar carries it as the subtitle ("Setup wizard · New password", "Change password · Step 2 of 3 · New password"); errors come as a toast.
+- Same for the Setup wizard, Change password (own) and Set a new password (admin); measured: keyboard ends 8 px above the nav bar / screen edge in both orientations, also with an error showing.
+Where: `components/PasswordRules.js` (`renderPwHeading`, `updatePwHeading`), `wizard/SetupWizard.js`, `users/UserManagement.js`, `users/UserAdmin.js`
+Status: code

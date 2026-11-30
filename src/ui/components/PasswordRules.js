@@ -15,3 +15,25 @@ export function renderPasswordRules(result, { strict = false } = {}) {
     )
     .join('')}</ul>`;
 }
+
+/**
+ * The line above a password field: what to enter, or — in the same place, in red — what is wrong
+ * (no empty error line reserved, so field, rules and keyboard fit the panel; portrait only, the
+ * landscape title bar carries the label and errors come as a toast: `updatePwHeading`).
+ */
+export function renderPwHeading({ label, error = '', caption = false }) {
+  return `<div class="px-1 land:hidden min-h-6" data-pw-heading aria-live="polite">${
+    error
+      ? `<span class="text-label font-semibold text-status-error-ink" data-error>${esc(error)}</span>`
+      : `<span class="${caption ? 't-caption text-muted' : 'text-body font-semibold'}">${esc(label)}</span>`
+  }</div>`;
+}
+
+/** Refresh the heading in place; in landscape (heading hidden) a new error also shows as a toast. */
+export function updatePwHeading(el, ctx, { label, error = '', caption = false, announced }) {
+  const h = el.querySelector('[data-pw-heading]');
+  if (h) h.outerHTML = renderPwHeading({ label, error, caption });
+  const landscape = (document.documentElement.dataset.orientation ?? '').startsWith('landscape');
+  if (landscape && error && error !== announced) ctx.toast.reject(error);
+  return error;
+}

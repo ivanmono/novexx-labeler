@@ -16,7 +16,7 @@
  */
 import { renderPasswordField } from '../LoginScreen.js';
 import { mountKeyboard, renderNumpad, mountNumpad } from '../../components/Keyboard.js';
-import { renderPasswordRules } from '../../components/PasswordRules.js';
+import { renderPasswordRules, renderPwHeading, updatePwHeading } from '../../components/PasswordRules.js';
 import { renderParamRow } from '../../components/ParamRow.js';
 import { renderButton } from '../../components/Button.js';
 import { renderProgressBar } from '../StartupScreen.js';
@@ -99,10 +99,9 @@ export function render(ctx, info, opts = {}) {
     return `
       <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-wizard="password" data-phase="${pw.phase}">
         <div class="land:hidden flex flex-col gap-2">${header()}</div>
-        <div class="flex items-baseline gap-2 px-1"><span class="text-body font-semibold flex-1">${esc(ctx.t(`wizard.pw.${pw.phase}`, { name: u?.name ?? '' }))}</span></div>
+        ${renderPwHeading({ label: ctx.t(`wizard.pw.${pw.phase}`, { name: u?.name ?? '' }), error: pw.error })}
         <div data-pw-host>${renderPasswordField({ value: masked(pw[pw.phase]), shown: pw.show, modeLabel: pw.keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${pw.phase === 'new' ? renderPasswordRules(checkPassword(pw.new, policy()), { strict: pw.strict }) : ''}
-        <div class="text-label text-status-error-ink font-semibold min-h-6 px-1 land:min-h-0" data-error aria-live="polite">${esc(pw.error)}</div>
         <div data-keys></div>
       </div>`;
   };
@@ -171,6 +170,8 @@ export function render(ctx, info, opts = {}) {
 
   ctx.shell.setScreen({
     title: ctx.t('screen.wizard'),
+    // landscape hides the line above the password field: the title bar says what to enter
+    subtitle: step.key === 'password' && run.status.password !== 'done' && (document.documentElement.dataset.orientation ?? '').startsWith('landscape') ? ctx.t(`wizard.pw.${pw.phase}`, { name: account()?.name ?? '' }) : null,
     back: !first,
     branch: node?.branch ?? 'service',
     html: view(),
@@ -180,7 +181,7 @@ export function render(ctx, info, opts = {}) {
         el.querySelector('[data-pw-host]').innerHTML = renderPasswordField({ value: masked(pw[pw.phase]), shown: pw.show, modeLabel: pw.keyMode === 'num' ? 'ABC' : '123', errorLine: false });
         const r = el.querySelector('[data-pw-rules]');
         if (r) r.outerHTML = renderPasswordRules(checkPassword(pw.new, policy()), { strict: pw.strict });
-        el.querySelector('[data-error]').textContent = pw.error;
+        pw.announced = updatePwHeading(el, ctx, { label: ctx.t(`wizard.pw.${pw.phase}`, { name: account()?.name ?? '' }), error: pw.error, announced: pw.announced });
       };
       const typed = (k) => {
         if (k === ' ') return ctx.toast.reject(ctx.t('user.noSpaces'));

@@ -15,7 +15,7 @@
  */
 import { renderPasswordField } from '../LoginScreen.js';
 import { mountKeyboard, renderNumpad, mountNumpad } from '../../components/Keyboard.js';
-import { renderPasswordRules } from '../../components/PasswordRules.js';
+import { renderPasswordRules, renderPwHeading, updatePwHeading } from '../../components/PasswordRules.js';
 import { renderListRow } from '../../components/ListRow.js';
 import { confirmAction } from '../../components/ConfirmDialog.js';
 import { icon } from '../../components/Icon.js';
@@ -43,6 +43,7 @@ export function render(ctx, info, opts = {}) {
   let step = 0;
   const entry = { current: '', new: '', repeat: '' };
   let error = '';
+  let announced = '';
   let show = false;
   let keyMode = 'abc';
   let strict = false;
@@ -101,12 +102,9 @@ export function render(ctx, info, opts = {}) {
     const rules = key === 'new' ? renderPasswordRules(checkPassword(entry.new, policy()), { strict }) : '';
     return `
       <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-mgmt="password" data-step="${key}">
-        <div class="flex items-center gap-2 px-1 land:hidden">
-          <span class="t-caption text-muted flex-1">${esc(ctx.t('mgmt.step', { n: step + 1, of: STEPS.length }))} · ${esc(ctx.t(`mgmt.pw.${key}`))}</span>
-        </div>
+        ${renderPwHeading({ label: `${ctx.t('mgmt.step', { n: step + 1, of: STEPS.length })} · ${ctx.t(`mgmt.pw.${key}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[key]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${rules}
-        <div class="text-label text-status-error-ink font-semibold min-h-6 px-1 land:min-h-0" data-error aria-live="polite">${esc(error)}</div>
         <div data-keys></div>
       </div>`;
   };
@@ -115,6 +113,8 @@ export function render(ctx, info, opts = {}) {
 
   ctx.shell.setScreen({
     title: ctx.t(mode === 'password' ? 'mgmt.changePassword' : `screen.${node.id}`),
+    // landscape hides the step line above the field: the title bar says which step
+    subtitle: mode === 'password' && (document.documentElement.dataset.orientation ?? '').startsWith('landscape') ? `${ctx.t('mgmt.step', { n: step + 1, of: STEPS.length })} · ${ctx.t(`mgmt.pw.${STEPS[step]}`)}` : null,
     branch: node.branch,
     html: view(),
     mount(el) {
@@ -124,7 +124,7 @@ export function render(ctx, info, opts = {}) {
         el.querySelector('[data-pw-host]').innerHTML = renderPasswordField({ value: masked(entry[key()]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false });
         const r = el.querySelector('[data-pw-rules]');
         if (r) r.outerHTML = renderPasswordRules(checkPassword(entry.new, policy()), { strict });
-        el.querySelector('[data-error]').textContent = error;
+        announced = updatePwHeading(el, ctx, { label: `${ctx.t('mgmt.step', { n: step + 1, of: STEPS.length })} · ${ctx.t(`mgmt.pw.${key()}`)}`, error, caption: true, announced });
       };
       const typed = (k) => {
         if (k === ' ') return ctx.toast.reject(ctx.t('user.noSpaces'));

@@ -15,7 +15,7 @@
  */
 import { renderPasswordField } from '../LoginScreen.js';
 import { mountKeyboard, renderNumpad, mountNumpad } from '../../components/Keyboard.js';
-import { renderPasswordRules } from '../../components/PasswordRules.js';
+import { renderPasswordRules, renderPwHeading, updatePwHeading } from '../../components/PasswordRules.js';
 import { renderButton } from '../../components/Button.js';
 import { confirmAction } from '../../components/ConfirmDialog.js';
 import { icon } from '../../components/Icon.js';
@@ -147,6 +147,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
   const entry = { new: '', repeat: '', id: '' };
   let step = 'new';
   let error = '';
+  let announced = '';
   let strict = false;
   let show = false;
   let keyMode = 'abc';
@@ -155,10 +156,9 @@ export function renderAdmin(ctx, info, opts, rerender) {
 
   const resetView = () => `
       <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-mgmt="reset" data-step="${step}">
-        <div class="t-caption text-muted px-1 land:hidden">${esc(target()?.name ?? '')} · ${esc(ctx.t(`mgmt.pw.${step}`))}</div>
+        ${renderPwHeading({ label: `${target()?.name ?? ''} · ${ctx.t(`mgmt.pw.${step}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[step]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${step === 'new' ? renderPasswordRules(checkPassword(entry.new, policy()), { strict }) : ''}
-        <div class="text-label text-status-error-ink font-semibold min-h-6 px-1 land:min-h-0" data-error aria-live="polite">${esc(error)}</div>
         <div data-keys></div>
       </div>`;
 
@@ -183,6 +183,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
 
   ctx.shell.setScreen({
     title: title(),
+    subtitle: mode === 'reset' && (document.documentElement.dataset.orientation ?? '').startsWith('landscape') ? `${target()?.name ?? ''} · ${ctx.t(`mgmt.pw.${step}`)}` : null,
     branch: node.branch,
     html: view(),
     mount(el) {
@@ -200,7 +201,8 @@ export function renderAdmin(ctx, info, opts, rerender) {
           e.classList.toggle('text-text', !!entry.id);
           el.querySelector('[data-id-preview]').textContent = idPreview();
         }
-        el.querySelector('[data-error]').textContent = error;
+        if (mode === 'reset') announced = updatePwHeading(el, ctx, { label: `${target()?.name ?? ''} · ${ctx.t(`mgmt.pw.${step}`)}`, error, caption: true, announced });
+        else el.querySelector('[data-error]').textContent = error;
       };
       const field = () => (mode === 'ids' ? 'id' : step);
       const typed = (k) => {
