@@ -698,3 +698,14 @@ Change:
 - Landscape: two columns (account | language); cards align to the top.
 Where: `src/ui/screens/users/UserManagement.js`, `components/PasswordRules.js`
 Status: code (Figma deferred)
+
+## DT-72 · User Management, L3 face (2026-11-30, P3-16b)
+
+Source: docx §8.14 (L3 face)
+Change:
+- User rows: 48 px level badge, name with "you", role in the level colour · password date; chevron (editable) or lock (read-only); disabled accounts dimmed in their own card with an inline "Enable" button.
+- Account page: header, a secondary password button, choice chips for level / log-off / language (as Create User, DT-70), ParamID chips (ID in Ioskeley, name muted, remove mark) with a dashed "Add ParamID" chip; a red "Disable account" button at the end (green "Enable" when disabled). Changes apply on tap, no Save.
+- ParamID entry: one field with the ID and the parameter name live beside it, number keys below.
+- Read-only states are shown before tapping (lock on the row, a note on the page, dimmed chips) and explained when tapped.
+Where: `src/ui/screens/users/UserAdmin.js`, `src/core/users.js`
+Status: code (Figma deferred)

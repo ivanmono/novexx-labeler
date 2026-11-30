@@ -10,7 +10,7 @@
  *       log-out and is not kept over a restart (the temporary language lives in memory only).
  *     - Disable my account: destructive confirmation that says you are logged out at once and
  *       need an administrator (L3) to enable it again; then disabled, logged, logged out.
- *   L3 (P3-16b): the user list — until then L3 sees the own-account face as well.
+ *   L3 (P3-16b, UserAdmin.js): the user list and per-account settings.
  * Level 0 has no access (node accessRead 1).
  */
 import { renderPasswordField } from '../LoginScreen.js';
@@ -23,6 +23,7 @@ import { passwordPolicy, checkPassword, checkPasswordReuse, PASSWORD_MAX } from 
 import { currentLanguage, languageFromOption } from '../../../core/i18n.js';
 import { fmtDate } from '../../format.js';
 import { esc, cx, onAction } from '../../html.js';
+import { renderAdmin } from './UserAdmin.js';
 
 const LANGS = [
   { code: 'en', label: 'English' },
@@ -31,6 +32,8 @@ const LANGS = [
 const STEPS = ['current', 'new', 'repeat'];
 
 export function render(ctx, info, opts = {}) {
+  // L3 and above: the administration face (P3-16b); the own password change keeps the own face
+  if (ctx.level >= 3 && opts.face !== 'own') return renderAdmin(ctx, info, opts, (o) => render(ctx, info, o));
   const { arg } = info;
   const node = ctx.node(arg);
   const session = ctx.store.get('session');

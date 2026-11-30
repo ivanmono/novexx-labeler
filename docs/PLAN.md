@@ -4,6 +4,7 @@
 
 Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
+- **User Management, L3 face done (2026-11-30, P3-16b, DT-72).**
 - **User Management, own account (L1/L2) done (2026-11-30, P3-16a, DT-71).**
 - **User Settings verified (2026-11-30, P3-15).**
 - **Create New User done (2026-11-30, P3-14, DT-70).** Figma jobs are deferred for now (2026-11-30).
@@ -53,7 +54,7 @@ Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 1. ~~Close Phase 2 in code~~ — done 2026-11-09 (P2-10, P2-14, P2-15).
 2. ~~P2-17 Figma catch-up~~ — done 2026-11-09 (presentation set); remaining portrait frames with P4-09.
 3. **G2-3 gate** with the designer: favourites, HMI screen, edit behaviour, plus sign-off on #51 / #52.
-4. **Phase 3**: ~~P3-01 shared pieces~~, ~~P3-02 … P3-04 formats~~ (done 2026-11-10); ~~P3-05 Speed Test~~, ~~P3-06 IO-Test~~, ~~P3-07~~, ~~P3-08~~, ~~P3-09~~, ~~P3-10~~, ~~P3-11~~, ~~P3-12~~, ~~P3-13~~, ~~P3-14~~, ~~P3-15~~, ~~P3-16a~~; next P3-16b User Management (L3) (G3-1 held, reviewed with G3-2). Build it
+4. **Phase 3**: ~~P3-01 shared pieces~~, ~~P3-02 … P3-04 formats~~ (done 2026-11-10); ~~P3-05 Speed Test~~, ~~P3-06 IO-Test~~, ~~P3-07~~, ~~P3-08~~, ~~P3-09~~, ~~P3-10~~, ~~P3-11~~, ~~P3-12~~, ~~P3-13~~, ~~P3-14~~, ~~P3-15~~, ~~P3-16a~~, ~~P3-16b~~; next P3-17 Secure Code (G3-1 held, reviewed with G3-2). Build it
    straight at the board sizes, portrait and landscape together, since landscape is no longer a late pass.
 
 ## Context

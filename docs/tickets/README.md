@@ -102,7 +102,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P3-14](P3-14.md)   | Create New User                                                | L    | done   |
 | [P3-15](P3-15.md)   | User Settings list                                             | S    | done   |
 | [P3-16a](P3-16a.md) | User Management, L1/L2 face                                    | M    | done   |
-| [P3-16b](P3-16b.md) | User Management, L3 face                                       | L    | todo   |
+| [P3-16b](P3-16b.md) | User Management, L3 face                                       | L    | done   |
 | [P3-17](P3-17.md)   | Secure Code                                                    | L    | todo   |
 | [P3-18](P3-18.md)   | Country Settings                                               | S    | todo   |
 | [P3-19](P3-19.md)   | Reporting QR                                                   | S    | todo   |
