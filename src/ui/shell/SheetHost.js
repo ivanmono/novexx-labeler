@@ -23,7 +23,7 @@ export function renderSheet({
   <div class="sheet sheet--page absolute inset-0 z-30 flex flex-col" data-sheet data-page>
     <header class="title-bar h-title shrink-0 flex items-center gap-2 px-3 border-b border-line-soft"${branch ? ` style="box-shadow:inset 6px 0 0 var(--hmi-branch-${esc(branch)})"` : ''}>
       <button type="button" class="pressable h-title w-touch -ml-3 grid place-items-center rounded-md text-chrome" data-action="close" aria-label="${esc(closeLabel ?? t('nav.back'))}">${icon('back', { size: 32 })}</button>
-      <h2 class="title-bar__title text-title font-bold truncate leading-tight min-w-0 flex-1">${esc(title ?? '')}</h2>
+      <h2 class="title-bar__title text-title font-bold truncate leading-tight min-w-0 flex-1" data-fit="22">${esc(title ?? '')}</h2>
     </header>
     <section class="sheet__panel flex-1 min-h-0" role="dialog" aria-modal="true" aria-label="${esc(title ?? '')}" data-cmp="Sheet" data-cmp-props="State=page"${wide ? ' data-wide' : ''}>
       <div class="sheet__body flex-1 min-h-0 scroll-y p-4 pb-7 land:pb-4 flex flex-col" data-sheet-body data-cmp-slot="body">
@@ -38,7 +38,7 @@ export function renderSheet({
       <div class="flex flex-col min-h-0 w-full rounded-b-none!">
         <div class="flex items-center gap-2 px-4 pt-2">
           <span class="sheet__grip mx-auto absolute left-1/2 -translate-x-1/2 top-1.5 w-10 h-1 rounded-pill bg-line" aria-hidden="true"></span>
-          <h2 class="text-body-lg font-semibold truncate flex-1 min-w-0">${esc(title ?? '')}</h2>
+          <h2 class="text-body-lg font-semibold truncate flex-1 min-w-0" data-fit="20">${esc(title ?? '')}</h2>
           <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome -mr-2" data-action="close" aria-label="${esc(closeLabel ?? t('action.close'))}">${icon('plus', { size: 28, class: 'rotate-45' })}</button>
         </div>
         <div class="sheet__body px-4 pb-4 min-h-0 scroll-y" data-sheet-body data-cmp-slot="body">${body}</div>

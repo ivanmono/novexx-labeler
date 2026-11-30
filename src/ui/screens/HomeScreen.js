@@ -32,7 +32,7 @@ export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape
           <div class="${cx('h-full p-3 min-h-[114px] land:min-h-0 flex items-center gap-3', tight && 'land:py-2.5')}">
             ${node ? icon(node.icon, { size: 32, class: `text-branch-${node.branch ?? 'settings'} shrink-0` }) : ''}
             <span class="min-w-0 flex-1 flex flex-col gap-1 land:gap-0.5">
-              <span class="text-body land:text-body-lg font-semibold line-clamp-2">${esc(paramLabel(ctx, p))}</span>
+              <span class="text-body land:text-body-lg font-semibold line-clamp-2" data-fit="17" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
               <span class="block t-param font-bold text-body text-brand-hi truncate" data-quick-value="${p.id}">${esc(formatParamValue(ctx, p))}</span>
             </span>
           </div>

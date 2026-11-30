@@ -54,7 +54,7 @@ export function render(ctx, { arg }) {
     const st = m().speedTest;
     const r = st.result;
     const row = (label, value, attr = '') =>
-      `<div class="flex items-baseline justify-between gap-4 min-h-touch-row border-b border-line-soft last:border-b-0" ${attr}><span class="text-body text-muted">${esc(label)}</span><span class="t-param text-body-lg text-right whitespace-nowrap">${value}</span></div>`;
+      `<div class="flex items-baseline justify-between gap-4 min-h-touch-row border-b border-line-soft last:border-b-0" ${attr}><span class="text-body text-muted">${esc(label)}</span><span class="t-param text-body-lg land:text-body text-right whitespace-nowrap">${value}</span></div>`;
     let body;
     if (st.running)
       body = `<p class="text-body text-muted py-4" data-result-state="running">${esc(ctx.t('list.loading'))}</p>`;

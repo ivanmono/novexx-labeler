@@ -59,7 +59,7 @@ export function render(ctx, { arg }) {
   const commentField = (editing = false) => `
     <div class="pressable" data-action="edit" role="textbox" aria-multiline="true" aria-label="${esc(ctx.t('report.comment'))}" data-comment>
       <div class="card-border card-border--strong"><div class="${cx('relative px-4 pt-3 pb-2 flex flex-col gap-1 min-h-[124px]', editing ? 'land:min-h-0 land:py-2' : 'land:min-h-[112px]')}">
-        <span class="${cx('flex-1 text-body leading-snug break-words line-clamp-3 whitespace-pre-wrap', editing && 'land:line-clamp-2 land:pr-16', comment ? 'text-text' : 'text-faint/60 land:text-label')}" data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
+        <span class="${cx('flex-1 text-body leading-snug break-words line-clamp-3 whitespace-pre-wrap', editing && 'land:line-clamp-2 land:pr-16', comment ? 'text-text' : 'text-faint/60 land:text-label')}" ${comment ? '' : 'data-fit="16"'} data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
         <span class="${cx('t-caption text-faint/60 self-end', editing && 'land:absolute land:right-4 land:bottom-2')}" data-count>${comment.length}/${COMMENT_MAX}</span>
       </div></div>
     </div>`;

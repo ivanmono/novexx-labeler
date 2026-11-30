@@ -122,7 +122,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P4-02a](P4-02a.md) | Landscape pass: shell, home, menus, parameter screens   | L    | done   |
 | [P4-02b](P4-02b.md) | Landscape pass: special screens and 180-degree check    | L    | done   |
 | [G4-2](G4-2.md)     | **Gate: landscape**                                     | -    | todo   |
-| [P4-03](P4-03.md)   | German pass and 30 % length audit                       | M    | todo   |
+| [P4-03](P4-03.md)   | German pass and 30 % length audit                       | M    | done   |
 | [G4-3](G4-3.md)     | **Gate: German, touch targets, states, performance**    | -    | todo   |
 | [P4-04](P4-04.md)   | Touch target audit                                      | S    | todo   |
 | [P4-05](P4-05.md)   | Empty, loading, error states audit                      | M    | todo   |

@@ -818,3 +818,15 @@ Change (landscape unless noted):
 - Reporting: the empty comment field's hint uses the label size, so the whole hint fits its three lines.
 Where: `service/SpeedTest.js`, `wizard/SetupWizard.js`, `users/SecureCode.js`, `components/ListRow.js`, `components/ParamRow.js` (`@container` on the row), `service/FwUpdate.js`, `help/Search.js`, `service/Reporting.js`
 Status: code
+
+## DT-84 · German pass: every text in German, long words fit (2026-11-30, P4-03)
+
+Source: plan P4-03, docx §11 (German ~30 % longer), German layout walks in portrait and landscape
+Change:
+- All 964 texts have German; the 330 parameter names, option texts and TextResID texts the Excel lacked are drafts (open point #75). "IO" in the diagnosis log is "E/A".
+- Fit to box: titles (title bar, editor pages, sheets), home quick-tile names, the nav name and the rail labels (Zurück, Menü) step their font size down until a long German word fits, to a minimum (22 px titles, 17 px tiles, 15 px nav name, 12 px rail labels); the four home tiles share one size. Also fixes the English portrait title "User modified Parameters".
+- Values in parameter rows may take three lines (were two); defaults, search names and user-list lines wrap instead of "…".
+- Dialogs: the modal now really stops at the screen height, so a long German error text scrolls and OK stays visible (the E-207 detail in landscape had OK off the screen).
+- Landscape: speed-test result values at body size; FW-Update column captions, "Stattdessen überschreiben" and the empty Reporting hint fit their boxes; the rail buttons keep 6 px from the edge.
+Where: `src/ui/fit.js` (new, watched from `shell/AppShell.js`), `shell/TitleBar.js`, `shell/SheetHost.js`, `shell/NavBar.js`, `shell/ModalHost.js`, `HomeScreen.js`, `ParamListScreen.js`, `components/ParamRow.js`, `help/Search.js`, `users/UserAdmin.js`, `service/SpeedTest.js`, `service/FwUpdate.js`, `service/Reporting.js`, `formats/CreateFormat.js`, `data/i18n/de.generated.json`
+Status: code (German texts to review by PID)

@@ -52,7 +52,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
         ${badge(u)}
         <span class="flex-1 min-w-0 flex flex-col">
           <span class="flex items-baseline gap-2 min-w-0"><span class="text-body font-semibold truncate">${esc(u.name)}</span>${u.id === selfId ? `<span class="t-caption text-brand-hi shrink-0">${esc(ctx.t('admin.you'))}</span>` : ''}</span>
-          <span class="text-label text-muted truncate"><span class="text-level-${u.level} font-semibold">${esc(ctx.t(`level.${u.level}`))}</span> · ${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</span>
+          <span class="text-label text-muted break-words"><span class="text-level-${u.level} font-semibold">${esc(ctx.t(`level.${u.level}`))}</span> · ${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</span>
         </span>
         ${u.enabled ? icon(editable ? 'chevron' : 'lock', { size: 22, class: 'text-faint shrink-0' }) : `<span class="pressable px-3 min-h-[52px] grid place-items-center rounded-md bg-surface-2 text-label font-semibold" data-action="enable" data-uid="${esc(u.id)}">${esc(ctx.t('admin.enable'))}</span>`}
       </button>`;

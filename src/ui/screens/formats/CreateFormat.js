@@ -91,7 +91,7 @@ export function render(ctx, info) {
         dup.hidden = !taken;
         hint.hidden = !!taken || !!error;
         dup.innerHTML = taken
-          ? `<button type="button" class="pressable h-touch-row px-4 rounded-md bg-surface-2 text-label font-semibold flex items-center justify-center gap-2 land:max-w-[260px]" data-action="overwriteInstead">${icon('save', { size: 24, class: 'shrink-0' })}<span class="truncate">${esc(ctx.t('format.overwriteInstead'))}</span></button>`
+          ? `<button type="button" class="pressable h-touch-row px-4 rounded-md bg-surface-2 text-label font-semibold flex items-center justify-center gap-2 land:max-w-[260px]" data-action="overwriteInstead">${icon('save', { size: 24, class: 'shrink-0' })}<span class="truncate" data-fit="16">${esc(ctx.t('format.overwriteInstead'))}</span></button>`
           : '';
         dup.dataset.id = taken?.id ?? '';
       };

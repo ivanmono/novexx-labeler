@@ -121,9 +121,11 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
         const cy = (r.top + r.bottom) / 2;
         if (cx < 0 || cy < 0 || cx > W || cy > H) continue;
         let visibleInScroll = true;
+        let scroller = null;
         for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) {
           const ns = getComputedStyle(n);
           if (scrolls(ns.overflowX) || scrolls(ns.overflowY)) {
+            scroller ??= n;
             const nr = n.getBoundingClientRect();
             if (cy < nr.top || cy > nr.bottom || cx < nr.left || cx > nr.right) visibleInScroll = false;
           }
@@ -132,7 +134,10 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
         const top = document.elementFromPoint(cx, cy);
         // a sheet or modal over the page covers it on purpose: only a cover within the same layer counts
         const layer = (n) => n?.closest('[data-sheet], [role="dialog"], .modal, .toast') ?? null;
-        if (top && top !== el && !el.contains(top) && !top.contains(el) && !top.closest(ignore) && layer(top) === layer(el)) {
+        // something outside a scroll area over its content (the level badge over the list's last row)
+        // is fine while the area can still scroll the text clear
+        const scrollsClear = scroller && top && !scroller.contains(top) && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;
+        if (top && top !== el && !el.contains(top) && !top.contains(el) && !top.closest(ignore) && layer(top) === layer(el) && !scrollsClear) {
           item('covered', { by: pathOf(top) });
         }
       }
@@ -145,11 +150,12 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
 export const LANDSCAPES = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped', 'landscape-rh-flipped'];
 
 /**
- * Visit each state in each landscape orientation, audit the layout and take a screenshot (P4-02a/b).
+ * Visit each state in each orientation (all four landscapes unless given), audit the layout and take
+ * a screenshot (P4-02a/b; P4-03 runs it in German, portrait and landscape).
  * STATES: [name, route, level, step?] — step(page) brings the screen into the state.
  * @returns {Promise<Record<string, object[]|string>>} findings per `name--orientation`
  */
-export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES }) {
+export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES, lang = 'en' }) {
   const report = {};
   page.setDefaultTimeout(5000);
   for (const orientation of orientations) {
@@ -158,7 +164,7 @@ export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, ori
       // a fresh start for every state: earlier states saved data (formats, passwords) in this browser
       await page.goto('/src/data/meta.json');
       await page.evaluate(() => localStorage.clear());
-      await open(page, route, { level, orientation });
+      await open(page, route, { level, orientation, lang });
       await hideDev(page);
       if (step) await step(page).catch((e) => (report[`${key}-error`] = String(e).slice(0, 160)));
       await page.waitForTimeout(300);

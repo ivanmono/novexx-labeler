@@ -1,0 +1,53 @@
+/**
+ * Fit text to its box (P4-03): an element marked `data-fit="<min px>"` steps its font size down
+ * until its text no longer overflows (one-line ellipsis, or a line clamp with a long word), but not
+ * below the minimum. Used where a German word is longer than the box: titles, home tiles, the nav
+ * name. Elements sharing `data-fit-group` end at the same size (the smallest any of them needed),
+ * so a row of tiles stays even. Re-runs whenever the HMI's DOM changes (screens, language and
+ * orientation all re-render).
+ */
+const overflows = (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+
+export function fit(el) {
+  el.style.fontSize = '';
+  const min = Number(el.dataset.fit) || 16;
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  for (let guard = 0; guard < 24 && size > min && overflows(el); guard++) {
+    size = Math.max(min, size - 1);
+    el.style.fontSize = `${size}px`;
+  }
+}
+
+export function fitAll(root = document) {
+  const groups = new Map();
+  for (const el of root.querySelectorAll('[data-fit]')) {
+    fit(el);
+    const g = el.dataset.fitGroup;
+    if (g) groups.set(g, [...(groups.get(g) ?? []), el]);
+  }
+  for (const els of groups.values()) {
+    const size = Math.min(...els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    for (const el of els) el.style.fontSize = `${size}px`;
+  }
+}
+
+/** Watch `root` and fit after every change (batched per frame). */
+export function watchFit(root) {
+  let queued = false;
+  const run = () => {
+    queued = false;
+    fitAll(root);
+  };
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(run);
+  };
+  // style changes made by fit() are attribute mutations and are not observed: no loop
+  new MutationObserver(schedule).observe(root, { childList: true, subtree: true, characterData: true });
+  addEventListener('resize', schedule);
+  // a web font arriving later changes every width without touching the DOM
+  document.fonts?.ready.then(schedule);
+  document.fonts?.addEventListener?.('loadingdone', schedule);
+  schedule();
+}

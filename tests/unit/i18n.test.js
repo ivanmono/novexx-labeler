@@ -12,12 +12,12 @@ describe('i18n', () => {
     expect(t('screen.start')).toBe('Start');
     expect(t('toast.needsLevel', { n: 3 })).toBe('Needs access level 3');
   });
-  it('German with English fallback', () => {
+  it('German texts', () => {
     setLanguage('de');
     expect(t('nav.menu')).toBe('Menü');
     expect(t('screen.hmi')).toBe('HMI');
     expect(t('param.900')).toBe('Diagnoseaufzeichnung');
-    expect(t('tr6')).toBe('Speed Selection'); // not translated yet → English
+    expect(t('tr6')).toBe('Geschwindigkeitsauswahl'); // P4-03 draft
   });
   it('unknown languages fall back to English', () => {
     setLanguage(languageFromOption(512)); // Chinese
@@ -40,9 +40,9 @@ describe('i18n', () => {
     setLanguage('en');
     expect(fmtNumber(12.5, 1)).toBe('12.5');
   });
-  it('length audit reports missing German', () => {
+  it('length audit: no German missing (P4-03)', () => {
     const a = auditLengths();
-    expect(a.missing.length).toBeGreaterThan(0);
+    expect(a.missing).toEqual([]);
     expect(Array.isArray(a.tooLong)).toBe(true);
   });
 });

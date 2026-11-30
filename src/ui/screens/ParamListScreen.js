@@ -117,7 +117,7 @@ export function render(ctx, { arg }, nodeOverride = null) {
     r.kind === 'header'
       ? renderGroupHeader(r.label)
       : r.kind === 'planned'
-        ? `<div class="flex items-center gap-3 px-4 min-h-touch-row text-muted"><span class="text-body truncate">${esc(r.label)}</span><span class="t-caption text-faint">${esc(ctx.t('list.planned'))}</span></div>`
+        ? `<div class="flex items-center gap-3 px-4 min-h-touch-row text-muted"><span class="text-body truncate" data-fit="18">${esc(r.label)}</span><span class="t-caption text-faint">${esc(ctx.t('list.planned'))}</span></div>`
         : renderParamRow(r);
   // Favourites (DT-25): one card per parameter, with the screen it lives on; no star (all are)
   const favRow = (r) => {

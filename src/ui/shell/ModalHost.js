@@ -12,7 +12,7 @@ export function renderModal({ kind = 'info', title, body = '', destructive = fal
   const iconName = kind === 'error' ? 'alarm' : kind === 'help' ? 'help' : kind === 'confirm' ? (destructive ? 'alarm' : 'check') : 'help';
   const tone = kind === 'error' || destructive ? 'text-status-error-ink' : 'text-brand-hi';
   return `
-  <div class="modal absolute inset-0 z-40 grid place-items-center p-4 bg-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-kind="${kind}">
+  <div class="modal absolute inset-0 z-40 grid grid-rows-[minmax(0,1fr)] place-items-center p-4 bg-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-kind="${kind}">
     <div class="card-border card-border--strong w-full max-w-[440px] max-h-full flex ${extraClass}" data-cmp="Modal" data-cmp-props="Kind=${kind},Destructive=${destructive ? 'yes' : 'no'}">
       <div class="flex flex-col min-h-0 w-full">
         <div class="flex items-start gap-3 px-6 pt-7 pb-6">

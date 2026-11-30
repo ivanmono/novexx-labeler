@@ -7,6 +7,7 @@ import { mountStatusBar } from './StatusBar.js';
 import { mountNavBar } from './NavBar.js';
 import { renderTitleBar } from './TitleBar.js';
 import { createToaster } from './Toast.js';
+import { watchFit } from '../fit.js';
 import { createModalHost } from './ModalHost.js';
 import { createSheetHost } from './SheetHost.js';
 import { mountStandby } from './Standby.js';
@@ -32,6 +33,7 @@ export function mountAppShell(root, ctx) {
   const modal = createModalHost(root);
   const sheet = createSheetHost(main);
   const unmountStandby = mountStandby(root, ctx);
+  watchFit(root);
 
   let currentUnmount = null;
   let disposeTitle = null;

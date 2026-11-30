@@ -49,7 +49,7 @@ export function render(ctx, info) {
     const home = ctx.node(screen);
     return `<button type="button" class="${cx('pressable w-full text-left flex items-center gap-3 px-4 py-2.5 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="open" data-pid="${p.id}" data-screen="${esc(screen)}">
         <span class="flex-1 min-w-0 flex flex-col gap-0.5">
-          <span class="flex items-baseline gap-2 min-w-0"><span class="text-label font-semibold truncate">${esc(paramLabel(ctx, p))}</span><span class="t-param text-caption text-faint shrink-0">${p.id}</span></span>
+          <span class="flex items-baseline gap-2 min-w-0"><span class="text-label font-semibold break-words min-w-0">${esc(paramLabel(ctx, p))}</span><span class="t-param text-caption text-faint shrink-0">${p.id}</span></span>
           <span class="text-label break-words text-branch-${esc(home?.branch ?? 'settings')}" data-path>${esc(pathOf(screen))}</span>
         </span>
         <span class="text-label font-semibold text-right shrink-0 max-w-[40%] break-words line-clamp-2" data-value>${esc(formatParamValue(ctx, p))}</span>

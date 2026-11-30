@@ -69,7 +69,7 @@ export function renderParamRow(row) {
       <span class="${cx('col-start-1 row-start-2 text-label font-semibold line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
       <span class="col-start-1 row-start-3 t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
       ${valueBox('col-start-2 row-start-2 flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
-      ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint truncate max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}
+      ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint break-words max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}
     </${tag}>`
     : '';
   const main =
@@ -85,7 +85,7 @@ export function renderParamRow(row) {
           <span class="t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
         </span>
       </span>
-      ${valueBox('flex items-center gap-2 shrink-0 max-w-[45%] @max-sm:max-w-[62%]', 'text-label line-clamp-2 break-words min-w-0')}
+      ${valueBox('flex items-center gap-2 shrink-0 max-w-[45%] @max-sm:max-w-[62%]', 'text-label line-clamp-3 break-words min-w-0')}
     </${tag}>`;
   // the help indicator is its own touch target (docx §7.1), so the row keeps one action
   const helpBtn = help
