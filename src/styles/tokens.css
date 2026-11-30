@@ -183,19 +183,19 @@
   --hmi-line: var(--raw-light-300);
   --hmi-line-soft: color-mix(in srgb, var(--raw-light-300) 60%, transparent);
   --hmi-text: var(--raw-light-900);
-  --hmi-text-muted: var(--raw-light-600);
+  --hmi-text-muted: #525c6b; /* light: one step darker so faint can sit below it and still read (P4-01b) */
   /* light: a solid faint that still reads 4.5:1 on white (was 60 % of light-600 = 2.4:1; P4-01a) */
-  --hmi-text-faint: #6b7482;
+  --hmi-text-faint: #5f6876;
   --hmi-chrome: #5b6677;
 
   --hmi-brand: var(--raw-brand-500);
-  --hmi-brand-hi: #176e66; /* light: 5.2:1 even on the form surface (P4-01a) */
+  --hmi-brand-hi: #115a54; /* light: readable on the form surface and on brand tints (P4-01a/b) */
   --hmi-brand-deep: var(--raw-brand-700);
-  --hmi-on-brand: #ffffff;
+  --hmi-on-brand: #04121a; /* light: dark text on teal and status fills, as in dark (white read 3.1:1; P4-01b) */
 
   --hmi-status-ready: var(--raw-brand-500);
   --hmi-status-pause: var(--raw-light-600);
-  --hmi-status-run-ink: #137a3a; /* light: 5.4:1 on white, 4.6 on the form surface (P4-01a) */
+  --hmi-status-run-ink: #0e6630; /* light: readable on white, the form surface and its own tint (P4-01a/b) */
   --hmi-status-standby-ink: #8a6800; /* light: yellow-700 read 3.2:1 as text (P4-01a) */
   /* light: inks dark enough for their own 20 % tint (banner, tags) and white (P4-01a) */
   --hmi-status-error-ink: #b02623;

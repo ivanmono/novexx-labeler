@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { open, hideDev } from './helpers.js';
-import { auditContrast } from './contrast.js';
+import { lightAudit } from './contrast.js';
 
 // P4-01a: every Phase 1-2 screen in the light theme passes WCAG contrast (4.5:1 text, 3:1 large text
 // and lone symbols); disabled controls are exempt (WCAG 1.4.3). One screenshot per state for review.
@@ -34,18 +34,7 @@ const STATES = [
 
 test('light theme: Phase 1-2 screens pass contrast', async ({ page }, testInfo) => {
   test.setTimeout(240_000);
-  const report = {};
-  page.setDefaultTimeout(5000);
-  for (const [name, route, level, step] of STATES) {
-    await page.goto('about:blank');
-    await open(page, route, { level, theme: 'light' });
-    await page.evaluate(() => window.__hmi.set('theme', 'light'));
-    await hideDev(page);
-    if (step) await step(page).catch((e) => (report[name + '-error'] = String(e).slice(0, 120)));
-    await page.waitForTimeout(350);
-    report[name] = (await auditContrast(page, { root: 'body' })).filter((i) => !i.disabled);
-    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
-  }
+  const report = await lightAudit(page, testInfo, STATES, { open, hideDev });
   const failing = Object.fromEntries(Object.entries(report).filter(([, v]) => !Array.isArray(v) || v.length));
   expect(failing).toEqual({});
 });

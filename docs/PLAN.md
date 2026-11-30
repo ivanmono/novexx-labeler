@@ -4,7 +4,7 @@
 
 Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
-- **Light theme pass, shell and standard screens done (2026-11-30, P4-01a, DT-79):** contrast audit test, light tokens fixed.
+- **Light theme pass done (2026-11-30, P4-01a/b, DT-79, DT-81):** contrast audit over all Phase 1–3 screens, light tokens fixed, secondary buttons outlined in light.
 - **Setup wizard done (2026-11-30, P3-21, DT-77).** All Phase 3 screens are built; Figma frames (P3-22a–c) deferred.
 - **Search done (2026-11-30, P3-20, DT-76).**
 - **Reporting QR done (2026-11-30, P3-19, DT-75).**

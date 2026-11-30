@@ -788,3 +788,14 @@ Change: on the new-password step the bottom keyboard row was cut off (Setup wiza
 - Same for the Setup wizard, Change password (own) and Set a new password (admin); measured: keyboard ends 8 px above the nav bar / screen edge in both orientations, also with an error showing.
 Where: `components/PasswordRules.js` (`renderPwHeading`, `updatePwHeading`), `wizard/SetupWizard.js`, `users/UserManagement.js`, `users/UserAdmin.js`
 Status: code
+
+## DT-81 · Light theme contrast, special screens (2026-11-30, P4-01b)
+
+Source: plan P4-01b, docx §5.2 / §10.1, automated audit over 44 Phase 3 states
+Change (light theme only):
+- Text on teal and status fills is dark (#04121a), as in the dark theme; white read 3.1:1 on the teal.
+- Muted text #525c6b (was light-600), faint #5f6876 (was #6b7482): faint now also reads on grey tints and the form surface.
+- brand-hi #115a54, run ink #0e6630: readable on brand and run tints (selected rows, "Changed" chips).
+- Secondary buttons: white fill with a 1 px line outline; the grey fill matched the bottom of the page gradient and the button vanished (wizard Back, IO-Test "All outputs back to normal", Backup "Create backup here").
+Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered `.btn-secondary` light override), `components/Button.js` (`btn-secondary` class)
+Status: code (Figma light variables to update with P4-09a)

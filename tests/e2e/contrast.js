@@ -117,3 +117,24 @@ export async function auditContrast(page, { root = '.hmi' } = {}) {
     return out;
   }, root);
 }
+
+/**
+ * Visit each state in the light theme, audit it and take a screenshot (P4-01a/b).
+ * STATES: [name, route, level, step?] — step(page) brings the screen into the state.
+ * @returns {Promise<Record<string, object[]|string>>} findings per state (disabled ones dropped)
+ */
+export async function lightAudit(page, testInfo, STATES, { open, hideDev }) {
+  const report = {};
+  page.setDefaultTimeout(5000);
+  for (const [name, route, level, step] of STATES) {
+    await page.goto('about:blank');
+    await open(page, route, { level, theme: 'light' });
+    await page.evaluate(() => window.__hmi.set('theme', 'light'));
+    await hideDev(page);
+    if (step) await step(page).catch((e) => (report[`${name}-error`] = String(e).slice(0, 160)));
+    await page.waitForTimeout(350);
+    report[name] = (await auditContrast(page, { root: 'body' })).filter((i) => !i.disabled);
+    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+  }
+  return report;
+}

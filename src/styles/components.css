@@ -641,3 +641,9 @@
 [data-theme='light'] .nav-bar__btn.opacity-60 {
   opacity: 0.9;
 }
+/* secondary buttons: in light the grey fill matched the page bottom and the button vanished
+   (wizard Back, IO-Test "All outputs back to normal"); white with a thin outline reads anywhere (P4-01b) */
+[data-theme='light'] .btn-secondary {
+  background: var(--hmi-surface);
+  box-shadow: inset 0 0 0 1px var(--hmi-line);
+}
