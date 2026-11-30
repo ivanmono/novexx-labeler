@@ -105,7 +105,7 @@ export function render(ctx, info, opts = {}) {
         ${renderPwHeading({ label: `${ctx.t('mgmt.step', { n: step + 1, of: STEPS.length })} · ${ctx.t(`mgmt.pw.${key}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[key]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${rules}
-        <div data-keys></div>
+        <div class="${key === 'new' ? '' : 'mt-4 land:mt-0'}" data-keys></div>
       </div>`;
   };
 

@@ -159,7 +159,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
         ${renderPwHeading({ label: `${target()?.name ?? ''} · ${ctx.t(`mgmt.pw.${step}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[step]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${step === 'new' ? renderPasswordRules(checkPassword(entry.new, policy()), { strict }) : ''}
-        <div data-keys></div>
+        <div class="${step === 'new' ? '' : 'mt-4 land:mt-0'}" data-keys></div>
       </div>`;
 
   const idPreview = () => {

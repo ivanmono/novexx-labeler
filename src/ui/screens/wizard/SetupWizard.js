@@ -102,7 +102,7 @@ export function render(ctx, info, opts = {}) {
         ${renderPwHeading({ label: ctx.t(`wizard.pw.${pw.phase}`, { name: u?.name ?? '' }), error: pw.error })}
         <div data-pw-host>${renderPasswordField({ value: masked(pw[pw.phase]), shown: pw.show, modeLabel: pw.keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${pw.phase === 'new' ? renderPasswordRules(checkPassword(pw.new, policy()), { strict: pw.strict }) : ''}
-        <div data-keys></div>
+        <div class="${pw.phase === 'new' ? '' : 'mt-4 land:mt-0'}" data-keys></div>
       </div>`;
   };
 

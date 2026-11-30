@@ -830,3 +830,10 @@ Change:
 - Landscape: speed-test result values at body size; FW-Update column captions, "Stattdessen überschreiben" and the empty Reporting hint fit their boxes; the rail buttons keep 6 px from the edge.
 Where: `src/ui/fit.js` (new, watched from `shell/AppShell.js`), `shell/TitleBar.js`, `shell/SheetHost.js`, `shell/NavBar.js`, `shell/ModalHost.js`, `HomeScreen.js`, `ParamListScreen.js`, `components/ParamRow.js`, `help/Search.js`, `users/UserAdmin.js`, `service/SpeedTest.js`, `service/FwUpdate.js`, `service/Reporting.js`, `formats/CreateFormat.js`, `data/i18n/de.generated.json`
 Status: code (German texts to review by PID)
+
+## DT-85 · Keyboard clear of the password field (2026-11-30, chat)
+
+Source: chat — "keyboard is too close to input on Setup Wizard first screen"
+Change: on password steps without the rule chips (delivery / current password, repeat), the keyboard started 8 px under the field. Portrait now leaves 24 px (16 px more); the keyboard still ends 64 px above the nav bar. The "new password" step keeps its spacing (the chips sit between), landscape is unchanged (no spare height).
+Where: `wizard/SetupWizard.js`, `users/UserManagement.js` (own password change), `users/UserAdmin.js` (set a new password)
+Status: code
