@@ -282,10 +282,14 @@
     transform: rotate(180deg);
     max-height: 200px;
   }
+  /* the elevated-access note wraps to two balanced vertical lines instead of being cut (P4-02a) */
   [data-orientation^='landscape'] .status-bar__secure {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     max-height: 200px;
+    text-wrap: balance;
+    line-height: 1.15;
+    text-align: center;
   }
   [data-orientation^='landscape'] .status-bar__icons {
     flex-direction: column;

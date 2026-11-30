@@ -54,7 +54,7 @@ export function renderStatusBar({ machine, getParam, session, orientation = layo
       <span class="status-bar__dot size-3 rounded-pill bg-${st.color} shrink-0" aria-hidden="true"></span>
       <span class="status-bar__label text-body-sm font-semibold text-text truncate">${esc(t(st.label))}</span>
     </div>
-    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-semibold truncate" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
+    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-semibold truncate land:whitespace-normal land:overflow-visible land:text-clip" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
     <div class="status-bar__icons flex items-center gap-3" data-icons>
       ${icons.map((i) => icon(i.name, { size: 24, label: i.title, class: cx(i.accent && 'text-status-error') })).join('')}
     </div>

@@ -799,3 +799,10 @@ Change (light theme only):
 - Secondary buttons: white fill with a 1 px line outline; the grey fill matched the bottom of the page gradient and the button vanished (wizard Back, IO-Test "All outputs back to normal", Backup "Create backup here").
 Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered `.btn-secondary` light override), `components/Button.js` (`btn-secondary` class)
 Status: code (Figma light variables to update with P4-09a)
+
+## DT-82 · Landscape: elevated-access note wraps instead of being cut (2026-11-30, P4-02a)
+
+Source: open point in P4-02a (found 2026-11-09), confirmed by the landscape layout audit
+Change: at L4 the vertical "Elevated access until hh:mm" note in the landscape status rail was cut with an ellipsis ("Elevated access unti…"; German "Erweiterter Zugang …"). It now wraps into two balanced vertical lines ("Elevated access / until 10:25"), centred, still at most 200 px tall; portrait unchanged.
+Where: `src/ui/shell/StatusBar.js` (`land:` overrides of `truncate`), `src/styles/components.css` (`.status-bar__secure` in landscape)
+Status: code
