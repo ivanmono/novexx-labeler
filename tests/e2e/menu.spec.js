@@ -59,8 +59,13 @@ test.describe('menu screens (P2-01, P2-02)', () => {
       await open(page, `screen/${m.id}`, { level: 3 });
       await expect(page.locator('[data-menu]')).toHaveAttribute('data-menu', m.id);
       // Settings carries the runtime Favourites node in addition to the tree's children
-      const live = await page.evaluate((id) => window.__hmi.ctx.node(id).children.length, m.id);
-      expect(live).toBeGreaterThanOrEqual(m.children.length);
+      // tiles that need L4 (Country Settings) stay hidden below it (P3-18)
+      const { all, live } = await page.evaluate((id) => {
+        const { ctx } = window.__hmi;
+        const kids = ctx.node(id).children;
+        return { all: kids.length, live: kids.filter((c) => (ctx.node(c.target ?? c.id)?.accessRead ?? 0) < 4).length };
+      }, m.id);
+      expect(all).toBeGreaterThanOrEqual(m.children.length);
       await expect(page.locator('[data-tiles] .menu-tile')).toHaveCount(live);
     }
   });

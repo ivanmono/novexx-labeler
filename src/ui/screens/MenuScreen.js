@@ -58,10 +58,15 @@ export function tileFor(ctx, node) {
 
 export function render(ctx, { arg }) {
   const node = ctx.node(arg);
-  const children = node?.children ?? [];
+  const all = node?.children ?? [];
+  // L4 is a time-limited Secure Access session, not a role: tiles that need it stay hidden below
+  // it (docx §4.1 "not shown"); every other level-locked tile is shown disabled (P3-18)
+  const visible = () => all.filter((c) => (ctx.node(c.target ?? c.id)?.accessRead ?? 0) < 4 || ctx.level >= 4);
+  let children = visible();
   let page = 0;
 
   const draw = () => {
+    children = visible();
     const { page: p, pages, items } = paginate(children, page);
     page = p;
     const tiles = items.map((c) => renderMenuTile(tileFor(ctx, c))).join('');

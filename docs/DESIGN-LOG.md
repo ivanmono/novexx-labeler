@@ -721,3 +721,10 @@ Change:
 - Erase: two scope cards with a red radio; red "Erase" button; destructive confirmation naming the scope.
 Where: `src/ui/screens/users/SecureCode.js`, `src/core/securecode.js`, `src/core/qr.js`
 Status: code (Figma deferred)
+
+## DT-74 · L4-only tiles are hidden below L4 (2026-11-30, P3-18)
+
+Source: ticket P3-18 "Hidden below L4", docx §4.1 ("what the level may not read is not shown")
+Change: menu tiles whose node needs level 4 are not shown below it; they appear while a Secure Access session is open. All other level-locked tiles keep the disabled look (the menu keeps its shape). Today this affects Country Settings only.
+Where: `src/ui/screens/MenuScreen.js`
+Status: code
