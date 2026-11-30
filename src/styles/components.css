@@ -601,6 +601,19 @@
     border-top-color: var(--hmi-brand);
     animation: hmi-spin 0.9s linear infinite;
   }
+  /* a row reached from Search flashes once in the brand tint (P3-20) */
+  .param-row-wrap[data-highlight] {
+    animation: hmi-found 2.4s ease-out 1;
+  }
+  @keyframes hmi-found {
+    0%,
+    35% {
+      background: color-mix(in oklab, var(--hmi-brand) 28%, transparent);
+    }
+    100% {
+      background: transparent;
+    }
+  }
   @keyframes hmi-spin {
     to {
       transform: rotate(360deg);

@@ -92,3 +92,4 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 70 | What "data erase" wipes | Two scopes: logs and error history, or everything (factory reset); the erase itself is logged | P3-17 | open |
 | 71 | The QR code needs a scan test on the real panel (size, contrast, distance ~30 cm) | Own encoder, version picked by length (the request link is version 6, 41 modules, 248 px) | P3-17, P3-19 | open |
 | 72 | Reporting QR with no serial number set (docx §8.11 open) | No code; a note says which field is missing | P3-19 | open |
+| 73 | Search: over English names only or translated ones too; offer recently used parameters before typing? (docx §8.12 open) | Both languages indexed; nothing before typing; many TextResID labels still lack German text, so the HMI shows English names in German | P3-20, P4-03 | open |

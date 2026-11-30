@@ -177,6 +177,15 @@ export function render(ctx, { arg }, nodeOverride = null) {
         const list = el.querySelector('.param-list');
         if (list) list.scrollTop = top;
       };
+      // opened from Search (P3-20): the found row is scrolled into view and flashes once
+      if (ctx.highlight != null) {
+        const row = el.querySelector(`[data-row="${ctx.highlight}"]`)?.closest('.param-row-wrap');
+        if (row) {
+          row.scrollIntoView({ block: 'center' });
+          row.dataset.highlight = 'true';
+        }
+        ctx.highlight = null;
+      }
       const dispose = onAction(el, {
         edit: (btn) => {
           const p = ctx.param(btn.dataset.pid);

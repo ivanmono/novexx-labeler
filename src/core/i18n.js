@@ -85,6 +85,10 @@ export function t(key, params) {
   if (params) for (const [k, v] of Object.entries(params)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
+/** A text in a given language without switching (search index over EN + DE, P3-20). */
+export function tIn(l, key) {
+  return resources[l]?.[key] ?? resources.en[key] ?? key;
+}
 export function has(key, l = currentLanguage()) {
   return key in (resources[l] ?? {});
 }

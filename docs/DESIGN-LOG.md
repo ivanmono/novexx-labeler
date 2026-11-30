@@ -735,3 +735,13 @@ Source: docx §8.11 (planned for later: shown as a preview)
 Change: the same QR tile as Secure Code (DT-73), a "Preview" pill in warning tint next to the heading, the explanation, a card "Shared in the link" with label / value rows (values in Ioskeley), the link in small mono text, and a "Link template · 906" row (lock icon below L3). Missing serial: a dashed 248 px box with the reason in place of the code.
 Where: `src/ui/screens/help/ReportingQr.js`
 Status: code (Figma deferred)
+
+## DT-76 · Search (2026-11-30, P3-20)
+
+Source: docx §8.12, §6.2
+Change:
+- Field first with the keyboard open (a fresh search); result rows: name + ParamID on the first line, the menu path in the colour of its branch on the second, the value on the right, chevron.
+- States: start placeholder with how it works, "type 2 or more", no-match placeholder, and "Showing the first 30 of n; type more" in warning ink above the list.
+- The found row flashes once in the brand tint on its own screen, scrolled into the middle.
+Where: `src/ui/screens/help/Search.js`, `src/core/search.js`, `ParamListScreen.js`, `components.css` (hmi-found)
+Status: code (Figma deferred)
