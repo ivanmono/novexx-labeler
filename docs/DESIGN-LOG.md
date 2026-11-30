@@ -687,3 +687,14 @@ Change:
 - Leaving with an entry asks "Discard the new user?" (Discard / Keep editing), also from back, menu and user.
 Where: `src/ui/screens/users/CreateUser.js`, `src/core/validate.js`, `src/app.js` (`leaveGuard`)
 Status: code (Figma deferred)
+
+## DT-71 · User Management, own account (2026-11-30, P3-16a)
+
+Source: docx §8.14 (L1/L2 face)
+Change:
+- Header card as on the User screen (level badge, name, role) plus the password date.
+- Two list rows (Change password, Disable my account — the latter with what it does as its meta line) and a language card with the two languages as large choice buttons and the reset rule spelled out under them.
+- Password change as three steps on one view; the step name sits above the field in portrait and is dropped in landscape so the keyboard fits; errors in one red line under the field.
+- Landscape: two columns (account | language); cards align to the top.
+Where: `src/ui/screens/users/UserManagement.js`, `components/PasswordRules.js`
+Status: code (Figma deferred)

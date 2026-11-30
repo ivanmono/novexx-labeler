@@ -83,3 +83,5 @@ Summarised from the clickdummy report (26 questions, duplicates merged). Questio
 | 61 | Passwords must be stored as a hash (CRA); the prototype keeps dummy plain text | State it in the spec; the prototype says so in users.json and CreateUser.js | P3-14 | open |
 | 62 | Forced password change at first login (618 User_PW_Change_first_login): what does the flow look like? | New accounts carry `mustChangePassword` from 618; the login flow does not ask yet | P3-14, P3-16a | open |
 | 63 | Maximum number of users; user-name rules | No limit; names 3–24 of letters, digits, . _ -, unique incl. disabled accounts | P3-14 | open |
+| 64 | When does a temporary language end: on log-out, or also after the stand-by timer (docx §8.14 asks the design to state it)? | On log-out (also auto log-off) and on restart; stand-by keeps it. The screen says so | P3-16a | open |
+| 65 | Should the HMI switch to a user's own language at login (docx §8.13 "a new user should see their own language at first login")? | Not yet: the account stores it, login does not apply it | P3-16b | open |

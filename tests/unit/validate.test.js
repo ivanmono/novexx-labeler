@@ -96,3 +96,15 @@ describe('users (P3-14)', () => {
     expect(grantableLevels(2)).toEqual([1, 2]);
   });
 });
+
+import { checkPasswordReuse } from '../../src/core/validate.js';
+
+describe('password change (P3-16a)', () => {
+  it('refuses the current password and the last `blocked` earlier ones', () => {
+    const acc = { current: 'now', history: ['old1', 'old2', 'old3'] };
+    expect(checkPasswordReuse('now', { ...acc, blocked: 0 })).toBe('same');
+    expect(checkPasswordReuse('old2', { ...acc, blocked: 2 })).toBe('reused');
+    expect(checkPasswordReuse('old3', { ...acc, blocked: 2 })).toBe('');
+    expect(checkPasswordReuse('old1', { ...acc, blocked: 0 })).toBe('');
+  });
+});

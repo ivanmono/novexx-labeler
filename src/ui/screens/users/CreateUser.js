@@ -17,8 +17,8 @@ import { renderTextField } from '../../components/AlphaKeyboard.js';
 import { mountKeyboard, renderNumpad, mountNumpad } from '../../components/Keyboard.js';
 import { renderPasswordField } from '../LoginScreen.js';
 import { renderButton } from '../../components/Button.js';
+import { renderPasswordRules } from '../../components/PasswordRules.js';
 import { confirmAction } from '../../components/ConfirmDialog.js';
-import { icon } from '../../components/Icon.js';
 import { canActNode } from '../../../core/access.js';
 import {
   passwordPolicy,
@@ -80,14 +80,7 @@ export function render(ctx, info) {
       </div>`;
   };
 
-  const rules = () => {
-    const r = pw();
-    return `<ul class="flex flex-wrap gap-2 px-1" data-pw-rules data-ok="${r.ok}" aria-live="polite">${r.rules
-      .map(
-        (x) => `<li class="${cx('flex items-center gap-1.5 pl-2 pr-3 pt-[3px] pb-px rounded-pill text-label font-semibold', x.ok ? 'bg-status-run/15 text-status-run-ink' : touched ? 'bg-status-error/15 text-status-error-ink' : 'bg-surface-2 text-muted')}" data-rule="${x.key}" data-met="${x.ok}">${icon(x.ok ? 'check' : 'stop', { size: 18, stroke: x.ok ? 3 : 2 })}${esc(ctx.t(`user.rule.${x.key}`, { n: x.n }))}</li>`,
-      )
-      .join('')}</ul>`;
-  };
+  const rules = () => renderPasswordRules(pw(), { strict: touched });
 
   const passwordField = () => `
       <div class="flex flex-col gap-2" data-field-password>

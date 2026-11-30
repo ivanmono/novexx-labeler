@@ -19,6 +19,7 @@ import * as Backup from './service/Backup.js';
 import * as FwUpdate from './service/FwUpdate.js';
 import * as UserModified from './service/UserModified.js';
 import * as CreateUser from './users/CreateUser.js';
+import * as UserManagement from './users/UserManagement.js';
 
 /** Special masks with their own screen (Phase 3), by node id. */
 const MASKS = {
@@ -34,6 +35,7 @@ const MASKS = {
   fwupdate: FwUpdate,
   usermodified: UserModified,
   createuser: CreateUser,
+  usermanage: UserManagement,
 };
 
 export function render(ctx, info) {

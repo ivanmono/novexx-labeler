@@ -140,3 +140,14 @@ export function validateUserName(name, users = []) {
   if (users.some((u) => String(u.name).toLowerCase() === s.toLowerCase())) return 'duplicate';
   return '';
 }
+
+/**
+ * New password against the account (P3-16a): not the current one, not one of the last `blocked`
+ * (User Settings 620) earlier ones. Policy rules are checked separately (checkPassword).
+ * @returns {''|'same'|'reused'}
+ */
+export function checkPasswordReuse(next, { current, history = [], blocked = 0 }) {
+  if (next === current) return 'same';
+  if (blocked > 0 && history.slice(0, blocked).includes(next)) return 'reused';
+  return '';
+}
