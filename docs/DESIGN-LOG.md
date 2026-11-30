@@ -837,3 +837,10 @@ Source: chat — "keyboard is too close to input on Setup Wizard first screen"
 Change: on password steps without the rule chips (delivery / current password, repeat), the keyboard started 8 px under the field. Portrait now leaves 24 px (16 px more); the keyboard still ends 64 px above the nav bar. The "new password" step keeps its spacing (the chips sit between), landscape is unchanged (no spare height).
 Where: `wizard/SetupWizard.js`, `users/UserManagement.js` (own password change), `users/UserAdmin.js` (set a new password)
 Status: code
+
+## DT-86 · Keyboard: umlauts away from shift, special keys in the last two rows (2026-11-30, chat)
+
+Source: chat — "I don't like the shift key above the German ü"; then "add a row to make the keys bigger, keep the special signs in the last two rows"
+Change: five rows of at most 10 keys (a four-row German DIN layout with 11 per row was tried first and dropped: keys too small). Rows: q–p · a–l · y–m ü ö ä · ⇧ - _ . @ ⌫ · 123 space ✓. The letter rows hold only letters; shift, the signs, backspace, 123, space and enter are all in the last two rows, so no umlaut sits next to or under shift (DT-22 had the umlaut row right under it). Symbols layout unchanged (five rows), both 324 px tall in portrait.
+Where: `components/Keyboard.js` (shared by every text field)
+Status: code (Figma Key frames to update with the deferred Figma pass)

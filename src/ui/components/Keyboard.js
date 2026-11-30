@@ -8,21 +8,23 @@
 import { icon } from './Icon.js';
 import { esc, cx, onAction } from '../html.js';
 
-// five rows of at most 10 keys (DT-22): umlauts and punctuation get a row of their own, so the
-// letter keys are wider than with 11 per row
+// Five rows of at most 10 keys, so the keys stay large (DT-86): the letter rows hold only letters
+// (the umlauts close the third row) and every special key — shift, signs, backspace, 123, space,
+// enter — sits in the last two rows, so no umlaut is next to or under the shift key (DT-22 had the
+// umlaut row right under it). Symbols keep five rows, so the keyboard keeps its height.
 const ROWS = {
   lower: [
     ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p'],
     ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
-    ['⇧', 'y', 'x', 'c', 'v', 'b', 'n', 'm', '⌫'],
-    ['ü', 'ö', 'ä', '-', '_', '.', '@'],
+    ['y', 'x', 'c', 'v', 'b', 'n', 'm', 'ü', 'ö', 'ä'],
+    ['⇧', '-', '_', '.', '@', '⌫'],
     ['123', '␣', '↵'],
   ],
   upper: [
     ['Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-    ['⇧', 'Y', 'X', 'C', 'V', 'B', 'N', 'M', '⌫'],
-    ['Ü', 'Ö', 'Ä', '-', '_', '.', '@'],
+    ['Y', 'X', 'C', 'V', 'B', 'N', 'M', 'Ü', 'Ö', 'Ä'],
+    ['⇧', '-', '_', '.', '@', '⌫'],
     ['123', '␣', '↵'],
   ],
   symbols: [
