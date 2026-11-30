@@ -113,7 +113,7 @@ export function render(ctx) {
           nErr || nWarn
             ? `
         <button type="button" class="${cx('home__banner land:col-span-2 pressable flex items-center gap-3 px-4 min-h-touch-row border-t text-body-sm font-semibold', nErr ? 'bg-status-error/15 border-status-error/40 text-status-error-ink' : 'bg-status-warning/15 border-status-warning/40 text-status-warning-ink')}" data-action="errors">
-          ${icon('alarm', { size: 24 })}<span class="flex-1 text-left">${esc([nErr ? ctx.t('home.errors', { n: nErr }) : '', nWarn ? ctx.t('home.warnings', { n: nWarn }) : ''].filter(Boolean).join(' · '))}</span><span class="t-caption">${esc(ctx.t('home.showErrors'))}</span>
+          ${icon('alarm', { size: 24 })}<span class="flex-1 text-left">${esc([nErr ? ctx.t(nErr === 1 ? 'home.errorsOne' : 'home.errors', { n: nErr }) : '', nWarn ? ctx.t(nWarn === 1 ? 'home.warningsOne' : 'home.warnings', { n: nWarn }) : ''].filter(Boolean).join(' · '))}</span><span class="t-caption">${esc(ctx.t('home.showErrors'))}</span>
         </button>`
             : ''
         }

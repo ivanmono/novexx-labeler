@@ -625,3 +625,19 @@
     }
   }
 }
+
+/* ---- light theme contrast (P4-01a) ---------------------------------------------------------
+   Outside the layers on purpose: these correct utility classes (text-black, opacity-60,
+   text-faint/60) in the light theme only, and layered rules cannot beat utilities. */
+/* placeholders and counters: the solid light faint already is the quiet tone; 60 % of it fell to 1.7:1 */
+[data-theme='light'] .text-faint\/60 {
+  color: var(--hmi-text-faint);
+}
+/* level badges: white on every level colour in light (4.7-6.2:1); black read 2.0:1 on L1 blue */
+[data-theme='light'] [class*='bg-level-'].text-black {
+  color: #fff;
+}
+/* Menu before login stays dimmed, but readable (it still leads to the login) */
+[data-theme='light'] .nav-bar__btn.opacity-60 {
+  opacity: 0.9;
+}

@@ -92,6 +92,8 @@
   "home.quicklinks": "Quick links",
   "home.errors": "{n} errors",
   "home.warnings": "{n} warnings",
+  "home.errorsOne": "1 error",
+  "home.warningsOne": "1 warning",
   "home.deviceName": "Device",
   "startup.booting": "Starting up",
   "startup.stillStarting": "Still starting, please wait",

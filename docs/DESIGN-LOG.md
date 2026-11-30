@@ -764,3 +764,17 @@ Source: chat — add confirmation and simulated behaviour for 801 / 802
 Change: Sensor Teaching and Teach Label Length ask first with what they do ("feeds a few labels … keep hands clear"; 802 also says the result replaces Label Length), keep the action pill pressed while asking (DT-47), refuse while running or in alarm, and report the result in the toast ("Sensor taught · gap 3.2 mm", "Label length taught · 82.4 mm").
 Where: `src/ui/screens/ParamListScreen.js`, `src/core/simulator.js` (`teach`)
 Status: code
+
+## DT-79 · Light theme contrast (2026-11-30, P4-01a)
+
+Source: plan P4-01a, docx §5.2 / §10.1 (4.5:1 text), automated audit
+Change (light theme only unless noted):
+- Faint text solid #6b7482 (was 60 % light-600, 2.4:1); placeholders and counters no longer faded further.
+- Status inks darker so they read on their own tint and on white: warning #8f5300, error #b02623, run #137a3a, stand-by #8a6800; error fill #c62e2c.
+- Branch colours used as text: Information #137a3a, Service #8a6800; brand-hi #176e66.
+- Level badges: white text on all levels (resolves the note in DT-50).
+- Menu before login: opacity 0.9 (was 0.6).
+- Both themes: the slider's "Default" label uses brand-hi instead of brand.
+- Home banner: singular "1 warning" / "1 error".
+Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered light overrides), `components/Slider.js`, `screens/HomeScreen.js`
+Status: code (Figma light variables to update with P4-09a)

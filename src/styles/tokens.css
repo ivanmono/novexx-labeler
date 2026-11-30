@@ -184,20 +184,24 @@
   --hmi-line-soft: color-mix(in srgb, var(--raw-light-300) 60%, transparent);
   --hmi-text: var(--raw-light-900);
   --hmi-text-muted: var(--raw-light-600);
-  --hmi-text-faint: color-mix(in srgb, var(--raw-light-600) 60%, transparent);
+  /* light: a solid faint that still reads 4.5:1 on white (was 60 % of light-600 = 2.4:1; P4-01a) */
+  --hmi-text-faint: #6b7482;
   --hmi-chrome: #5b6677;
 
   --hmi-brand: var(--raw-brand-500);
-  --hmi-brand-hi: var(--raw-brand-700);
+  --hmi-brand-hi: #176e66; /* light: 5.2:1 even on the form surface (P4-01a) */
   --hmi-brand-deep: var(--raw-brand-700);
   --hmi-on-brand: #ffffff;
 
   --hmi-status-ready: var(--raw-brand-500);
   --hmi-status-pause: var(--raw-light-600);
-  --hmi-status-run-ink: var(--raw-green-700);
-  --hmi-status-standby-ink: var(--raw-yellow-700);
-  --hmi-status-error-ink: var(--raw-red-700);
-  --hmi-status-warning-ink: var(--raw-amber-700);
+  --hmi-status-run-ink: #137a3a; /* light: 5.4:1 on white, 4.6 on the form surface (P4-01a) */
+  --hmi-status-standby-ink: #8a6800; /* light: yellow-700 read 3.2:1 as text (P4-01a) */
+  /* light: inks dark enough for their own 20 % tint (banner, tags) and white (P4-01a) */
+  --hmi-status-error-ink: #b02623;
+  --hmi-status-warning-ink: #8f5300;
+  /* light: white text on the error fill (toast, buttons) reads 5.5:1 (was 4.0:1) */
+  --hmi-status-error: #c62e2c;
 
   --hmi-level-0: var(--raw-light-600);
   --hmi-level-1: #2f6fe4;
@@ -207,8 +211,8 @@
 
   --hmi-branch-settings: #2f6fe4;
   --hmi-branch-production: var(--raw-orange-700);
-  --hmi-branch-info: var(--raw-green-700);
-  --hmi-branch-service: var(--raw-yellow-700);
+  --hmi-branch-info: #137a3a;
+  --hmi-branch-service: #8a6800;
   --hmi-branch-help: var(--raw-brand-700);
   --hmi-branch-usermgmt: var(--raw-purple-700);
 

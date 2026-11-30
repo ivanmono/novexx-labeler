@@ -39,7 +39,7 @@ export function renderSlider(param, value) {
         <button type="button" class="slider__btn pressable size-touch grid place-items-center text-chrome shrink-0" data-action="inc" ${value >= param.max ? 'aria-disabled="true"' : ''} aria-label="+${step}"><span class="slider__btn-ring"><span class="slider__btn-inner">${icon('chevron', { size: 32, stroke: 3 })}</span></span></button>
       </div>
       <div class="text-center t-caption text-muted">
-        <span class="${cx(value === param.default && 'text-brand')}">${esc(t('common.default'))} ${esc(fmt(param.default, param))}</span>
+        <span class="${cx(value === param.default && 'text-brand-hi')}">${esc(t('common.default'))} ${esc(fmt(param.default, param))}</span>
       </div>
     </div>`;
 }

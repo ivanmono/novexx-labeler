@@ -58,6 +58,8 @@
   "home.quicklinks": "Schnellzugriff",
   "home.errors": "{n} Fehler",
   "home.warnings": "{n} Warnungen",
+  "home.errorsOne": "1 Fehler",
+  "home.warningsOne": "1 Warnung",
   "home.deviceName": "Gerät",
   "startup.booting": "Startvorgang",
   "startup.stillStarting": "Startet noch, bitte warten",
