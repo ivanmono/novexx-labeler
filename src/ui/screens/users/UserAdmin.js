@@ -51,10 +51,10 @@ export function renderAdmin(ctx, info, opts, rerender) {
     return `<button type="button" class="${cx('pressable w-full text-left flex items-center gap-3 pl-4 pr-3 py-2.5 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="openUser" data-uid="${esc(u.id)}" data-user-row="${esc(u.name)}" ${editable ? '' : 'data-readonly="true"'}>
         ${badge(u)}
         <span class="flex-1 min-w-0 flex flex-col">
-          <span class="flex items-baseline gap-2 min-w-0"><span class="text-body font-semibold truncate">${esc(u.name)}</span>${u.id === selfId ? `<span class="t-caption text-brand-hi shrink-0">${esc(ctx.t('admin.you'))}</span>` : ''}</span>
-          <span class="text-label text-muted break-words"><span class="text-level-${u.level} font-semibold">${esc(ctx.t(`level.${u.level}`))}</span> · ${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</span>
+          <span class="flex items-baseline gap-2 min-w-0"><span class="text-body font-medium truncate">${esc(u.name)}</span>${u.id === selfId ? `<span class="t-caption text-brand-hi shrink-0">${esc(ctx.t('admin.you'))}</span>` : ''}</span>
+          <span class="text-label text-muted break-words"><span class="text-level-${u.level} font-medium">${esc(ctx.t(`level.${u.level}`))}</span> · ${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</span>
         </span>
-        ${u.enabled ? icon(editable ? 'chevron' : 'lock', { size: 22, class: 'text-faint shrink-0' }) : `<span class="pressable px-3 min-h-[52px] grid place-items-center rounded-md bg-surface-2 text-label font-semibold" data-action="enable" data-uid="${esc(u.id)}">${esc(ctx.t('admin.enable'))}</span>`}
+        ${u.enabled ? icon(editable ? 'chevron' : 'lock', { size: 22, class: 'text-faint shrink-0' }) : `<span class="pressable px-3 min-h-[52px] grid place-items-center rounded-md bg-surface-2 text-label font-medium" data-action="enable" data-uid="${esc(u.id)}">${esc(ctx.t('admin.enable'))}</span>`}
       </button>`;
   };
 
@@ -66,7 +66,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
           <span class="text-label text-muted flex-1" data-user-count>${esc(ctx.t('admin.count', { n: enabled.length }))}</span>
         </div>
         <div class="card-border"><div class="py-1" data-users-enabled>${enabled.map((u, i) => userRow(u, i === enabled.length - 1)).join('')}</div></div>
-        <button type="button" class="card-border pressable text-left" data-action="create"><div class="flex items-center gap-3 px-4 min-h-touch-row">${icon('useradd', { size: 28, class: 'text-branch-usermgmt' })}<span class="flex-1 text-body font-semibold">${esc(ctx.t('screen.createuser'))}</span>${icon('chevron', { size: 22, class: 'text-faint' })}</div></button>
+        <button type="button" class="card-border pressable text-left" data-action="create"><div class="flex items-center gap-3 px-4 min-h-touch-row">${icon('useradd', { size: 28, class: 'text-branch-usermgmt' })}<span class="flex-1 text-body font-medium">${esc(ctx.t('screen.createuser'))}</span>${icon('chevron', { size: 22, class: 'text-faint' })}</div></button>
         ${
           disabled.length
             ? `<div class="t-caption text-muted px-1 pt-1">${esc(ctx.t('admin.disabled', { n: disabled.length }))}</div>
@@ -83,7 +83,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
         <div class="t-caption text-muted px-1">${esc(ctx.t(`user.${field}`))}</div>
         <div class="flex flex-wrap gap-2" role="radiogroup">${options
           .map(
-            (o) => `<button type="button" role="radio" aria-checked="${o === current}" ${enabled ? '' : 'data-locked="true"'} class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-semibold grid place-items-center', o === current ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text', !enabled && 'opacity-40')}" data-action="${enabled ? 'set' : 'setLocked'}" data-field="${field}" data-value="${o}">${esc(text(o))}</button>`,
+            (o) => `<button type="button" role="radio" aria-checked="${o === current}" ${enabled ? '' : 'data-locked="true"'} class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-medium grid place-items-center', o === current ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text', !enabled && 'opacity-40')}" data-action="${enabled ? 'set' : 'setLocked'}" data-field="${field}" data-value="${o}">${esc(text(o))}</button>`,
           )
           .join('')}</div>
       </div>`;
@@ -101,7 +101,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
               return `<button type="button" class="pressable flex items-center gap-2 pl-3 pr-2 min-h-[52px] rounded-md bg-surface-2 text-label max-w-full" data-action="removeId" data-which="${key}" data-pid="${id}" aria-label="${esc(ctx.t('admin.removeId', { id }))}"><span class="t-param text-text">${id}</span><span class="text-muted truncate max-w-[220px]">${esc(p ? paramLabel(ctx, p) : '')}</span>${icon('stop', { size: 18, class: 'text-faint shrink-0' })}</button>`;
             })
             .join('')}
-          <button type="button" class="pressable flex items-center gap-2 px-3 min-h-[52px] rounded-md border-2 border-dashed border-line text-label font-semibold text-text" data-action="addId" data-which="${key}">${icon('plus', { size: 20 })}${esc(ctx.t('admin.addId'))}</button>
+          <button type="button" class="pressable flex items-center gap-2 px-3 min-h-[52px] rounded-md border-2 border-dashed border-line text-label font-medium text-text" data-action="addId" data-which="${key}">${icon('plus', { size: 20 })}${esc(ctx.t('admin.addId'))}</button>
         </div>
       </div>`;
   };
@@ -120,8 +120,8 @@ export function renderAdmin(ctx, info, opts, rerender) {
             ${badge(u, 'size-14 text-body-lg')}
             <div class="min-w-0 flex flex-col gap-0.5">
               <div class="text-title font-bold truncate">${esc(u.name)}${self ? ` <span class="t-caption text-brand-hi align-middle">${esc(ctx.t('admin.you'))}</span>` : ''}</div>
-              <div class="text-label text-muted">${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}${u.mustChangePassword ? ` · <span class="text-status-warning-ink font-semibold">${esc(ctx.t('admin.mustChange'))}</span>` : ''}</div>
-              ${u.enabled ? '' : `<div class="text-label text-status-error-ink font-semibold">${esc(ctx.t('admin.isDisabled', { date: u.disabledAt ? fmtDate(u.disabledAt) : '—' }))}</div>`}
+              <div class="text-label text-muted">${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}${u.mustChangePassword ? ` · <span class="text-status-warning-ink font-medium">${esc(ctx.t('admin.mustChange'))}</span>` : ''}</div>
+              ${u.enabled ? '' : `<div class="text-label text-status-error-ink font-medium">${esc(ctx.t('admin.isDisabled', { date: u.disabledAt ? fmtDate(u.disabledAt) : '—' }))}</div>`}
             </div>
           </div></div>
           ${editable ? '' : `<p class="flex items-start gap-2 text-label text-muted px-1" data-readonly-note>${icon('lock', { size: 22, class: 'shrink-0' })}<span>${esc(ctx.t('admin.readOnly'))}</span></p>`}
@@ -173,7 +173,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
           <span class="t-param text-body-sm leading-[35px] w-[5ch] ${entry.id ? 'text-text' : 'text-faint/60'}" data-id-entry>${esc(entry.id || 'ID')}</span>
           <span class="flex-1 min-w-0 text-label text-muted truncate" data-id-preview>${esc(idPreview())}</span>
         </div></div>
-        <div class="text-label text-status-error-ink font-semibold min-h-6 px-1" data-error aria-live="polite">${esc(error)}</div>
+        <div class="text-label text-status-error-ink font-medium min-h-6 px-1" data-error aria-live="polite">${esc(error)}</div>
         <div data-keys></div>
       </div>`;
 

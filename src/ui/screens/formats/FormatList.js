@@ -53,7 +53,7 @@ export function renderFormatPage(ctx, { formats, loadedId, selectedId, status = 
     .join('');
   const tone = status?.tone ?? 'muted';
   const statusLine = status
-    ? `<div class="${cx('flex items-center gap-2 min-h-8 px-1 text-label land:flex-1 land:min-w-0', tone === 'warning' ? 'text-status-warning-ink font-semibold' : tone === 'ok' ? 'text-status-run-ink' : 'text-muted')}" data-format-status="${tone}">${tone === 'warning' ? icon('alarm', { size: 24, class: 'shrink-0' }) : tone === 'ok' ? icon('check', { size: 24, class: 'shrink-0' }) : ''}<span>${esc(status.text)}</span></div>`
+    ? `<div class="${cx('flex items-center gap-2 min-h-8 px-1 text-label land:flex-1 land:min-w-0', tone === 'warning' ? 'text-status-warning-ink font-medium' : tone === 'ok' ? 'text-status-run-ink' : 'text-muted')}" data-format-status="${tone}">${tone === 'warning' ? icon('alarm', { size: 24, class: 'shrink-0' }) : tone === 'ok' ? icon('check', { size: 24, class: 'shrink-0' }) : ''}<span>${esc(status.text)}</span></div>`
     : '';
   return `
     <div class="flex-1 min-h-0 flex flex-col" data-formats>

@@ -111,7 +111,7 @@ export function render(ctx, { arg }) {
       <div class="flex items-start gap-3 p-4 land:p-3 h-full">
         <span class="${cx('mt-1 grid place-items-center size-7 rounded-pill border-2 shrink-0', kind === k ? 'border-brand bg-brand text-on-brand' : 'border-control')}">${kind === k ? icon('check', { size: 18, stroke: 3 }) : ''}</span>
         <span class="flex flex-col gap-1 min-w-0">
-          <span class="text-body font-semibold">${esc(ctx.t(`backup.kind.${k}`))} <span class="t-param font-normal text-label text-muted">${KINDS[k]}</span></span>
+          <span class="text-body font-medium">${esc(ctx.t(`backup.kind.${k}`))} <span class="t-param font-normal text-label text-muted">${KINDS[k]}</span></span>
           <span class="text-label text-muted leading-snug">${esc(ctx.t(`backup.kindHint.${k}`))}</span>
         </span>
       </div>

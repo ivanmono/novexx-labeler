@@ -37,7 +37,7 @@ export function render(ctx, info) {
       <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 flex flex-col land:flex-row items-center land:items-start gap-4" data-rqr>
         ${qr}
         <div class="flex flex-col gap-3 w-full land:flex-1 land:min-w-0 shrink-0">
-          <div class="flex items-center gap-2"><span class="text-body font-semibold flex-1">${esc(ctx.t('rqr.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-status-warning/20 text-status-warning-ink shrink-0" data-preview>${esc(ctx.t('rqr.preview'))}</span></div>
+          <div class="flex items-center gap-2"><span class="text-body font-medium flex-1">${esc(ctx.t('rqr.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-status-warning/20 text-status-warning-ink shrink-0" data-preview>${esc(ctx.t('rqr.preview'))}</span></div>
           <p class="text-label text-muted leading-snug" data-rqr-explain>${esc(ctx.t('rqr.explain'))}</p>
           <div class="card-border"><div class="py-1" data-rqr-fields>
             <div class="t-caption text-muted px-4 pt-2 pb-1">${esc(ctx.t('rqr.shared'))}</div>
@@ -52,7 +52,7 @@ export function render(ctx, info) {
           </div></div>
           <p class="font-mono text-label tracking-normal text-faint break-all leading-snug" data-rqr-url>${esc(r.url)}</p>
           <button type="button" class="pressable card-border text-left" data-action="${canEdit ? 'template' : 'templateLocked'}">
-            <div class="flex items-center gap-3 px-4 min-h-touch-row">${icon(canEdit ? 'settings' : 'lock', { size: 24, class: 'text-muted shrink-0' })}<span class="flex-1 text-label font-semibold">${esc(ctx.t('rqr.template'))}</span><span class="t-param text-caption text-faint">906</span>${icon('chevron', { size: 22, class: 'text-faint' })}</div>
+            <div class="flex items-center gap-3 px-4 min-h-touch-row">${icon(canEdit ? 'settings' : 'lock', { size: 24, class: 'text-muted shrink-0' })}<span class="flex-1 text-label font-medium">${esc(ctx.t('rqr.template'))}</span><span class="t-param text-caption text-faint">906</span>${icon('chevron', { size: 22, class: 'text-faint' })}</div>
           </button>
         </div>
       </div>`;

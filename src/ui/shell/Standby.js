@@ -14,7 +14,7 @@ export function mountStandby(root, ctx) {
     node = el(`
       <div class="standby absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 select-none" data-standby role="button" aria-label="${esc(ctx.t('standby.touch'))}">
         ${renderLogo(ctx, { size: 140 })}
-        <div class="text-hero font-semibold text-muted truncate max-w-full px-6">${esc(ctx.store.getParam(600) ?? '')}</div>
+        <div class="text-hero font-medium text-muted truncate max-w-full px-6">${esc(ctx.store.getParam(600) ?? '')}</div>
         <div class="t-param text-display text-faint" data-clock>${hhmm(Date.now())}</div>
         <div class="t-caption text-faint">${esc(ctx.t('standby.touch'))}</div>
       </div>`);

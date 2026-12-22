@@ -52,9 +52,9 @@ export function renderStatusBar({ machine, getParam, session, orientation = layo
   <div class="hmi__status status-bar flex items-center justify-between gap-2 px-6 land:px-0.5 text-chrome select-none" data-status="${st.key}" data-cmp="StatusBar" data-cmp-props="State=${st.key},Orientation=${orientation}" role="status" aria-live="polite">
     <div class="status-bar__state flex items-center gap-2 min-w-0">
       <span class="status-bar__dot status-dot size-3 rounded-pill bg-${st.color} shrink-0" aria-hidden="true"></span>
-      <span class="status-bar__label text-body-sm font-semibold text-text truncate">${esc(t(st.label))}</span>
+      <span class="status-bar__label text-body-sm font-medium text-text truncate">${esc(t(st.label))}</span>
     </div>
-    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-semibold truncate land:whitespace-normal land:overflow-visible land:text-clip" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
+    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-medium truncate land:whitespace-normal land:overflow-visible land:text-clip" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
     <div class="status-bar__icons flex items-center gap-3" data-icons>
       ${icons.map((i) => icon(i.name, { size: 24, label: i.title, class: cx(i.accent && 'text-status-error') })).join('')}
     </div>

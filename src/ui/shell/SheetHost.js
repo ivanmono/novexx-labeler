@@ -38,7 +38,7 @@ export function renderSheet({
       <div class="flex flex-col min-h-0 w-full rounded-b-none!">
         <div class="flex items-center gap-2 px-4 pt-2">
           <span class="sheet__grip mx-auto absolute left-1/2 -translate-x-1/2 top-1.5 w-10 h-1 rounded-pill bg-line" aria-hidden="true"></span>
-          <h2 class="text-body-lg font-semibold truncate flex-1 min-w-0" data-fit="20">${esc(title ?? '')}</h2>
+          <h2 class="text-body-lg font-medium truncate flex-1 min-w-0" data-fit="20">${esc(title ?? '')}</h2>
           <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome -mr-2" data-action="close" aria-label="${esc(closeLabel ?? t('action.close'))}">${icon('plus', { size: 28, class: 'rotate-45' })}</button>
         </div>
         <div class="sheet__body px-4 pb-4 min-h-0 scroll-y" data-sheet-body data-cmp-slot="body">${body}</div>

@@ -89,7 +89,7 @@ export function renderDateTimePicker(param, value, { error = null } = {}) {
       <div class="flex items-start justify-center gap-2">${cols}</div>
       <div class="flex flex-col items-center gap-1 min-h-11">
         <span class="t-caption text-muted text-center">${esc(hint)}</span>
-        <span class="text-label text-status-error-ink font-semibold text-center" data-error aria-live="polite">${esc(error ?? '')}</span>
+        <span class="text-label text-status-error-ink font-medium text-center" data-error aria-live="polite">${esc(error ?? '')}</span>
       </div>
     </div>`;
 }

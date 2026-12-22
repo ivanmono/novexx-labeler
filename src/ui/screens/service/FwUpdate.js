@@ -61,7 +61,7 @@ export function render(ctx, info) {
           <span class="self-center text-faint shrink-0">${icon('chevron', { size: 28, stroke: 3 })}</span>
           ${col(ctx.t('fw.selected'), f?.version ?? null, f ? f.date : ctx.t('fw.none'), 'data-selected')}
         </div>
-        <div class="${cx('flex items-center gap-2 text-label font-semibold', tone)}" data-direction-text>${dir === 'downgrade' ? icon('alarm', { size: 22, class: 'shrink-0' }) : ''}<span>${esc(ctx.t(`fw.dir.${dir}`))}</span></div>
+        <div class="${cx('flex items-center gap-2 text-label font-medium', tone)}" data-direction-text>${dir === 'downgrade' ? icon('alarm', { size: 22, class: 'shrink-0' }) : ''}<span>${esc(ctx.t(`fw.dir.${dir}`))}</span></div>
       </div></section>`;
   };
 

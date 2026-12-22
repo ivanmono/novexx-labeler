@@ -30,6 +30,6 @@ export function renderLogo(ctx, { size = 120, variant = 'mark' } = {}) {
     <svg viewBox="0 0 160 160" width="${size}" height="${size}" fill="none" aria-hidden="true">
       <circle cx="80" cy="80" r="72" stroke="${mark.color}" stroke-width="4" opacity="0.5"/>
       <circle cx="80" cy="80" r="56" stroke="${mark.color}" stroke-width="2" opacity="0.3"/>
-      <text x="80" y="90" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="26" letter-spacing="3" fill="${mark.color}">${esc(mark.name)}</text>
+      <text x="80" y="90" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="26" letter-spacing="3" fill="${mark.color}">${esc(mark.name)}</text>
     </svg></div>`;
 }

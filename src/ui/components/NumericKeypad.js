@@ -28,7 +28,7 @@ export function renderNumericField(param, { entry = '', current, error = null } 
       </div></div>
       <div class="flex flex-col gap-1 px-1 min-h-10">
         <span class="t-caption text-muted truncate">${esc(hint)}</span>
-        <span class="text-label text-status-error-ink font-semibold" data-error aria-live="polite">${esc(error ?? '')}</span>
+        <span class="text-label text-status-error-ink font-medium" data-error aria-live="polite">${esc(error ?? '')}</span>
       </div>
     </div>`;
 }

@@ -45,7 +45,7 @@ export function render(ctx, { arg }) {
         ${
           ok
             ? ''
-            : `<div class="flex items-start gap-2 text-label font-semibold text-status-error-ink" data-no-signal>${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('speed.noSignal'))}. <span class="font-normal text-muted">${esc(ctx.t('speed.noSignalHint'))}</span></span></div>`
+            : `<div class="flex items-start gap-2 text-label font-medium text-status-error-ink" data-no-signal>${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('speed.noSignal'))}. <span class="font-normal text-muted">${esc(ctx.t('speed.noSignalHint'))}</span></span></div>`
         }
       </div></section>`;
   };

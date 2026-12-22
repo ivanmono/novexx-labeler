@@ -49,10 +49,10 @@ export function render(ctx, info) {
     const home = ctx.node(screen);
     return `<button type="button" class="${cx('pressable w-full text-left flex items-center gap-3 px-4 py-2.5 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="open" data-pid="${p.id}" data-screen="${esc(screen)}">
         <span class="flex-1 min-w-0 flex flex-col gap-0.5">
-          <span class="flex items-baseline gap-2 min-w-0"><span class="text-label font-semibold break-words min-w-0">${esc(paramLabel(ctx, p))}</span><span class="t-param text-caption text-faint shrink-0">${p.id}</span></span>
+          <span class="flex items-baseline gap-2 min-w-0"><span class="text-label font-medium break-words min-w-0">${esc(paramLabel(ctx, p))}</span><span class="t-param text-caption text-faint shrink-0">${p.id}</span></span>
           <span class="text-label break-words text-branch-${esc(home?.branch ?? 'settings')}" data-path>${esc(pathOf(screen))}</span>
         </span>
-        <span class="text-label font-semibold text-right shrink-0 max-w-[40%] break-words line-clamp-2" data-value>${esc(formatParamValue(ctx, p))}</span>
+        <span class="text-label font-medium text-right shrink-0 max-w-[40%] break-words line-clamp-2" data-value>${esc(formatParamValue(ctx, p))}</span>
         ${icon('chevron', { size: 22, class: 'text-faint shrink-0' })}
       </button>`;
   };
@@ -67,7 +67,7 @@ export function render(ctx, info) {
       return renderPlaceholder({ kind: 'empty', icon: 'search', title: ctx.t('search.noMatch', { q }), text: ctx.t('search.noMatchHint') });
     const head =
       r.total > SEARCH_LIMIT
-        ? `<p class="text-label text-status-warning-ink font-semibold px-1 pb-2" data-search-count data-too-many>${esc(ctx.t('search.tooMany', { n: SEARCH_LIMIT, total: r.total }))}</p>`
+        ? `<p class="text-label text-status-warning-ink font-medium px-1 pb-2" data-search-count data-too-many>${esc(ctx.t('search.tooMany', { n: SEARCH_LIMIT, total: r.total }))}</p>`
         : `<p class="t-caption text-muted px-1 pb-2" data-search-count>${esc(ctx.t(r.total === 1 ? 'search.one' : 'search.count', { n: r.total }))}</p>`;
     return `${head}<div class="card-border"><div class="py-1" data-results>${r.results.map((x, i) => row(x, i === r.results.length - 1)).join('')}</div></div>${renderListEnd()}`;
   };

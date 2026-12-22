@@ -4,6 +4,7 @@
 
 Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
+- **Start screen design done (2026-12-22, P4-15, DT-89):** circling light on the start button, Barlow Condensed instead of Figtree, domed role circle; not yet seen on the real panel.
 - **Contrast test done (2026-12-22, P4-10, DT-88):** text, icons and controls measured in both themes on every screen state; dark inks, field and switch outlines fixed.
 - **German pass done (2026-11-30, P4-03, DT-84):** every text in German (330 drafts, open point #75), length audit report, German walks in both orientations, long words fit.
 - **Landscape pass done (2026-11-30, P4-02a/b, DT-82, DT-83):** layout audit over every screen in LH, RH and 180°; elevated-access note wraps; Phase 3 cut values fixed.
@@ -308,6 +309,7 @@ Exit: every node in the draw.io tree plus the four docx-only screens is reachabl
 | P4-12 | **Added 2026-12-22.** UI test: alignment and spacing (run before P4-08) | M |
 | P4-13 | **Added 2026-12-22.** UI test: long and extreme content (run before P4-08) | S |
 | P4-14 | **Added 2026-12-22.** UI test: check on the real panel (needs the board) | M |
+| P4-15 | **Added 2026-12-22.** Start button motion, Barlow Condensed font, domed role circle (DT-89) | M |
 
 ### Phase 5 — Spec, prototype, handover (docx §10)
 

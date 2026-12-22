@@ -9,7 +9,7 @@ export function renderToast({ text, kind = 'ok' }) {
   const reject = kind === 'reject';
   return `
   <div class="toast pointer-events-none absolute inset-x-4 bottom-4 z-30 flex justify-center" role="status" aria-live="assertive" data-kind="${kind}">
-    <div class="toast__box flex items-center gap-2 px-4 py-3 rounded-md shadow-card text-body-sm font-semibold ${reject ? 'bg-status-error-fill text-white' : 'bg-brand text-on-brand'}" data-cmp="Toast" data-cmp-props="Kind=${kind}">
+    <div class="toast__box flex items-center gap-2 px-4 py-3 rounded-md shadow-card text-body-sm font-medium ${reject ? 'bg-status-error-fill text-white' : 'bg-brand text-on-brand'}" data-cmp="Toast" data-cmp-props="Kind=${kind}">
       ${reject ? icon('alarm', { size: 24 }) : icon('check', { size: 24, stroke: 3 })}<span>${esc(text)}</span>
     </div>
   </div>`;

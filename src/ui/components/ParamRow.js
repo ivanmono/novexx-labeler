@@ -58,15 +58,15 @@ export function renderParamRow(row) {
   const attrs = `data-row="${pid}" ${interactive ? `data-action="${locked ? 'locked' : action ? 'run' : 'edit'}" data-pid="${pid}"` : ''} ${locked && needLevel != null ? `data-need-level="${needLevel}"` : ''} ${changed ? 'data-changed="true"' : ''} ${live ? 'data-live="true"' : ''}`;
   const valueBox = (cls, valueCls) => `<span class="${cls}">
         ${changed ? '<span class="size-2 rounded-pill bg-brand-mark shrink-0" aria-label="changed from default"></span>' : ''}
-        <span class="${cx('font-semibold text-right', valueCls, readOnly && !live ? 'text-muted' : 'text-text')}" data-value>${esc(value)}</span>
+        <span class="${cx('font-medium text-right', valueCls, readOnly && !live ? 'text-muted' : 'text-text')}" data-value>${esc(value)}</span>
         ${affordance}
       </span>`;
   // Favourites card (DT-25/27/29): screen name, name, ParamID stacked on the left; value and chevron
   // on the name's line; help in its own column at the right, as in the list rows
   const card = context
     ? `<${tag} ${interactive ? 'type="button"' : ''} class="${cx('param-row flex-1 min-w-0 text-left grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 pl-4 pr-0 py-3 min-h-[100px]', interactive && 'pressable')}" ${attrs}>
-      <span class="col-start-1 row-start-1 mb-2 text-label font-semibold text-branch-${esc(context.branch)} truncate">${esc(context.label)}</span>
-      <span class="${cx('col-start-1 row-start-2 text-label font-semibold line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
+      <span class="col-start-1 row-start-1 mb-2 text-label font-medium text-branch-${esc(context.branch)} truncate">${esc(context.label)}</span>
+      <span class="${cx('col-start-1 row-start-2 text-label font-medium line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
       <span class="col-start-1 row-start-3 t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
       ${valueBox('col-start-2 row-start-2 flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
       ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint break-words max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}

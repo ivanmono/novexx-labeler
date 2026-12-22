@@ -1,13 +1,11 @@
 @import 'tailwindcss';
 
 /* self-hosted fonts (SIL Open Font License — licence-free for commercial use, docx §5.1) */
-@import '@fontsource/figtree/400.css';
-@import '@fontsource/figtree/600.css';
-@import '@fontsource/figtree/700.css';
 @import './fonts.css';
 
 @import './tokens.css';
 @import './components.css';
+@import './start-light.css';
 
 /* layout by the HMI orientation (data-orientation on <html>), not by the viewport: the dev panel and
    HMI_Orientation (601) switch it independently of the window */

@@ -58,7 +58,7 @@ export function render(ctx, info, opts = {}) {
         <span class="grid place-items-center size-14 rounded-pill bg-level-${u.level} text-black font-bold text-body-lg shrink-0">${esc(`L${u.level}`)}</span>
         <div class="min-w-0 flex flex-col gap-0.5">
           <div class="text-title font-bold truncate" data-account-name>${esc(u.name)}</div>
-          <div class="text-label font-semibold text-level-${u.level}">${esc(`L${u.level} · ${ctx.t(`level.${u.level}`)}`)}</div>
+          <div class="text-label font-medium text-level-${u.level}">${esc(`L${u.level} · ${ctx.t(`level.${u.level}`)}`)}</div>
           <div class="text-label text-muted" data-pw-changed>${esc(ctx.t('mgmt.pwChanged', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</div>
         </div>
       </div></div>`;
@@ -69,9 +69,9 @@ export function render(ctx, info, opts = {}) {
     const hmiLabel = LANGS.find((l) => l.code === hmiLang())?.label ?? hmiLang();
     return `
       <section class="card-border self-start" data-temp-language data-active="${temp}"><div class="p-4 flex flex-col gap-3">
-        <div class="flex items-center gap-3">${icon('country', { size: 28, class: 'text-branch-usermgmt shrink-0' })}<span class="text-body font-semibold flex-1">${esc(ctx.t('mgmt.language'))}</span></div>
+        <div class="flex items-center gap-3">${icon('country', { size: 28, class: 'text-branch-usermgmt shrink-0' })}<span class="text-body font-medium flex-1">${esc(ctx.t('mgmt.language'))}</span></div>
         <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="${esc(ctx.t('mgmt.language'))}">${LANGS.map(
-          (l) => `<button type="button" role="radio" aria-checked="${l.code === cur}" class="${cx('pressable min-h-touch-row rounded-md text-body font-semibold', l.code === cur ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="lang" data-lang="${l.code}">${esc(l.label)}</button>`,
+          (l) => `<button type="button" role="radio" aria-checked="${l.code === cur}" class="${cx('pressable min-h-touch-row rounded-md text-body font-medium', l.code === cur ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="lang" data-lang="${l.code}">${esc(l.label)}</button>`,
         ).join('')}</div>
         <p class="flex items-start gap-2 text-label text-muted leading-snug" data-lang-note>${icon('help', { size: 22, class: 'shrink-0 mt-px' })}<span>${esc(ctx.t(temp ? 'mgmt.langTemp' : 'mgmt.langNote', { lang: hmiLabel }))}</span></p>
       </div></section>`;

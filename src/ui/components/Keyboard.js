@@ -72,7 +72,7 @@ export function renderKey(k, { layout = 'lower', enterLabel = '↵', enterIcon =
         : 'bg-key text-body-lg';
   const kind = k === '↵' ? 'enter' : special ? 'special' : 'char';
   const content = k === '␣' ? 'none' : k === '⌫' || (k === '↵' && enterIcon) ? 'icon' : 'text';
-  return `<button type="button" class="${cx('key pressable rounded-sm font-semibold grid place-items-center', grow, tone, k === '⇧' && layout === 'upper' && 'ring-2 ring-brand')}" data-action="key" data-key="${esc(k)}" aria-label="${esc(k === '␣' ? 'space' : k === '⌫' ? 'backspace' : k === '↵' ? 'enter' : k)}" data-cmp="Key" data-cmp-props="Kind=${kind},Content=${content}">${label}</button>`;
+  return `<button type="button" class="${cx('key pressable rounded-sm font-medium grid place-items-center', grow, tone, k === '⇧' && layout === 'upper' && 'ring-2 ring-brand')}" data-action="key" data-key="${esc(k)}" aria-label="${esc(k === '␣' ? 'space' : k === '⌫' ? 'backspace' : k === '↵' ? 'enter' : k)}" data-cmp="Key" data-cmp-props="Kind=${kind},Content=${content}">${label}</button>`;
 }
 
 export function renderKeyboard({
@@ -182,7 +182,7 @@ export function renderNumpadKey(k, extra = '', content = null) {
   const cmp = kind
     ? ` data-cmp="NumpadKey" data-cmp-props="Kind=${kind},Content=${content ? 'icon' : 'text'}"`
     : '';
-  return `<button type="button" class="${cx('key pressable rounded-sm grid place-items-center font-semibold', extra)}" data-action="key" data-key="${esc(k)}" aria-label="${esc(NUMPAD_NAMES[k] ?? k)}"${cmp}>${content ?? esc(k)}</button>`;
+  return `<button type="button" class="${cx('key pressable rounded-sm grid place-items-center font-medium', extra)}" data-action="key" data-key="${esc(k)}" aria-label="${esc(NUMPAD_NAMES[k] ?? k)}"${cmp}>${content ?? esc(k)}</button>`;
 }
 
 /**

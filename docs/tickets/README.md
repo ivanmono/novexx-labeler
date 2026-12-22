@@ -16,6 +16,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mjs` (never changes existing tasks):
 
 - UI tests: P4-10 [#171865](https://projects.mono-software.com/issues/171865), P4-11 [#171866](https://projects.mono-software.com/issues/171866), P4-12 [#171867](https://projects.mono-software.com/issues/171867), P4-13 [#171868](https://projects.mono-software.com/issues/171868), P4-14 [#171869](https://projects.mono-software.com/issues/171869)
+- Design: P4-15 [#171964](https://projects.mono-software.com/issues/171964) (created by hand, not by the script)
 - Questions for PID, one per topic ([../CLIENT-QUESTIONS.md](../CLIENT-QUESTIONS.md)):
   - [#171870](https://projects.mono-software.com/issues/171870) Display hardware, browser engine, rotation and touch size
   - [#171871](https://projects.mono-software.com/issues/171871) Parameter list: errors and missing data
@@ -154,6 +155,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P4-12](P4-12.md)   | UI test: alignment and spacing                          | M    | todo   |
 | [P4-13](P4-13.md)   | UI test: long and extreme content                       | S    | todo   |
 | [P4-14](P4-14.md)   | UI test: check on the real panel                        | M    | todo   |
+| [P4-15](P4-15.md)   | Start button motion, Barlow Condensed, domed role circle | M    | done   |
 
 ## Phase 5 - Spec, prototype, handover
 
