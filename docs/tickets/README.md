@@ -13,6 +13,22 @@ from the tickets (all done → Closed, any started → In Progress, else New), d
 estimate (S 4 h, M 8 h, L 20 h). `node scripts/redmine-sync.mjs` (API key in env `REDMINE_API_KEY` or the
 git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--dry-run` prints them.
 
+Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mjs` (never changes existing tasks):
+
+- UI tests: P4-10 [#171865](https://projects.mono-software.com/issues/171865), P4-11 [#171866](https://projects.mono-software.com/issues/171866), P4-12 [#171867](https://projects.mono-software.com/issues/171867), P4-13 [#171868](https://projects.mono-software.com/issues/171868), P4-14 [#171869](https://projects.mono-software.com/issues/171869)
+- Questions for PID, one per topic ([../CLIENT-QUESTIONS.md](../CLIENT-QUESTIONS.md)):
+  - [#171870](https://projects.mono-software.com/issues/171870) Display hardware, browser engine, rotation and touch size
+  - [#171871](https://projects.mono-software.com/issues/171871) Parameter list: errors and missing data
+  - [#171872](https://projects.mono-software.com/issues/171872) Secure Code and access level 4
+  - [#171873](https://projects.mono-software.com/issues/171873) Setup wizard: parameters and password step
+  - [#171874](https://projects.mono-software.com/issues/171874) Texts, help texts and German review
+  - [#171875](https://projects.mono-software.com/issues/171875) Login, users and passwords
+  - [#171876](https://projects.mono-software.com/issues/171876) Formats, backup and firmware update
+  - [#171877](https://projects.mono-software.com/issues/171877) Machine types, option cards and IO layout
+  - [#171878](https://projects.mono-software.com/issues/171878) Controls, dialogs, stand-by and quicklinks
+  - [#171879](https://projects.mono-software.com/issues/171879) Diagnosis, IO test, speed test and error history
+  - [#171880](https://projects.mono-software.com/issues/171880) Service reporting and reporting QR
+
 ## Phase 0 - Foundation and data pipeline
 
 | ID                | Title                                                                     | Size | Status |
@@ -52,15 +68,16 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P1-15](P1-15.md)   | Figma: shell components and first screens                                        | M    | in progress |
 | [P1-16](P1-16.md)   | Stand-by state and wake                                                          | M    | done        |
 | [P1-17](P1-17.md)   | Figma: tokens bound in the generated frames (variables, text styles, theme mode) | M    | done        |
+| [P1-18](P1-18.md)   | Touch test on the panel; touch targets and type re-based                         | M    | done        |
 
 ## Phase 2 - Menu and standard parameter screens
 
 | ID                | Title                                                    | Size | Status |
 | ----------------- | -------------------------------------------------------- | ---- | ------ |
 | [P2-01](P2-01.md) | MenuScreen with tiles and paging                         | M    | done     |
-| [G2-1](G2-1.md)   | **Gate: menus**                                          | -    | todo   |
+| [G2-1](G2-1.md)   | **Gate: menus**                                          | -    | done   |
 | [P2-02](P2-02.md) | Wire all 16 menu nodes and cross-link hints              | S    | done     |
-| [G2-2](G2-2.md)   | **Gate: parameter row and editors**                      | -    | todo   |
+| [G2-2](G2-2.md)   | **Gate: parameter row and editors**                      | -    | done   |
 | [P2-03](P2-03.md) | ParamRow and GroupHeader                                 | L    | done     |
 | [G2-3](G2-3.md)   | **Gate: favourites, search, HMI screen, edit checklist** | -    | todo   |
 | [P2-04](P2-04.md) | ParamListScreen                                          | M    | done     |
@@ -76,6 +93,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P2-14](P2-14.md) | Edit-behaviour checklist (§7.3)                          | S    | done   |
 | [P2-15](P2-15.md) | Phase 2 tests                                            | M    | done   |
 | [P2-16](P2-16.md) | Figma: parameter components and screens                  | L    | done     |
+| [P2-17](P2-17.md) | Figma catch-up for the board review                      | L    | done     |
 
 ## Phase 3 - Special screens
 
@@ -108,7 +126,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P3-19](P3-19.md)   | Reporting QR                                                   | S    | done   |
 | [P3-20](P3-20.md)   | Search                                                         | M    | done   |
 | [P3-21](P3-21.md)   | Setup wizard                                                   | L    | done   |
-| [P3-22a](P3-22a.md) | Figma: special-screen components                               | M    | doing  |
+| [P3-22a](P3-22a.md) | Figma: special-screen components                               | M    | in progress  |
 | [P3-22b](P3-22b.md) | Figma: Formats and Service frames (portrait dark)              | M    | todo   |
 | [P3-22c](P3-22c.md) | Figma: Users, Help, Wizard frames (portrait dark)              | M    | todo   |
 
@@ -124,13 +142,18 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [G4-2](G4-2.md)     | **Gate: landscape**                                     | -    | todo   |
 | [P4-03](P4-03.md)   | German pass and 30 % length audit                       | M    | done   |
 | [G4-3](G4-3.md)     | **Gate: German, touch targets, states, performance**    | -    | todo   |
-| [P4-04](P4-04.md)   | Touch target audit                                      | S    | todo   |
+| [P4-04](P4-04.md)   | Touch target audit                                      | S    | in progress   |
 | [P4-05](P4-05.md)   | Empty, loading, error states audit                      | M    | todo   |
 | [P4-06](P4-06.md)   | Performance budget                                      | S    | todo   |
 | [P4-07](P4-07.md)   | Accessibility basics                                    | S    | todo   |
 | [P4-08](P4-08.md)   | Screenshot matrix baseline                              | S    | todo   |
 | [P4-09a](P4-09a.md) | Figma: light-theme portrait frames                      | L    | todo   |
 | [P4-09b](P4-09b.md) | Figma: landscape frames dark and light                  | L    | todo   |
+| [P4-10](P4-10.md)   | UI test: contrast in dark theme, icons and controls     | M    | todo   |
+| [P4-11](P4-11.md)   | UI test: layout check for the missing screen states     | S    | todo   |
+| [P4-12](P4-12.md)   | UI test: alignment and spacing                          | M    | todo   |
+| [P4-13](P4-13.md)   | UI test: long and extreme content                       | S    | todo   |
+| [P4-14](P4-14.md)   | UI test: check on the real panel                        | M    | todo   |
 
 ## Phase 5 - Spec, prototype, handover
 
@@ -141,4 +164,4 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 | [P5-02](P5-02.md) | Spec and redlines                | M    | todo   |
 | [P5-03](P5-03.md) | Acceptance checklist §10.1       | S    | todo   |
 | [P5-04](P5-04.md) | Open points finalised for PID    | S    | todo   |
-| [P5-05](P5-05.md) | README, docs, GitHub, CI         | S    | todo   |
+| [P5-05](P5-05.md) | README, docs, GitHub, CI         | S    | in progress   |

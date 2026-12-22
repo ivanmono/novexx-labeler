@@ -82,8 +82,7 @@ const phaseIssue = (n) => {
   const description = [
     `Tickets of this phase as tracked in the repo (docs/tickets/*.md, docs/PLAN.md). ${done} of ${list.length} done.`,
     '',
-    '| | ID | Ticket | Size | Status |',
-    '|---|---|---|---|---|',
+    '|_. |_. ID |_. Ticket |_. Size |_. Status |', // Textile table header
     ...rows,
     '',
     'Sizes: S ≤ ½ day, M ≈ 1 day, L 2–3 days. Gates are review checkpoints with the client/designer.',

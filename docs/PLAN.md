@@ -302,6 +302,11 @@ Exit: every node in the draw.io tree plus the four docx-only screens is reachabl
 | G4-3 | **Gate**: German, touch targets, placeholder states, performance run | – |
 | P4-09a | Figma: light-theme portrait frames for all screens | L |
 | P4-09b | Figma: landscape LH + RH frames (dark and light) for all screens, batched per area to respect MCP rate limits | L |
+| P4-10 | **Added 2026-12-22.** UI test: contrast in dark theme, icons and controls (run before P4-08) | M |
+| P4-11 | **Added 2026-12-22.** UI test: layout check for the missing screen states (run before P4-08) | S |
+| P4-12 | **Added 2026-12-22.** UI test: alignment and spacing (run before P4-08) | M |
+| P4-13 | **Added 2026-12-22.** UI test: long and extreme content (run before P4-08) | S |
+| P4-14 | **Added 2026-12-22.** UI test: check on the real panel (needs the board) | M |
 
 ### Phase 5 — Spec, prototype, handover (docx §10)
 
