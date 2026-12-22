@@ -22,7 +22,7 @@ export function renderNumericField(param, { entry = '', current, error = null } 
     .join(' · ');
   return `
     <div class="numeric-field flex flex-col gap-3" data-numeric-field data-cmp="Input" data-cmp-props="Kind=number,State=${error ? 'error' : entry === '' ? 'empty' : 'filled'}">
-      <div class="card-border card-border--strong"><div class="flex items-center gap-2 pl-4 pr-4 h-16">
+      <div class="card-border field-border"><div class="flex items-center gap-2 pl-4 pr-4 h-16">
         <span class="flex-1 t-param text-body-sm leading-[35px] truncate ${entry === '' ? 'text-faint/60' : 'text-text'}" data-entry>${esc(entry === '' ? fmt(current, param) : entry)}</span>
         ${unit}
       </div></div>

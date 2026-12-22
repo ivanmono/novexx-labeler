@@ -149,7 +149,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P4-08](P4-08.md)   | Screenshot matrix baseline                              | S    | todo   |
 | [P4-09a](P4-09a.md) | Figma: light-theme portrait frames                      | L    | todo   |
 | [P4-09b](P4-09b.md) | Figma: landscape frames dark and light                  | L    | todo   |
-| [P4-10](P4-10.md)   | UI test: contrast in dark theme, icons and controls     | M    | todo   |
+| [P4-10](P4-10.md)   | UI test: contrast in dark theme, icons and controls     | M    | done   |
 | [P4-11](P4-11.md)   | UI test: layout check for the missing screen states     | S    | todo   |
 | [P4-12](P4-12.md)   | UI test: alignment and spacing                          | M    | todo   |
 | [P4-13](P4-13.md)   | UI test: long and extreme content                       | S    | todo   |

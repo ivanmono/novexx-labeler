@@ -79,7 +79,7 @@ export function render(ctx, { arg }) {
         <div class="flex gap-2 px-3 pt-3 overflow-x-auto scroll-y" role="tablist" data-io-filter>${chips}</div>
         <div class="scroll-hint flex-1 min-h-0">
           <div class="scroll-y h-full px-3 pt-1" data-scroll>
-            <div class="flex items-center gap-2 t-caption text-muted px-1 pt-2"><span class="size-2.5 rounded-pill bg-status-run" aria-hidden="true"></span>${esc(ctx.t('io.live'))}</div>
+            <div class="flex items-center gap-2 t-caption text-muted px-1 pt-2"><span class="status-dot size-2.5 rounded-pill bg-status-run" aria-hidden="true"></span>${esc(ctx.t('io.live'))}</div>
             ${list}${renderListEnd()}
           </div>
         </div>

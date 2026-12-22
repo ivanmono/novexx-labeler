@@ -4,6 +4,7 @@
 
 Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
+- **Contrast test done (2026-12-22, P4-10, DT-88):** text, icons and controls measured in both themes on every screen state; dark inks, field and switch outlines fixed.
 - **German pass done (2026-11-30, P4-03, DT-84):** every text in German (330 drafts, open point #75), length audit report, German walks in both orientations, long words fit.
 - **Landscape pass done (2026-11-30, P4-02a/b, DT-82, DT-83):** layout audit over every screen in LH, RH and 180°; elevated-access note wraps; Phase 3 cut values fixed.
 - **Light theme pass done (2026-11-30, P4-01a/b, DT-79, DT-81):** contrast audit over all Phase 1–3 screens, light tokens fixed, secondary buttons outlined in light.

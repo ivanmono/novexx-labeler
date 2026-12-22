@@ -169,7 +169,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
   const idsView = () => `
       <div class="flex-1 min-h-0 flex flex-col gap-2 px-3 pt-3 land:pt-1.5" data-mgmt="ids" data-which="${which}">
         <div class="t-caption text-muted px-1 land:hidden">${esc(target()?.name ?? '')} · ${esc(ctx.t(`admin.${which}`))}</div>
-        <div class="card-border card-border--strong"><div class="flex items-center gap-3 px-4 h-16">
+        <div class="card-border field-border"><div class="flex items-center gap-3 px-4 h-16">
           <span class="t-param text-body-sm leading-[35px] w-[5ch] ${entry.id ? 'text-text' : 'text-faint/60'}" data-id-entry>${esc(entry.id || 'ID')}</span>
           <span class="flex-1 min-w-0 text-label text-muted truncate" data-id-preview>${esc(idPreview())}</span>
         </div></div>

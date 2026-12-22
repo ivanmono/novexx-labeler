@@ -57,7 +57,7 @@ export function renderParamRow(row) {
         : icon('chevron', { size: 22, class: 'text-faint shrink-0' });
   const attrs = `data-row="${pid}" ${interactive ? `data-action="${locked ? 'locked' : action ? 'run' : 'edit'}" data-pid="${pid}"` : ''} ${locked && needLevel != null ? `data-need-level="${needLevel}"` : ''} ${changed ? 'data-changed="true"' : ''} ${live ? 'data-live="true"' : ''}`;
   const valueBox = (cls, valueCls) => `<span class="${cls}">
-        ${changed ? '<span class="size-2 rounded-pill bg-brand shrink-0" aria-label="changed from default"></span>' : ''}
+        ${changed ? '<span class="size-2 rounded-pill bg-brand-mark shrink-0" aria-label="changed from default"></span>' : ''}
         <span class="${cx('font-semibold text-right', valueCls, readOnly && !live ? 'text-muted' : 'text-text')}" data-value>${esc(value)}</span>
         ${affordance}
       </span>`;
@@ -80,7 +80,7 @@ export function renderParamRow(row) {
         <span class="min-w-0 flex flex-col">
           <span class="flex items-baseline gap-2">
             <span class="${cx('text-label line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
-            ${favourite ? '<span class="text-brand text-label shrink-0" aria-label="favourite">★</span>' : ''}
+            ${favourite ? '<span class="text-brand-mark text-label shrink-0" aria-label="favourite">★</span>' : ''}
           </span>
           <span class="t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
         </span>

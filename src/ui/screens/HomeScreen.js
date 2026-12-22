@@ -73,7 +73,7 @@ export function renderStartButton(ctx, machine, level) {
 /** Machine-state pill under the start control (Figma StatePill · State). */
 export function renderStatePill(ctx, st) {
   return `<div class="home__pill shrink-0 land:mt-4 inline-flex items-center gap-2 px-3 pt-px h-9 rounded-pill bg-surface-2" role="status" data-cmp="StatePill" data-cmp-props="State=${st.key}">
-            <span class="size-3 rounded-pill bg-${st.color}"></span><span class="t-caption leading-none">${esc(ctx.t(st.label))}</span>
+            <span class="status-dot size-3 rounded-pill bg-${st.color}"></span><span class="t-caption leading-none">${esc(ctx.t(st.label))}</span>
           </div>`;
 }
 
@@ -143,7 +143,7 @@ export function render(ctx) {
                     .map(
                       (r) => `
               <div class="flex items-start gap-3 px-2 py-3 border-b border-line-soft last:border-0 min-h-touch-row">
-                <span class="mt-1.5 size-3 rounded-pill shrink-0 ${sevColor[r.severity] ?? 'bg-status-warning'}"></span>
+                <span class="status-dot mt-1.5 size-3 rounded-pill shrink-0 ${sevColor[r.severity] ?? 'bg-status-warning'}"></span>
                 <span class="min-w-0 flex-1"><span class="block t-param text-body-sm">${esc(r.code)} <span class="text-muted font-normal">· ${esc(ctx.t(`severity.${r.severity}`))}</span></span><span class="block text-body">${esc(r.text)}</span></span>
                 <span class="text-label text-muted shrink-0">${esc(relTime(r.at))}</span>
               </div>`,

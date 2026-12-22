@@ -115,7 +115,7 @@ export function render(ctx, info, opts = {}) {
   const enterView = () => `
       <div class="flex-1 min-h-0 flex flex-col gap-2 px-3 pt-3 land:pt-1.5" data-secure="enter">
         <div class="t-caption text-muted px-1 land:hidden">${esc(ctx.t('secure.codeLabel'))}</div>
-        <div class="card-border card-border--strong"><div class="flex items-center justify-center px-4 h-16">
+        <div class="card-border field-border"><div class="flex items-center justify-center px-4 h-16">
           <span class="t-param text-title tracking-[0.25em] ${code ? 'text-text' : 'text-faint/60'}" data-code>${esc(shown())}</span>
         </div></div>
         <div class="text-label text-status-error-ink font-semibold min-h-6 px-1" data-error aria-live="polite">${esc(error)}</div>
@@ -130,7 +130,7 @@ export function render(ctx, info, opts = {}) {
         <div class="flex flex-col gap-2" role="radiogroup">${['logs', 'all']
           .map(
             (k) => `<button type="button" role="radio" aria-checked="${k === scope}" class="${cx('pressable card-border text-left', k === scope && 'card-border--strong')}" data-action="scope" data-scope="${k}">
-              <div class="flex items-start gap-3 p-4"><span class="${cx('mt-1 grid place-items-center size-7 rounded-pill border-2 shrink-0', k === scope ? 'border-status-error bg-status-error text-white' : 'border-line')}">${k === scope ? icon('check', { size: 18, stroke: 3 }) : ''}</span>
+              <div class="flex items-start gap-3 p-4"><span class="${cx('mt-1 grid place-items-center size-7 rounded-pill border-2 shrink-0', k === scope ? 'border-status-error bg-status-error text-white' : 'border-control')}">${k === scope ? icon('check', { size: 18, stroke: 3 }) : ''}</span>
               <span class="flex flex-col gap-1"><span class="text-body font-semibold">${esc(ctx.t(`secure.scope.${k}`))}</span><span class="text-label text-muted leading-snug">${esc(ctx.t(`secure.scopeHint.${k}`))}</span></span></div>
             </button>`,
           )

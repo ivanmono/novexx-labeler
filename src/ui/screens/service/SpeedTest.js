@@ -36,7 +36,7 @@ export function render(ctx, { arg }) {
     return `
       <section class="card-border" data-live data-signal="${ok ? 'yes' : 'no'}"><div class="p-4 flex flex-col gap-3">
         <div class="flex items-center gap-2 t-caption text-muted">
-          <span class="${cx('size-2.5 rounded-pill', ok ? 'bg-status-run' : 'bg-status-error')}" aria-hidden="true"></span>${esc(ctx.t('speed.live'))}
+          <span class="${cx('status-dot size-2.5 rounded-pill', ok ? 'bg-status-run' : 'bg-status-error')}" aria-hidden="true"></span>${esc(ctx.t('speed.live'))}
         </div>
         <div class="flex gap-3">
           ${tile(ok ? fmtNumber(e.mmin, 1) : '—', ctx.t('speed.mmin'), 'data-live-mmin')}

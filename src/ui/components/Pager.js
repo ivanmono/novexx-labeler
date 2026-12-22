@@ -16,7 +16,7 @@ export function renderPager({ page, pages }) {
   const dots = Array.from(
     { length: pages },
     (_, i) =>
-      `<span class="${cx('size-2.5 rounded-pill', i === page ? 'bg-brand' : 'bg-line')}" aria-hidden="true"></span>`,
+      `<span class="${cx('size-2.5 rounded-pill', i === page ? 'bg-brand-mark' : 'border-2 border-control')}" aria-hidden="true"></span>`,
   ).join('');
   return `<div class="pager flex items-center justify-center gap-4" role="navigation" aria-label="${esc(t('pager.label', { n: page + 1, m: pages }))}" data-cmp="Pager" data-cmp-props="Position=${position}">
       ${arrow('prev', page === 0, 'rotate-180')}

@@ -11,7 +11,7 @@ import { renderLogo } from '../components/Logo.js';
  * part (`data-cmp-part`), so its width is a size override on the instance.
  */
 export function renderProgressBar({ value = 0, tone = 'brand' } = {}) {
-  return `<div class="h-2 rounded-pill bg-surface-2 overflow-hidden" data-cmp="ProgressBar" data-cmp-props="Tone=${tone}"><div class="${tone === 'error' ? 'h-full rounded-pill bg-status-error' : 'h-full rounded-pill bg-brand transition-[width] duration-200'}" data-bar data-cmp-part="bar" style="width:${Math.round(value * 100)}%"></div></div>`;
+  return `<div class="h-2 rounded-pill bg-track overflow-hidden" data-cmp="ProgressBar" data-cmp-props="Tone=${tone}"><div class="${tone === 'error' ? 'h-full rounded-pill bg-status-error' : 'h-full rounded-pill bg-brand-mark transition-[width] duration-200'}" data-bar data-cmp-part="bar" style="width:${Math.round(value * 100)}%"></div></div>`;
 }
 
 export function render(ctx) {

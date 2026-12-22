@@ -50,7 +50,7 @@ export function renderListRow(row) {
     : '';
   const trail =
     kind === 'select'
-      ? `<span class="${cx('size-6 rounded-pill border-2 border-brand shrink-0 grid place-items-center')}" aria-hidden="true">${selected ? '<span class="size-3 rounded-pill bg-brand"></span>' : ''}</span>`
+      ? `<span class="${cx('size-6 rounded-pill border-2 border-brand-mark shrink-0 grid place-items-center')}" aria-hidden="true">${selected ? '<span class="size-3 rounded-pill bg-brand-mark"></span>' : ''}</span>`
       : icon('chevron', { size: 22, class: 'text-faint shrink-0' });
   return `<button type="button" class="${cx('list-row pressable w-full text-left flex items-center gap-3 px-4 py-2 min-h-touch-row', divider, selected && 'bg-brand/15', disabled && 'opacity-40')}" data-action="${esc(action)}" data-id="${esc(String(id))}" ${selected ? 'aria-selected="true"' : ''} ${disabled ? 'aria-disabled="true"' : ''} data-cmp="ListRow" data-cmp-props="${props}">
       ${lead}

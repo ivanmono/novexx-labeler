@@ -851,3 +851,24 @@ Source: chat — "On setup wizard … IP address should be in 1 row" ("123.123.1
 Change: in parameter rows, a value without spaces (IP address, date, number, name like TestDHCPName) is never broken and may take up to 62 % of the row; a value with spaces wraps at the spaces within 45 % (the narrow-row 62 % rule from DT-83 is gone, so the name keeps its room: "IP-Adressmodus" no longer cut in the landscape wizard). Buttons shrink a label that is one word too long for them (German "Überspringen" in the wizard's three-button bar) and still wrap longer labels to two lines.
 Where: `components/ParamRow.js`, `components/Button.js`; layout walks gained the wizard's network step
 Status: code
+
+## DT-88 · Contrast: dark theme, icons and controls (2026-12-22, P4-10)
+
+Source: plan P4-10, docx §5.2 / §10.1, automated audit of every screen state in both themes
+Change, dark theme:
+- Muted text #b9c3cf (was #98a3b2, 3.4:1 at worst), faint solid #a6b0be (was 60 % of muted, 2.5:1; ParamIDs, "End of list", hints, row chevrons, help icons), chrome #c9d4df (was #bfcbd8).
+- Status inks one step lighter: error #ff9ba7, warning #ffc46b, run #3ddc78. White text sits on a deeper red #d23a38 (toast, danger buttons; was 4.0:1); dots, glow and marks keep the alarm red.
+- User names and "L3 · …" lines use lighter level inks (L1 #8fb2ff, L2 #ff9566, L3 #d08fff, L4 #ff9ba7); the badges keep their colours.
+- Branch colours Production #ff8a57, Help #2fb8ab, Users #cc85ff (icons, paths, title-bar stripe).
+- Progress bar track is the dark page colour (teal on the grey track read 2.3:1).
+Change, light theme:
+- Start button icon in the dark green / dark amber ink while running / warning (was 2:1 on white); glow unchanged.
+- Teal as a mark (radio dot, progress bar, "changed" dot, favourite star, Ready dot) is the deeper #1a7a71.
+Change, both themes:
+- Entry fields, switches, unselected radio marks and the slider's thumb and steppers have an even outline that reads 3:1 (#98a3b2 dark, #7b8594 light) instead of the fading gradient or the divider colour; the space key has a thin outline (it has no label).
+- Placeholders and counters use the faint colour in full; Menu before login is dimmed to 80 % in dark (was 60 %).
+- Forced output: stripe in the amber ink, the switch keeps its amber fill with an ink outline. LOW and password-rule chips use the chrome colour.
+Kept, with reason (`EXCEPTIONS` in `tests/e2e/contrast.js`): state dots beside their written state and the state line on the nav bar (docx §5.2 keeps the status hue in both themes); the slider's yellow / green fill in light (the outlined thumb and the written value show the position).
+Open for the designer: level badge in dark, white on orange 3.0:1 and on purple 3.9:1 (DT-50). It passes as large bold text (22 px), only just on orange; black would read 6.9:1 and 5.3:1.
+Where: `src/styles/tokens.css`, `src/styles/components.css`, field, list, button, toast and switch components
+Status: code (Figma variables to update in the Figma pass; new: brand-mark, control-line, track, status-error-fill, level inks)

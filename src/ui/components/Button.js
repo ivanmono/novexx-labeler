@@ -9,7 +9,7 @@ import { esc, cx } from '../html.js';
 const TONE = {
   secondary: 'btn-secondary bg-surface-2',
   primary: 'bg-brand text-on-brand',
-  danger: 'bg-status-error text-white',
+  danger: 'bg-status-error-fill text-white',
 };
 
 export function renderButton({

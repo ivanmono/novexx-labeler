@@ -57,14 +57,19 @@
   --hmi-line: var(--raw-navy-500);
   --hmi-line-soft: color-mix(in srgb, var(--raw-navy-500) 55%, transparent);
   --hmi-text: var(--raw-navy-100);
-  --hmi-text-muted: var(--raw-navy-400);
-  --hmi-text-faint: color-mix(in srgb, var(--raw-navy-400) 60%, transparent);
-  --hmi-chrome: #bfcbd8; /* status-bar icons, nav labels */
+  /* dark: muted, faint and chrome read 4.5:1 on cards, tiles and the page (were 3.4, 1.8-3.2 and
+     4.3:1 at worst; faint is solid, as in light; P4-10, DT-88) */
+  --hmi-text-muted: #b9c3cf;
+  --hmi-text-faint: #a6b0be;
+  --hmi-chrome: #c9d4df; /* status-bar icons, nav labels */
+  --hmi-control-line: var(--raw-navy-400); /* outline of fields, switches, radio marks, slider thumb: 3:1 */
+  --hmi-track: var(--raw-navy-900); /* progress bar track */
 
   --hmi-brand: var(--raw-brand-500);
   --hmi-brand-hi: var(--raw-brand-300);
   --hmi-brand-deep: var(--raw-brand-700);
   --hmi-on-brand: #04121a;
+  --hmi-brand-mark: var(--raw-brand-500); /* teal as a mark: radio dot, progress, "changed" dot */
 
   /* machine / status colours — same hue in both themes (docx §5.2) */
   --hmi-status-run: var(--raw-green-500);
@@ -73,11 +78,12 @@
   --hmi-status-warning: var(--raw-amber-500);
   --hmi-status-ready: var(--raw-brand-300);
   --hmi-status-pause: var(--raw-navy-300);
+  --hmi-status-error-fill: #d23a38; /* red behind white text (toast, buttons): 4.8:1, error red read 4.0 */
   /* same meaning as text on the current background (contrast-safe) */
-  --hmi-status-run-ink: var(--raw-green-500);
+  --hmi-status-run-ink: #3ddc78;
   --hmi-status-standby-ink: var(--raw-yellow-500);
-  --hmi-status-error-ink: var(--raw-red-400);
-  --hmi-status-warning-ink: var(--raw-amber-500);
+  --hmi-status-error-ink: #ff9ba7;
+  --hmi-status-warning-ink: #ffc46b;
 
   /* access levels 0–4 (nav badge, user tiles) */
   --hmi-level-0: var(--raw-navy-400);
@@ -85,14 +91,20 @@
   --hmi-level-2: var(--raw-orange-500);
   --hmi-level-3: var(--raw-purple-500);
   --hmi-level-4: var(--raw-red-400);
+  /* the same levels as text (user name, "L3 · m.mustermann"); the badge keeps the full colour */
+  --hmi-level-0-ink: var(--hmi-text-muted);
+  --hmi-level-1-ink: #8fb2ff;
+  --hmi-level-2-ink: #ff9566;
+  --hmi-level-3-ink: #d08fff;
+  --hmi-level-4-ink: #ff9ba7;
 
   /* main-menu branch colour code (docx §6.1, kept from the first draft) */
   --hmi-branch-settings: var(--raw-blue-400);
-  --hmi-branch-production: var(--raw-orange-500);
+  --hmi-branch-production: #ff8a57; /* production, help, usermgmt: lighter than the raw hue, readable as text */
   --hmi-branch-info: var(--raw-green-500);
   --hmi-branch-service: var(--raw-yellow-500);
-  --hmi-branch-help: var(--raw-brand-500);
-  --hmi-branch-usermgmt: var(--raw-purple-500);
+  --hmi-branch-help: #2fb8ab;
+  --hmi-branch-usermgmt: #cc85ff;
 
   /* gradient stops are tokens of their own (Figma: colour/gradient/<name>/<stop>, bound per stop);
      the gradients below are defined once and pick up the light stops through var() */
@@ -187,13 +199,16 @@
   /* light: a solid faint that still reads 4.5:1 on white (was 60 % of light-600 = 2.4:1; P4-01a) */
   --hmi-text-faint: #5f6876;
   --hmi-chrome: #5b6677;
+  --hmi-control-line: #7b8594;
+  --hmi-track: var(--raw-light-200);
 
   --hmi-brand: var(--raw-brand-500);
   --hmi-brand-hi: #115a54; /* light: readable on the form surface and on brand tints (P4-01a/b) */
   --hmi-brand-deep: var(--raw-brand-700);
   --hmi-on-brand: #04121a; /* light: dark text on teal and status fills, as in dark (white read 3.1:1; P4-01b) */
+  --hmi-brand-mark: var(--raw-brand-700); /* light: teal-500 read 2.6:1 on tints and the form surface (P4-10) */
 
-  --hmi-status-ready: var(--raw-brand-500);
+  --hmi-status-ready: var(--raw-brand-700);
   --hmi-status-pause: var(--raw-light-600);
   --hmi-status-run-ink: #0e6630; /* light: readable on white, the form surface and its own tint (P4-01a/b) */
   --hmi-status-standby-ink: #8a6800; /* light: yellow-700 read 3.2:1 as text (P4-01a) */
@@ -202,12 +217,18 @@
   --hmi-status-warning-ink: #8f5300;
   /* light: white text on the error fill (toast, buttons) reads 5.5:1 (was 4.0:1) */
   --hmi-status-error: #c62e2c;
+  --hmi-status-error-fill: #c62e2c;
 
   --hmi-level-0: var(--raw-light-600);
   --hmi-level-1: #2f6fe4;
   --hmi-level-2: var(--raw-orange-700);
   --hmi-level-3: var(--raw-purple-700);
   --hmi-level-4: var(--raw-red-700);
+  --hmi-level-0-ink: var(--hmi-level-0);
+  --hmi-level-1-ink: var(--hmi-level-1);
+  --hmi-level-2-ink: var(--hmi-level-2);
+  --hmi-level-3-ink: var(--hmi-level-3);
+  --hmi-level-4-ink: var(--hmi-level-4);
 
   --hmi-branch-settings: #2f6fe4;
   --hmi-branch-production: var(--raw-orange-700);
@@ -268,11 +289,15 @@
   --color-brand-deep: var(--hmi-brand-deep);
   --color-on-brand: var(--hmi-on-brand);
   --color-overlay: var(--hmi-overlay);
+  --color-brand-mark: var(--hmi-brand-mark);
+  --color-control: var(--hmi-control-line);
+  --color-track: var(--hmi-track);
 
   --color-status-run: var(--hmi-status-run);
   --color-status-standby: var(--hmi-status-standby);
   --color-status-error: var(--hmi-status-error);
   --color-status-warning: var(--hmi-status-warning);
+  --color-status-error-fill: var(--hmi-status-error-fill);
   --color-status-ready: var(--hmi-status-ready);
   --color-status-pause: var(--hmi-status-pause);
   --color-status-run-ink: var(--hmi-status-run-ink);
@@ -285,6 +310,12 @@
   --color-level-2: var(--hmi-level-2);
   --color-level-3: var(--hmi-level-3);
   --color-level-4: var(--hmi-level-4);
+  /* text-level-n takes the ink, bg-level-n the full colour */
+  --text-color-level-0: var(--hmi-level-0-ink);
+  --text-color-level-1: var(--hmi-level-1-ink);
+  --text-color-level-2: var(--hmi-level-2-ink);
+  --text-color-level-3: var(--hmi-level-3-ink);
+  --text-color-level-4: var(--hmi-level-4-ink);
 
   --color-branch-settings: var(--hmi-branch-settings);
   --color-branch-production: var(--hmi-branch-production);
