@@ -10,6 +10,7 @@ import { openAlphaKeyboard } from './components/AlphaKeyboard.js';
 import { openSlider } from './components/Slider.js';
 import { openQuicklinkPicker } from './components/QuicklinkPicker.js';
 import { openDateTimePicker } from './components/DateTimePicker.js';
+import { reveal } from './html.js';
 
 /** Height left under a row for the sheet, in portrait; null when the sheet docks sideways. */
 export function sheetHeightBelow(rowEl, mainEl, isLandscape, { gap = 8, min = 320 } = {}) {
@@ -20,7 +21,7 @@ export function sheetHeightBelow(rowEl, mainEl, isLandscape, { gap = 8, min = 32
     // a short list cannot scroll its last rows up: pad it while the sheet is open (the caller resets)
     const scroller = rowEl.closest('.scroll-y');
     if (scroller) scroller.style.paddingBottom = `${min}px`;
-    rowEl.scrollIntoView({ block: 'start' });
+    reveal(rowEl, { block: 'start' });
     row = rowEl.getBoundingClientRect();
   }
   return `${Math.max(min, Math.round(main.bottom - row.bottom - gap))}px`;

@@ -14,7 +14,7 @@ import { formatParamValue, paramLabel } from '../format.js';
 import { fmtNumber } from '../../core/i18n.js';
 import { openEditor } from '../editors.js';
 import { openHelp } from '../components/HelpModal.js';
-import { esc, onAction } from '../html.js';
+import { esc, onAction, reveal } from '../html.js';
 import { confirmAction } from '../components/ConfirmDialog.js';
 
 const READ_ONLY_CONTROLS = new Set(['display', 'state']);
@@ -184,7 +184,7 @@ export function render(ctx, { arg }, nodeOverride = null) {
       if (ctx.highlight != null) {
         const row = el.querySelector(`[data-row="${ctx.highlight}"]`)?.closest('.param-row-wrap');
         if (row) {
-          row.scrollIntoView({ block: 'center' });
+          reveal(row, { block: 'center' });
           row.dataset.highlight = 'true';
         }
         ctx.highlight = null;

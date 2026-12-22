@@ -872,3 +872,16 @@ Kept, with reason (`EXCEPTIONS` in `tests/e2e/contrast.js`): state dots beside t
 Open for the designer: level badge in dark, white on orange 3.0:1 and on purple 3.9:1 (DT-50). It passes as large bold text (22 px), only just on orange; black would read 6.9:1 and 5.3:1.
 Where: `src/styles/tokens.css`, `src/styles/components.css`, field, list, button, toast and switch components
 Status: code (Figma variables to update in the Figma pass; new: brand-mark, control-line, track, status-error-fill, level inks)
+
+## DT-90 · Layout: message banner in landscape, broken words, moving screen (2026-12-22, P4-11)
+
+Source: plan P4-11, layout check on the states it did not visit before
+Change:
+- Home in landscape with the error / warning banner: quicklink titles stay on one line and shrink together (to 15 px at the least). Two lines ran out of the lower cards in German ("Gespendete Etiketten gesamt").
+- Parameter values with spaces no longer break inside a word of up to 16 characters ("Querfor|mat LH", and "Landscape LH UpsideDown" was cut off in the wizard); the value takes the width of its longest word.
+- Opening the quicklink picker no longer moves the whole screen up by 8 px (`reveal` in `ui/html.js`, used wherever a list scrolls to its selected row).
+- The error overlay on Home shows the messages in the chosen language, like the Error History.
+- Stand-by: "Touch to wake" uses the muted colour (was faint, 4.37:1 in the light theme).
+- Text fitting measures the exact width: a title half a pixel too wide used to end in "…".
+Where: `HomeScreen.js`, `ParamRow.js`, `ui/html.js`, `ui/fit.js`, `Standby.js`, pickers and lists
+Status: code

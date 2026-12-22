@@ -6,7 +6,7 @@
 import { renderOptionRow } from './SelectionList.js';
 import { canReadParam } from '../../core/access.js';
 import { paramLabel } from '../format.js';
-import { esc, onAction } from '../html.js';
+import { esc, onAction, reveal } from '../html.js';
 
 /** [{ pid, label, sub, favourite }] — favourites first, then the rest in parameter order. */
 export function quicklinkChoices(ctx) {
@@ -71,7 +71,7 @@ export function openQuicklinkPicker(ctx, param, { onPick } = {}) {
     title: paramLabel(ctx, param),
     body: `<div class="flex flex-col gap-2" data-quicklink-picker>${body}</div>`,
     mount(el, close) {
-      el.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'center' });
+      reveal(el.querySelector('[aria-selected="true"]'), { block: 'center' });
       return onAction(el, {
         pick: (btn) => {
           const pid = Number(btn.dataset.id);

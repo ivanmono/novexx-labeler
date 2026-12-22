@@ -11,7 +11,7 @@ import { confirmAction } from '../../components/ConfirmDialog.js';
 import { mountScrollHint } from '../../components/ListRow.js';
 import { formatParamIds, differences, overwriteFormat } from '../../../core/formats.js';
 import { canActNode } from '../../../core/access.js';
-import { onAction, esc } from '../../html.js';
+import { onAction, esc, reveal } from '../../html.js';
 
 export function render(ctx, { arg }) {
   const node = ctx.node(arg);
@@ -56,7 +56,7 @@ export function render(ctx, { arg }) {
         hint = mountScrollHint(el.querySelector('[data-scroll]') ?? el);
       };
       // bring the pre-selected (loaded) format into view
-      el.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+      reveal(el.querySelector('[aria-selected="true"]'), { block: 'nearest' });
       const offAction = onAction(el, {
         pick: (btn) => {
           selectedId = btn.dataset.id;

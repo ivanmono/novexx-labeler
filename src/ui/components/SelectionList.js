@@ -7,7 +7,7 @@
  * Figma component set `OptionRow · Selected=yes|no`.
  */
 import { t } from '../../core/i18n.js';
-import { esc, cx, onAction } from '../html.js';
+import { esc, cx, onAction, reveal } from '../html.js';
 
 export function renderOptionRow({ id, label, selected, last = false }) {
   return `<button type="button" class="${cx('option-row pressable w-full text-left flex items-center justify-between gap-3 px-4 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="pick" data-id="${esc(String(id))}" ${selected ? 'aria-selected="true"' : ''} data-cmp="OptionRow" data-cmp-props="Selected=${selected ? 'yes' : 'no'}">
@@ -46,7 +46,7 @@ export function openSelectionList(ctx, param, { onPick } = {}) {
     body: renderSelectionList(ctx, param, current),
     mount(body, close) {
       // bring the current option into view in long lists
-      body.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'center' });
+      reveal(body.querySelector('[aria-selected="true"]'), { block: 'center' });
       return onAction(body, {
         pick: (btn) => {
           const id = Number(btn.dataset.id);

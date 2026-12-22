@@ -16,7 +16,7 @@ export function mountStandby(root, ctx) {
         ${renderLogo(ctx, { size: 140 })}
         <div class="text-hero font-semibold text-muted truncate max-w-full px-6">${esc(ctx.store.getParam(600) ?? '')}</div>
         <div class="t-param text-display text-faint" data-clock>${hhmm(Date.now())}</div>
-        <div class="t-caption text-faint">${esc(ctx.t('standby.touch'))}</div>
+        <div class="t-caption text-muted">${esc(ctx.t('standby.touch'))}</div>
       </div>`);
     node.addEventListener('pointerdown', (e) => { e.stopPropagation(); ctx.sim.touch(); }, { passive: true });
     root.append(node);

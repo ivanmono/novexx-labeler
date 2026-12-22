@@ -45,6 +45,7 @@ export function renderParamRow(row) {
     defaultText = null,
   } = row;
   const marked = indent > 0;
+  const wordsFit = String(value ?? '').split(/\s+/).every((w) => w.length <= 16);
   const state = locked ? 'locked' : action ? 'action' : readOnly ? 'readonly' : 'default';
   const interactive = !readOnly || locked;
   const tag = interactive ? 'button' : 'div';
@@ -87,9 +88,10 @@ export function renderParamRow(row) {
       </span>
       ${
         // one token (IP address, date, number): never broken inside, may take more of the row (DT-87);
-        // text with spaces wraps at the spaces within 45 %, leaving the name its room
+        // text with spaces wraps at the spaces within 45 %, leaving the name its room; a longer word
+        // up to 16 characters widens the value instead of breaking (DT-90)
         /\s/.test(String(value ?? '').trim())
-          ? valueBox('flex items-center gap-2 shrink-0 max-w-[45%]', 'text-label line-clamp-3 break-words min-w-0')
+          ? valueBox(cx('flex items-center gap-2 shrink-0 max-w-[45%]', wordsFit && 'min-w-min'), cx('text-label line-clamp-3 break-words', wordsFit ? 'min-w-min' : 'min-w-0'))
           : valueBox('flex items-center gap-2 shrink-0 max-w-[62%]', 'text-label whitespace-nowrap')
       }
     </${tag}>`;

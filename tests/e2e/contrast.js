@@ -299,15 +299,12 @@ const excepted = (i) => EXCEPTIONS.some((x) => x.kind === i.kind && x.match(i));
 
 /** States of the first audits that the shared Phase 1-2 list does not have. */
 export const EXTRA_STATES = [
-  ['home-warning', 'home', 2, async (p) => p.evaluate(() => window.__hmi.set('state', 'warning'))],
-  ['home-messages', 'home', 2, async (p) => { await p.evaluate(() => window.__hmi.set('state', 'alarm')); await p.locator('[data-action="errors"]').click(); }],
   ['menu-root-l3', 'screen/root', 3],
   ['list-label-l3', 'screen/label', 3],
   ['toast-reject', 'screen/hmi', 1, async (p) => p.evaluate(() => window.__hmi.ctx.toast.reject('Needs access level 3'))],
 ];
 
-/** Every n-th state, so the audits of one list run in parallel. */
-export const chunk = (list, i, n) => list.filter((_, k) => k % n === i);
+export { chunk } from './layout.js';
 
 /**
  * Visit each state, audit it in every theme asked for and take a screenshot (`shots`).

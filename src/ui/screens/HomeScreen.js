@@ -13,6 +13,8 @@ import { isLandscape, onDisplayChange } from '../../core/theme.js';
 import { formatParamValue, paramLabel, relTime } from '../format.js';
 import { esc, onAction, cx } from '../html.js';
 import { confirmAction } from '../components/ConfirmDialog.js';
+import { errorText } from '../../core/errorlog.js';
+import { currentLanguage } from '../../core/i18n.js';
 
 const QUICKLINK_IDS = [614, 615, 616, 617];
 
@@ -21,7 +23,8 @@ const QUICKLINK_IDS = [614, 615, 616, 617];
  * 116 px tall (114 inner + ring), 12 px padding, 4 px line gap, title on up to two lines, bold value
  * (sizes from the type tokens, DT-13). No category line: the branch icon names the menu branch, and
  * the larger type needs the room (DT-14). Landscape (DT-11): one column of wide cards beside the
- * logo / start column, no minimum height; `tight` (error banner showing) trims the vertical padding.
+ * logo / start column, no minimum height; `tight` (error banner showing) trims the vertical padding and
+ * keeps the title on one line (DT-90).
  */
 export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape() } = {}) {
   const layout = landscape ? (tight ? 'row-tight' : 'row') : 'tile';
@@ -32,7 +35,7 @@ export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape
           <div class="${cx('h-full p-3 min-h-[114px] land:min-h-0 flex items-center gap-3', tight && 'land:py-2.5')}">
             ${node ? icon(node.icon, { size: 32, class: `text-branch-${node.branch ?? 'settings'} shrink-0` }) : ''}
             <span class="min-w-0 flex-1 flex flex-col gap-1 land:gap-0.5">
-              <span class="text-body land:text-body-lg font-semibold line-clamp-2" data-fit="17" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
+              <span class="${cx('text-body land:text-body-lg font-semibold', tight && landscape ? 'truncate' : 'line-clamp-2')}" data-fit="${tight && landscape ? 15 : 17}" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
               <span class="block t-param font-bold text-body text-brand-hi truncate" data-quick-value="${p.id}">${esc(formatParamValue(ctx, p))}</span>
             </span>
           </div>
@@ -144,7 +147,7 @@ export function render(ctx) {
                       (r) => `
               <div class="flex items-start gap-3 px-2 py-3 border-b border-line-soft last:border-0 min-h-touch-row">
                 <span class="status-dot mt-1.5 size-3 rounded-pill shrink-0 ${sevColor[r.severity] ?? 'bg-status-warning'}"></span>
-                <span class="min-w-0 flex-1"><span class="block t-param text-body-sm">${esc(r.code)} <span class="text-muted font-normal">· ${esc(ctx.t(`severity.${r.severity}`))}</span></span><span class="block text-body">${esc(r.text)}</span></span>
+                <span class="min-w-0 flex-1"><span class="block t-param text-body-sm">${esc(r.code)} <span class="text-muted font-normal">· ${esc(ctx.t(`severity.${r.severity}`))}</span></span><span class="block text-body">${esc(errorText(r.code, currentLanguage()).text)}</span></span>
                 <span class="text-label text-muted shrink-0">${esc(relTime(r.at))}</span>
               </div>`,
                     )

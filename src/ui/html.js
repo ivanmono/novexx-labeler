@@ -37,3 +37,14 @@ export function hhmm(date) {
   const d = date instanceof Date ? date : new Date(date);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
+
+/**
+ * Scroll `node` into view inside its scroll area only. scrollIntoView also scrolls ancestors that
+ * merely hide their overflow (the device frame), which pushes the status bar off the screen (DT-90).
+ */
+export function reveal(node, options) {
+  if (!node) return;
+  node.scrollIntoView(options);
+  for (let n = node.parentElement; n; n = n.parentElement)
+    if (n.scrollTop && getComputedStyle(n).overflowY === 'hidden') n.scrollTop = 0;
+}

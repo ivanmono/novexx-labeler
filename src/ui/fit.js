@@ -6,7 +6,20 @@
  * so a row of tiles stays even. Re-runs whenever the HMI's DOM changes (screens, language and
  * orientation all re-render).
  */
-const overflows = (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+// the width is exact: half a pixel too much already shows an ellipsis (DT-90)
+const cutByEllipsis = (el) => {
+  const cs = getComputedStyle(el);
+  if (cs.textOverflow !== 'ellipsis' || cs.whiteSpace !== 'nowrap') return false;
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const text = range.getBoundingClientRect();
+  const box = el.getBoundingClientRect();
+  // along the line: a vertical label (landscape rails) runs over its height
+  return cs.writingMode.startsWith('vertical')
+    ? text.height > box.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 0.05
+    : text.width > box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 0.05;
+};
+const overflows = (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 || cutByEllipsis(el);
 
 export function fit(el) {
   el.style.fontSize = '';

@@ -8,7 +8,8 @@
  * - truncated: text shortened with an ellipsis (reported; a list may decide it is acceptable)
  * - offscreen: text partly outside the device, not inside a scroll area
  * - spills:    text runs out of the nearest box drawn around it (a card, chip or button with a fill
- *              or border), e.g. a chip pushed past its card
+ *              or border), sideways or up and down, e.g. a chip pushed past its card
+ * - shifted:   an area that only hides its overflow has been scrolled: the whole screen sits askew
  * - covered:   another element of the same layer is painted over the middle of the text (a sheet,
  *              modal or toast over the page is intended; text inside them is checked like any other)
  *
@@ -55,7 +56,14 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
         const ownHides = hides(cs.overflowX) || hides(cs.overflowY);
         // a one-line ellipsis (truncate) only loses text sideways; tight line-height overflows vertically harmlessly
         const oneLine = cs.whiteSpace === 'nowrap' || cs.whiteSpace === 'pre';
-        if (ownHides && (el.scrollWidth > el.clientWidth + 1 || (!oneLine && el.scrollHeight > el.clientHeight + 1))) {
+        // half a pixel too much already shows an ellipsis; measured along the line, which runs over
+        // the height in a vertical label (landscape rails)
+        const er = el.getBoundingClientRect();
+        const over = cs.writingMode.startsWith('vertical')
+          ? r.height - (er.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom))
+          : r.width - (er.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+        const dots = cs.textOverflow === 'ellipsis' && oneLine && el.childElementCount === 0 && over > 0.05;
+        if (ownHides && (dots || el.scrollWidth > el.clientWidth + 1 || (!oneLine && el.scrollHeight > el.clientHeight + 1))) {
           if (cs.textOverflow === 'ellipsis') item('truncated');
           else if (!cs.webkitLineClamp || cs.webkitLineClamp === 'none') item('clipped', { by: 'self' });
           else item('truncated');
@@ -101,8 +109,16 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
           const box = boxOf(n);
           if (!box) break;
           const br = box.getBoundingClientRect();
-          if (inner.left < br.left - 1 || inner.right > br.right + 1) {
-            spill = { box: pathOf(box), over: Math.round(Math.max(br.left - inner.left, inner.right - br.right)) };
+          // up and down by more than 3 px: a glyph box is a little taller than a tight line
+          const overX = Math.max(br.left - inner.left, inner.right - br.right);
+          // (the level badge sits on the edge of the nav bar by design)
+          const onEdge = el.closest('[data-badge]') && box.matches('nav');
+          // and content of a scroll area inside the box can be scrolled into it
+          let scrolled = false;
+          for (let k = n; k && k !== box; k = k.parentElement) if (scrolls(getComputedStyle(k).overflowY)) scrolled = true;
+          const overY = onEdge || scrolled || scrolls(getComputedStyle(box).overflowY) ? 0 : Math.max(br.top - inner.top, inner.bottom - br.bottom);
+          if (overX > 1 || overY > 3) {
+            spill = { box: pathOf(box), over: Math.round(Math.max(overX, overY)) };
             break;
           }
           inner = br;
@@ -132,8 +148,9 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
         }
         if (!visibleInScroll) continue;
         const top = document.elementFromPoint(cx, cy);
-        // a sheet or modal over the page covers it on purpose: only a cover within the same layer counts
-        const layer = (n) => n?.closest('[data-sheet], [role="dialog"], .modal, .toast') ?? null;
+        // a sheet, modal or the stand-by layer over the page covers it on purpose: only a cover within
+        // the same layer counts
+        const layer = (n) => n?.closest('[data-sheet], [role="dialog"], .modal, .toast, [data-standby]') ?? null;
         // something outside a scroll area over its content (the level badge over the list's last row)
         // is fine while the area can still scroll the text clear
         const scrollsClear = scroller && top && !scroller.contains(top) && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;
@@ -141,11 +158,19 @@ export async function auditLayout(page, { root = '.hmi', ignore = '[data-dev], #
           item('covered', { by: pathOf(top) });
         }
       }
+      for (const n of [rootEl, ...rootEl.querySelectorAll('*')]) {
+        if (!n.scrollTop && !n.scrollLeft) continue;
+        const ns = getComputedStyle(n);
+        if (!scrolls(ns.overflowX) && !scrolls(ns.overflowY)) out.push({ kind: 'shifted', text: '', path: pathOf(n) || rootSel, by: [n.scrollLeft, n.scrollTop].map(Math.round).join(', ') });
+      }
       return out;
     },
     { rootSel: root, ignore },
   );
 }
+
+/** Every n-th state, so the walks of one list run in parallel. */
+export const chunk = (list, i, n) => list.filter((_, k) => k % n === i);
 
 export const LANDSCAPES = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped', 'landscape-rh-flipped'];
 
@@ -169,6 +194,7 @@ export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, ori
       await hideDev(page);
       if (step) await step(page).catch((e) => (report[`${key}-error`] = String(e).slice(0, 160)));
       await page.waitForTimeout(300);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
       report[key] = await auditLayout(page);
       await page.screenshot({ path: testInfo.outputPath(`${key}.png`) });
     }

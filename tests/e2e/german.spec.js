@@ -1,27 +1,29 @@
 import { test, expect } from '@playwright/test';
 import { open, hideDev } from './helpers.js';
-import { landscapeWalk } from './layout.js';
+import { landscapeWalk, chunk } from './layout.js';
 import { STATES as PHASE12 } from './phase12-states.js';
 import { STATES as PHASE3 } from './phase3-states.js';
 
-// P4-03: every screen in German loses no content — nothing cut off, spilled, off-screen or covered —
-// in portrait and landscape (LH; RH and the 180° variants share its layout, see P4-02a/b).
-// One screenshot per state for review.
+// P4-03, P4-11: every screen loses no content — nothing cut off, spilled, off-screen or covered.
+// German in portrait and landscape LH (RH and the 180° variants share its layout, see P4-02a/b),
+// English in portrait and portrait turned 180° (docx §3.1); the P4-02 walks cover English in
+// landscape. One screenshot per state for review.
 const STATES = [...PHASE12, ...PHASE3];
+const WALKS = [
+  { project: 'portrait', orientation: 'portrait', lang: 'de' },
+  { project: 'landscape', orientation: 'landscape-lh', lang: 'de' },
+  { project: 'portrait', orientation: 'portrait', lang: 'en' },
+  { project: 'portrait', orientation: 'portrait-flipped', lang: 'en' },
+];
+const PARTS = 5;
+test.use({ trace: 'off' }); // the findings and screenshots say it all; tracing doubles the run time
 
-test('German: every screen loses no content', async ({ page }, testInfo) => {
-  test.setTimeout(900_000);
-  const orientations = testInfo.project.name === 'portrait' ? ['portrait'] : ['landscape-lh'];
-  const report = await landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations, lang: 'de' });
-  const failing = Object.fromEntries(Object.entries(report).filter(([, v]) => !Array.isArray(v) || v.length));
-  expect(failing).toEqual({});
-});
-
-// portrait had no walk before: English too (landscape English is covered by the P4-02 walks)
-test('English portrait: every screen loses no content', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'portrait', 'the landscape walks cover English in landscape');
-  test.setTimeout(900_000);
-  const report = await landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations: ['portrait'], lang: 'en' });
-  const failing = Object.fromEntries(Object.entries(report).filter(([, v]) => !Array.isArray(v) || v.length));
-  expect(failing).toEqual({});
-});
+for (const { project, orientation, lang } of WALKS)
+  for (let i = 0; i < PARTS; i++)
+    test(`${lang} ${orientation}: every screen loses no content (${i + 1}/${PARTS})`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== project, `${orientation} needs the ${project} viewport`);
+      test.setTimeout(240_000);
+      const report = await landscapeWalk(page, testInfo, chunk(STATES, i, PARTS), { open, hideDev, orientations: [orientation], lang });
+      const failing = Object.fromEntries(Object.entries(report).filter(([, v]) => !Array.isArray(v) || v.length));
+      expect(failing).toEqual({});
+    });
