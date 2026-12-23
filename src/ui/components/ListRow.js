@@ -41,7 +41,7 @@ export function renderListRow(row) {
   const props = `Kind=${kind},State=${state},Icon=${iconName ? 'yes' : 'no'},Divider=${last ? 'no' : 'yes'}`;
   const divider = !last && 'border-b border-line-soft';
   if (kind === 'value') {
-    return `<div class="${cx('list-row flex items-center justify-between gap-4 min-h-touch-row px-4', divider)}" data-cmp="ListRow" data-cmp-props="${props}"><span class="text-body text-muted">${esc(title)}</span><span class="text-body font-semibold text-right truncate">${valueHtml ?? esc(value)}</span></div>`;
+    return `<div class="${cx('list-row flex items-center justify-between gap-4 min-h-touch-row px-4 py-2', divider)}" data-cmp="ListRow" data-cmp-props="${props}"><span class="text-body text-muted">${esc(title)}</span><span class="text-body font-semibold text-right min-w-0 [overflow-wrap:anywhere]">${valueHtml ?? esc(value)}</span></div>`;
   }
   const selected = state === 'selected';
   const disabled = state === 'disabled';
@@ -55,8 +55,8 @@ export function renderListRow(row) {
   return `<button type="button" class="${cx('list-row pressable w-full text-left flex items-center gap-3 px-4 py-2 min-h-touch-row', divider, selected && 'bg-brand/15', disabled && 'opacity-40')}" data-action="${esc(action)}" data-id="${esc(String(id))}" ${selected ? 'aria-selected="true"' : ''} ${disabled ? 'aria-disabled="true"' : ''} data-cmp="ListRow" data-cmp-props="${props}">
       ${lead}
       <span class="flex-1 min-w-0 flex flex-col">
-        <span class="${cx('text-body break-words line-clamp-3', selected ? 'font-semibold' : '')}">${esc(title)}</span>
-        ${meta ? `<span class="text-label text-muted break-words">${esc(meta)}</span>` : ''}
+        <span class="${cx('text-body [overflow-wrap:anywhere]', selected ? 'font-semibold' : '')}">${esc(title)}</span>
+        ${meta ? `<span class="text-label text-muted [overflow-wrap:anywhere]">${esc(meta)}</span>` : ''}
       </span>
       ${tag ? `<span class="list-row__tag shrink-0 px-3 pt-[5px] pb-[3px] rounded-pill bg-brand/20 text-brand-hi t-caption" data-tag>${esc(tag)}</span>` : ''}
       ${value ? `<span class="t-param text-label text-muted shrink-0">${esc(value)}</span>` : ''}

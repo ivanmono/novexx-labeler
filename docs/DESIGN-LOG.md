@@ -903,3 +903,20 @@ Kept, with reason (`EXCEPTIONS` in `tests/e2e/alignment.js`): Home in landscape 
 Open for the designer: three icon drawings do not stand in the middle of their box (menu 2 px, new user 2 px, USB 1.5 px too low); two "See also" rows in one card have no divider, parameter rows do.
 Where: screens in `src/ui/screens`, `Button.js`, `ParamRow.js`, `ui/fit.js` (`data-hug`)
 Status: code (Figma frames of the later screens to update in the Figma pass)
+
+## DT-92 · Long content: nothing lost, controls keep their place (2026-12-23, P4-13)
+
+Source: plan P4-13, every screen with the longest names, highest values and fullest lists
+Change:
+- The status bar, main area and navigation bar keep their size whatever they hold. At level 4 with all option icons the page was wider than the display; now the "elevated access" note takes two lines (three in landscape) and the icons move closer together.
+- A user name over 16 characters takes two smaller lines under the level badge.
+- Names are written in full and wrap (users, formats, files, folders, parameter names and values, dialogs, toasts) instead of ending in "…" or running out of their card. The device name takes two lines on Home, start-up and stand-by.
+- Entry fields set a long text smaller, so the end being typed stays in sight; a long password takes up to three lines, the service comment scrolls. The character count shows only while typing (new user) and gives way to the "already exists" message (new format).
+- Suggested backup name: a long device name is shortened, not the date.
+- Path bar: the open folder in full, long folders above it shortened, the middle of a deep path left out.
+- Service report: "Commit report" stays in place, the content above it scrolls.
+- Naming a backup in landscape: no caption above the field while the keyboard is open (its last row was cut off). Empty lists are more compact in landscape.
+- Error History search takes 40 characters, like the parameter search.
+Shortened on purpose (`SHORTENED` in `tests/e2e/long-content.spec.js`): error messages in the list, quicklink titles, folders in the path, the selected file above the buttons, extremely wide user names in the title bar. Each stands in full one tap away or on the same page.
+Where: `components.css`, shell, list, row, field and dialog components, screens in `src/ui/screens`
+Status: code (Figma frames to update in the Figma pass)

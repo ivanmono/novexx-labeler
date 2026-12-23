@@ -22,7 +22,7 @@ export function render(ctx) {
     html: `
       <div class="startup flex-1 flex flex-col items-center justify-center gap-8 p-8 text-center select-none" data-startup>
         <div class="startup__logo">${renderLogo(ctx, { size: 160 })}</div>
-        <div class="text-hero font-semibold truncate w-full text-center">${esc(name)}</div>
+        <div class="text-hero font-semibold [overflow-wrap:anywhere] line-clamp-2 w-full text-center" data-fit="24">${esc(name)}</div>
         <div class="w-full max-w-[320px] flex flex-col gap-2">
           ${renderProgressBar({ value: m.bootProgress ?? 0, tone: m.bootError ? 'error' : 'brand' })}
           <div class="text-label text-muted" data-msg>${esc(ctx.t('startup.booting'))}</div>

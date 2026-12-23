@@ -40,7 +40,7 @@ export function render(ctx, { arg }) {
         </div>
         <div class="flex gap-3">
           ${tile(ok ? fmtNumber(e.mmin, 1) : '—', ctx.t('speed.mmin'), 'data-live-mmin')}
-          ${tile(ok ? fmtNumber(e.hz, 0) : '—', ctx.t('speed.hz'), 'data-live-hz')}
+          ${tile(ok ? fmtNumber(e.hz, 0) : '—', ctx.t('speed.hz'), 'data-fit="18" data-live-hz')}
         </div>
         ${
           ok

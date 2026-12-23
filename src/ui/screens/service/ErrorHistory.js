@@ -40,6 +40,9 @@ const whenFull = (ms) => {
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 
+/** Longest search text the field takes, as in the parameter search. */
+const QUERY_MAX = 40;
+
 export function render(ctx, { arg }) {
   const node = ctx.node(arg);
   let query = '';
@@ -63,7 +66,7 @@ export function render(ctx, { arg }) {
             <span class="t-param font-normal text-caption text-text" aria-hidden="true">•</span>
             <span class="t-param text-label text-muted min-w-0 truncate">${esc(when(e.at))}</span>
           </span>
-          <span class="text-label font-semibold text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">${esc(who(e))}</span>
+          <span class="text-label font-semibold [overflow-wrap:anywhere] text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">${esc(who(e))}</span>
           <span class="text-body line-clamp-2 break-words">${esc(text)}</span>
         </span>
         ${icon('chevron', { size: 22, class: 'text-faint absolute right-4 top-1/2 -translate-y-1/2' })}
@@ -132,6 +135,7 @@ export function render(ctx, { arg }) {
           layout: 'lower',
           enterIcon: 'check',
           onInput: (k) => {
+            if (query.length >= QUERY_MAX) return;
             query += k;
             fieldText();
             drawList();

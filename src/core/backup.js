@@ -33,7 +33,9 @@ export function defaultBackupName({ device, serial, date = new Date() }) {
       .replace(/-+/g, '-');
   const d = date instanceof Date ? date : new Date(date);
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  return [safe(device) || 'HMI', safe(serial).replace(/-/g, ''), iso].filter(Boolean).join('_').slice(0, NAME_MAX);
+  // a long device name is shortened, never the serial or the date that tell two backups apart (DT-92)
+  const tail = [safe(serial).replace(/-/g, ''), iso].filter(Boolean).map((s) => `_${s}`).join('');
+  return `${(safe(device) || 'HMI').slice(0, Math.max(3, NAME_MAX - tail.length))}${tail}`.slice(-NAME_MAX);
 }
 
 /** Characters a FAT file name cannot hold; the name field rejects them as you type. */

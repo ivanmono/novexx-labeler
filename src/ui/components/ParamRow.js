@@ -16,6 +16,8 @@ import { icon } from './Icon.js';
 import { esc, cx } from '../html.js';
 
 // nested rows: one step in per level, minus the corner mark's width (DT-30)
+// a longer single word (a 32-character device name) breaks instead of running out of the row (DT-92)
+const LONG_WORD = 18;
 const INDENT = ['pl-4', 'pl-4', 'pl-9'];
 
 /**
@@ -66,8 +68,8 @@ export function renderParamRow(row) {
   // on the name's line; help in its own column at the right, as in the list rows
   const card = context
     ? `<${tag} ${interactive ? 'type="button"' : ''} class="${cx('param-row flex-1 min-w-0 text-left grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 pl-4 pr-0 py-3 min-h-[100px]', interactive && 'pressable')}" ${attrs}>
-      <span class="col-start-1 row-start-1 mb-2 text-label font-semibold text-branch-${esc(context.branch)} truncate">${esc(context.label)}</span>
-      <span class="${cx('col-start-1 row-start-2 text-label font-semibold line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
+      <span class="col-start-1 row-start-1 mb-2 text-label font-semibold text-branch-${esc(context.branch)} break-words">${esc(context.label)}</span>
+      <span class="${cx('col-start-1 row-start-2 text-label font-semibold break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
       <span class="col-start-1 row-start-3 t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
       ${valueBox('col-start-2 row-start-2 justify-self-end flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
       ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint break-words max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}
@@ -80,7 +82,7 @@ export function renderParamRow(row) {
         ${marked ? '<span class="size-3 shrink-0 mt-[3px] border-l-2 border-b-2 border-faint rounded-bl-[3px]" aria-hidden="true" data-indent-mark></span>' : ''}
         <span class="min-w-0 flex flex-col">
           <span class="flex items-baseline gap-2">
-            <span class="${cx('text-label line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
+            <span class="${cx('text-label break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
             ${favourite ? '<span class="text-brand-mark text-label shrink-0" aria-label="favourite">★</span>' : ''}
           </span>
           <span class="t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
@@ -91,8 +93,10 @@ export function renderParamRow(row) {
         // text with spaces wraps at the spaces within 45 %, leaving the name its room; a longer word
         // up to 16 characters widens the value instead of breaking (DT-90)
         /\s/.test(String(value ?? '').trim())
-          ? valueBox(cx('flex items-center gap-2 shrink-0 max-w-[45%]', wordsFit && 'min-w-min'), cx('text-label line-clamp-3 break-words', wordsFit ? 'min-w-min' : 'min-w-0'))
-          : valueBox('flex items-center gap-2 shrink-0 max-w-[66%]', 'text-label whitespace-nowrap')
+          ? valueBox(cx('flex items-center gap-2 shrink-0 max-w-[45%]', wordsFit && 'min-w-min'), cx('text-label break-words', wordsFit ? 'min-w-min' : 'min-w-0'))
+          : String(value ?? '').length > LONG_WORD
+            ? valueBox('flex items-center gap-2 shrink-0 max-w-[50%]', 'text-label min-w-0 [overflow-wrap:anywhere]')
+            : valueBox('flex items-center gap-2 shrink-0 max-w-[66%]', 'text-label whitespace-nowrap')
       }
     </${tag}>`;
   // the help indicator is its own touch target (docx §7.1), so the row keeps one action

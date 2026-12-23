@@ -74,7 +74,7 @@ export function render(ctx, info) {
         <div class="pressable" data-action="edit" data-edit="name">${renderTextField({
           value: form.name,
           placeholder: ctx.t('user.namePlaceholder'),
-          max: USERNAME_MAX,
+          max: editing ? USERNAME_MAX : null, // the count is for typing; the name needs the room (DT-92)
           error: showErr ? ctx.t(`user.nameError.${err}`, { name: form.name.trim() }) : null,
         })}</div>
       </div>`;

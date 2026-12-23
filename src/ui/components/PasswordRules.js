@@ -22,7 +22,7 @@ export function renderPasswordRules(result, { strict = false } = {}) {
  * landscape title bar carries the label and errors come as a toast: `updatePwHeading`).
  */
 export function renderPwHeading({ label, error = '', caption = false }) {
-  return `<div class="px-1 land:hidden min-h-6" data-pw-heading aria-live="polite">${
+  return `<div class="px-1 land:hidden min-h-6 [overflow-wrap:anywhere]" data-pw-heading aria-live="polite">${
     error
       ? `<span class="text-label font-semibold text-status-error-ink" data-error>${esc(error)}</span>`
       : `<span class="${caption ? 't-caption text-muted' : 'text-body font-semibold'}">${esc(label)}</span>`

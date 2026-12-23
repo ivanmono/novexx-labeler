@@ -44,7 +44,7 @@ export function renderProgressResult(o) {
           ${renderProgressBar({ value: pct / 100 })}
         </div>
         ${warning ? `<div class="w-full flex items-start gap-2 text-left text-label font-semibold text-status-warning-ink">${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(warning)}</span></div>` : ''}`
-      : `${message ? `<p class="text-body text-text">${esc(message)}</p>` : ''}
+      : `${message ? `<p class="text-body text-text max-w-full [overflow-wrap:anywhere]">${esc(message)}</p>` : ''}
         ${
           state === 'failure' && steps.length
             ? `<div class="w-full flex flex-col gap-2 text-left"><span class="t-caption text-muted">${esc(t('progress.nextSteps'))}</span><ol class="flex flex-col gap-1 list-decimal pl-6 text-body">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`
@@ -57,7 +57,7 @@ export function renderProgressResult(o) {
     <div class="progress-result card-border card-border--strong w-full" data-progress="${state}" aria-live="polite" data-cmp="ProgressResult" data-cmp-props="State=${state}">
       <div class="flex flex-col items-center text-center gap-5 p-6">
         ${badge}
-        <h2 class="text-title font-bold">${esc(title)}</h2>
+        <h2 class="text-title font-bold max-w-full [overflow-wrap:anywhere]">${esc(title)}</h2>
         ${body}
         ${buttons}
       </div>

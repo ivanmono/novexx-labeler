@@ -52,7 +52,7 @@ export function render(ctx, info) {
           <span class="flex items-baseline gap-2 min-w-0"><span class="text-label font-semibold break-words min-w-0">${esc(paramLabel(ctx, p))}</span><span class="t-param text-caption text-faint shrink-0">${p.id}</span></span>
           <span class="text-label break-words text-branch-${esc(home?.branch ?? 'settings')}" data-path>${esc(pathOf(screen))}</span>
         </span>
-        <span class="text-label font-semibold text-right shrink-0 max-w-[40%] break-words line-clamp-2" data-value>${esc(formatParamValue(ctx, p))}</span>
+        <span class="text-label font-semibold text-right shrink-0 max-w-[45%] [overflow-wrap:anywhere]" data-value>${esc(formatParamValue(ctx, p))}</span>
         ${icon('chevron', { size: 22, class: 'text-faint shrink-0' })}
       </button>`;
   };

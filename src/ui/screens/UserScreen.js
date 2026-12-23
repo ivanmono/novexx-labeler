@@ -23,8 +23,8 @@ export function render(ctx) {
     html: `
       <div class="flex-1 scroll-y p-4 pb-8 land:pb-4 flex flex-col gap-4">
         <div class="card-border"><div class="flex items-center gap-4 p-4">
-          <span class="grid place-items-center size-14 rounded-pill bg-level-${s.level} text-black font-bold text-body-lg">${esc(`L${s.level}`)}</span>
-          <div class="min-w-0"><div class="t-caption text-muted">${esc(ctx.t('user.loggedInAs'))}</div><div class="text-title font-bold truncate">${esc(u.name)}</div></div>
+          <span class="grid place-items-center size-14 shrink-0 rounded-pill bg-level-${s.level} text-black font-bold text-body-lg">${esc(`L${s.level}`)}</span>
+          <div class="min-w-0"><div class="t-caption text-muted">${esc(ctx.t('user.loggedInAs'))}</div><div class="text-title font-bold leading-tight [overflow-wrap:anywhere]">${esc(u.name)}</div></div>
         </div></div>
         <div class="card-border"><div class="py-1">
           ${row(ctx.t('user.level'), `<span class="text-level-${s.level}">${esc(`L${s.level} · ${ctx.t(`level.${s.level}`)}`)}</span>`)}

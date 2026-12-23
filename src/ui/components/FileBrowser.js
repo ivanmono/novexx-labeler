@@ -16,17 +16,21 @@ import { renderPlaceholder } from './Placeholder.js';
 import { t } from '../../core/i18n.js';
 import { esc, onAction } from '../html.js';
 
-/** Path bar: storage icon and the folders from the root, last one emphasised. */
+/**
+ * Path bar: storage icon and the folders from the root, last one emphasised. The open folder is always
+ * readable in full; long folders above it are shortened and the middle of a deep path is left out (DT-92).
+ */
 export function renderPathBar(path = []) {
-  const parts = path
+  const shown = path.length > 3 ? [path[0], '…', path.at(-1)] : path;
+  const parts = shown
     .map(
       (p, i) =>
-        `<span class="${i === path.length - 1 ? 'text-text font-semibold' : 'text-muted'}">${esc(p)}</span>`,
+        `<span class="${i === shown.length - 1 ? 'min-w-0 text-text font-semibold [overflow-wrap:anywhere]' : 'max-w-[28%] shrink-0 truncate text-muted'}">${esc(p)}</span>`,
     )
     .join('<span class="text-faint" aria-hidden="true">›</span>');
-  return `<div class="path-bar card-border" data-cmp="PathBar" data-cmp-props="State=default"><div class="flex items-center gap-3 px-4 h-touch-row">
+  return `<div class="path-bar card-border" data-cmp="PathBar" data-cmp-props="State=default"><div class="flex items-center gap-3 px-4 py-2 min-h-touch-row">
       ${icon('folderopen', { size: 28, class: 'text-chrome shrink-0' })}
-      <span class="flex-1 min-w-0 flex items-center gap-2 text-body truncate" data-path>${parts}</span>
+      <span class="flex-1 min-w-0 flex items-center gap-2 text-body" data-path>${parts}</span>
     </div></div>`;
 }
 

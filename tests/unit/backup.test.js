@@ -31,6 +31,10 @@ describe('backup core (P3-11)', () => {
       'Jakobs-XLS-224_SN1043_2026-11-10',
     );
     expect(defaultBackupName({ device: 'a/b:c', serial: '', date: new Date(2026, 0, 2) })).toBe('abc_2026-01-02');
+    // the longest device name (32) gives way, serial and full date stay (DT-92)
+    const long = defaultBackupName({ device: 'Verpackungslinie-07-Etikettierer', serial: 'SN 1043', date: new Date(2026, 11, 23) });
+    expect(long).toBe('Verpackungslinie-07-Etikettier_SN1043_2026-12-23');
+    expect(long).toHaveLength(48);
   });
 
   it('validates names', () => {

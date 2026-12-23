@@ -124,7 +124,7 @@ export function render(ctx, { arg }) {
 
   const nameView = () => `
       <div class="flex-1 min-h-0 flex flex-col px-4 pt-3 gap-3 land:gap-2" data-backup-name>
-        <div class="t-caption text-muted px-1">${esc(ctx.t('backup.fileName'))} · ${esc(path.join(' › '))}</div>
+        <div class="t-caption text-muted px-1 shrink-0 [overflow-wrap:anywhere] land:truncate ${keys ? 'land:hidden' : ''}">${esc(ctx.t('backup.fileName'))} · ${esc((path.length > 2 ? ['…', path.at(-1)] : path).join(' › '))}</div>
         <div class="pressable" data-action="editName" data-name-field>${renderTextField({ value: stem, error: nameError(), wrap: true })}</div>
         ${
           keys

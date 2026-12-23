@@ -194,6 +194,7 @@
   "format.name": "Formatname",
   "format.namePlaceholder": "Name des neuen Formats",
   "format.duplicate": "{name} existiert bereits",
+  "format.duplicateLong": "Dieser Name existiert bereits",
   "format.overwriteInstead": "Stattdessen überschreiben",
   "format.save": "Format speichern",
   "format.createHint": "Speichert die aktuellen Einstellungen ({n} Parameter) als neues Format.",

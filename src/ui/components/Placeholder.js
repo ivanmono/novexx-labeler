@@ -30,12 +30,12 @@ export function renderPlaceholder(o = {}) {
   const mark =
     kind === 'loading'
       ? '<span class="placeholder__spinner" aria-hidden="true"></span>'
-      : `<span class="${cx('grid place-items-center size-24 rounded-pill', kind === 'error' ? 'bg-status-error/15 text-status-error-ink' : 'bg-surface-2 text-chrome')}">${icon(kind === 'error' ? 'alarm' : iconName, { size: 48 })}</span>`;
+      : `<span class="${cx('grid place-items-center size-24 land:size-20 rounded-pill', kind === 'error' ? 'bg-status-error/15 text-status-error-ink' : 'bg-surface-2 text-chrome')}">${icon(kind === 'error' ? 'alarm' : iconName, { size: 48 })}</span>`;
   return `
-    <div class="placeholder flex flex-col items-center justify-center text-center gap-4 p-6" role="status" data-placeholder="${kind}" data-cmp="Placeholder" data-cmp-props="Kind=${kind}">
+    <div class="placeholder flex flex-col items-center justify-center text-center gap-4 land:gap-3 p-6 land:p-3" role="status" data-placeholder="${kind}" data-cmp="Placeholder" data-cmp-props="Kind=${kind}">
       ${mark}
       <div class="flex flex-col gap-1 max-w-[360px]">
-        <h2 class="text-body-lg font-bold">${esc(heading)}</h2>
+        <h2 class="text-body-lg font-bold max-w-full [overflow-wrap:anywhere]">${esc(heading)}</h2>
         ${text ? `<p class="text-body text-muted">${esc(text)}</p>` : ''}
       </div>
       ${act ? `<div class="w-full max-w-[320px] grid">${renderButton({ label: act.label, action: act.action, tone: act.tone ?? 'primary' })}</div>` : ''}

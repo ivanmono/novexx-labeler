@@ -51,7 +51,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
     return `<button type="button" class="${cx('pressable w-full text-left flex items-center gap-3 pl-4 pr-3 py-2.5 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="openUser" data-uid="${esc(u.id)}" data-user-row="${esc(u.name)}" ${editable ? '' : 'data-readonly="true"'}>
         ${badge(u)}
         <span class="flex-1 min-w-0 flex flex-col">
-          <span class="flex items-baseline gap-2 min-w-0"><span class="text-body font-semibold truncate">${esc(u.name)}</span>${u.id === selfId ? `<span class="t-caption text-brand-hi shrink-0">${esc(ctx.t('admin.you'))}</span>` : ''}</span>
+          <span class="flex items-baseline gap-2 min-w-0"><span class="min-w-0 text-body font-semibold leading-tight [overflow-wrap:anywhere]">${esc(u.name)}</span>${u.id === selfId ? `<span class="t-caption text-brand-hi shrink-0">${esc(ctx.t('admin.you'))}</span>` : ''}</span>
           <span class="text-label text-muted break-words"><span class="text-level-${u.level} font-semibold">${esc(ctx.t(`level.${u.level}`))}</span> · ${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</span>
         </span>
         ${u.enabled ? icon(editable ? 'chevron' : 'lock', { size: 22, class: 'text-faint shrink-0' }) : `<span class="pressable px-3 min-h-[52px] grid place-items-center rounded-md bg-surface-2 text-label font-semibold" data-action="enable" data-uid="${esc(u.id)}">${esc(ctx.t('admin.enable'))}</span>`}
@@ -98,7 +98,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
           ${ids
             .map((id) => {
               const p = ctx.param(id);
-              return `<button type="button" class="pressable flex items-center gap-2 pl-3 pr-2 min-h-[52px] rounded-md bg-surface-2 text-label max-w-full" data-action="removeId" data-which="${key}" data-pid="${id}" aria-label="${esc(ctx.t('admin.removeId', { id }))}"><span class="t-param text-text">${id}</span><span class="text-muted truncate max-w-[220px]">${esc(p ? paramLabel(ctx, p) : '')}</span>${icon('stop', { size: 18, class: 'text-faint shrink-0' })}</button>`;
+              return `<button type="button" class="pressable flex items-center gap-2 pl-3 pr-2 py-1.5 min-h-[52px] rounded-md bg-surface-2 text-label max-w-full" data-action="removeId" data-which="${key}" data-pid="${id}" aria-label="${esc(ctx.t('admin.removeId', { id }))}"><span class="t-param text-text">${id}</span><span class="min-w-0 text-left leading-snug text-muted break-words">${esc(p ? paramLabel(ctx, p) : '')}</span>${icon('stop', { size: 18, class: 'text-faint shrink-0' })}</button>`;
             })
             .join('')}
           <button type="button" class="pressable flex items-center gap-2 px-3 min-h-[52px] rounded-md border-2 border-dashed border-line text-label font-semibold text-text" data-action="addId" data-which="${key}">${icon('plus', { size: 20 })}${esc(ctx.t('admin.addId'))}</button>
@@ -119,7 +119,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
           <div class="card-border"><div class="flex items-center gap-4 p-4">
             ${badge(u, 'size-14 text-body-lg')}
             <div class="min-w-0 flex flex-col gap-0.5">
-              <div class="text-title font-bold truncate">${esc(u.name)}${self ? ` <span class="t-caption text-brand-hi align-middle">${esc(ctx.t('admin.you'))}</span>` : ''}</div>
+              <div class="text-title font-bold leading-tight [overflow-wrap:anywhere]">${esc(u.name)}${self ? ` <span class="t-caption text-brand-hi align-middle">${esc(ctx.t('admin.you'))}</span>` : ''}</div>
               <div class="text-label text-muted">${esc(ctx.t('admin.pwDate', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}${u.mustChangePassword ? ` · <span class="text-status-warning-ink font-semibold">${esc(ctx.t('admin.mustChange'))}</span>` : ''}</div>
               ${u.enabled ? '' : `<div class="text-label text-status-error-ink font-semibold">${esc(ctx.t('admin.isDisabled', { date: u.disabledAt ? fmtDate(u.disabledAt) : '—' }))}</div>`}
             </div>

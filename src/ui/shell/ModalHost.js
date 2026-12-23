@@ -17,9 +17,9 @@ export function renderModal({ kind = 'info', title, body = '', destructive = fal
       <div class="flex flex-col min-h-0 w-full">
         <div class="flex items-start gap-3 px-6 pt-7 pb-6">
           <span class="${tone} shrink-0 pt-0.5">${icon(iconName, { size: 32, ...(iconName === 'check' ? { stroke: 3 } : {}) })}</span>
-          <h2 id="modal-title" class="text-title font-bold leading-tight flex-1 min-w-0 line-clamp-2">${esc(title ?? t(kind === 'error' ? 'dialog.errorTitle' : isConfirm ? 'dialog.confirmTitle' : 'dialog.infoTitle'))}</h2>
+          <h2 id="modal-title" class="text-title font-bold leading-tight flex-1 min-w-0 [overflow-wrap:anywhere]">${esc(title ?? t(kind === 'error' ? 'dialog.errorTitle' : isConfirm ? 'dialog.confirmTitle' : 'dialog.infoTitle'))}</h2>
         </div>
-        <div class="modal__body px-6 text-body text-text leading-snug ${scroll ? 'scroll-y' : ''} min-h-0" data-cmp-slot="body">${body}
+        <div class="modal__body [overflow-wrap:anywhere] px-6 text-body text-text leading-snug ${scroll ? 'scroll-y' : ''} min-h-0" data-cmp-slot="body">${body}
           ${destructive ? `<p class="mt-4 text-label text-status-error-ink font-semibold">${esc(t('dialog.destructiveHint'))}</p>` : ''}
         </div>
         <div class="flex gap-3 px-6 pt-8 pb-7"> <!-- gap outside the scroll area so it shows when the body scrolls (DT-23); buttons 78 px (DT-49) -->

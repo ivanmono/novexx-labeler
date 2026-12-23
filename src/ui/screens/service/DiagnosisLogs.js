@@ -56,8 +56,8 @@ export function render(ctx, { arg }) {
         <span class="t-param font-normal text-caption text-text" aria-hidden="true">•</span>
         <span class="t-param text-label text-muted">${esc(stamp(e.at))}</span>
       </div>
-      <div class="text-label font-semibold text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">L${esc(String(e.level ?? 0))}${e.user ? ` · ${esc(e.user)}` : ''}</div>
-      <div class="text-body break-words">${esc(e.detail)}</div>
+      <div class="text-label font-semibold [overflow-wrap:anywhere] text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">L${esc(String(e.level ?? 0))}${e.user ? ` · ${esc(e.user)}` : ''}</div>
+      <div class="text-body [overflow-wrap:anywhere]">${esc(e.detail)}</div>
     </div>`;
 
   const view = () => {

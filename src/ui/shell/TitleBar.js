@@ -14,7 +14,7 @@ export function renderTitleBar({ title, back = true, branch = null, subtitle = n
     ${back ? `<button type="button" class="pressable h-title w-touch -ml-3 grid place-items-center rounded-md text-chrome" data-action="back" aria-label="${esc(t('nav.back'))}">${icon('back', { size: 32 })}</button>` : '<span class="w-2"></span>'}
     <div class="min-w-0 flex-1">
       <h1 class="title-bar__title text-title font-bold truncate leading-tight" data-fit="22">${esc(title)}</h1>
-      ${subtitle ? `<div class="text-label text-muted truncate">${esc(subtitle)}</div>` : ''}
+      ${subtitle ? `<div class="text-label text-muted truncate" data-fit="15">${esc(subtitle)}</div>` : ''}
     </div>
     <div class="${cx('title-bar__right flex items-center gap-1 shrink-0')}">${right}</div>
   </header>`;

@@ -57,7 +57,7 @@ export function render(ctx, info, opts = {}) {
       <div class="card-border"><div class="flex items-center gap-4 p-4">
         <span class="grid place-items-center size-14 rounded-pill bg-level-${u.level} text-black font-bold text-body-lg shrink-0">${esc(`L${u.level}`)}</span>
         <div class="min-w-0 flex flex-col gap-0.5">
-          <div class="text-title font-bold truncate" data-account-name>${esc(u.name)}</div>
+          <div class="text-title font-bold leading-tight [overflow-wrap:anywhere]" data-account-name>${esc(u.name)}</div>
           <div class="text-label font-semibold text-level-${u.level}">${esc(`L${u.level} · ${ctx.t(`level.${u.level}`)}`)}</div>
           <div class="text-label text-muted" data-pw-changed>${esc(ctx.t('mgmt.pwChanged', { date: u.lastPasswordChange ? fmtDate(u.lastPasswordChange) : '—' }))}</div>
         </div>

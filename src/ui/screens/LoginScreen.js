@@ -19,7 +19,8 @@ export function renderPasswordField({ value = ' ', error = null, shown = false, 
     <div class="password-field" data-cmp="Input" data-cmp-props="Kind=password,State=${state}">
       <div class="card-border field-border">
         <div class="flex items-center gap-1 pl-4 pr-1 h-touch land:h-[72px]">
-          <span class="flex-1 t-param text-title tracking-[0.3em] truncate" data-field aria-label="${esc(t('login.password'))}">${esc(value)}</span>
+          <!-- up to 32 characters: two lines, then smaller, so the last one typed is always in sight (DT-92) -->
+          <span class="flex-1 min-w-0 t-param text-title leading-[1.2] ${value.length > 16 ? 'tracking-normal' : 'tracking-[0.3em]'} [overflow-wrap:anywhere] max-h-[68px] overflow-hidden" data-fit="14" data-field aria-label="${esc(t('login.password'))}">${esc(value)}</span>
           <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome" data-action="toggleShow" aria-label="${esc(t(shown ? 'login.hide' : 'login.show'))}" data-show>${icon(shown ? 'listeye' : 'lock', { size: 26 })}</button>
           <button type="button" class="pressable h-touch-row min-w-touch-row px-3 rounded-md bg-surface-2 text-label font-semibold" data-action="mode" data-mode>${esc(modeLabel)}</button>
         </div>
@@ -32,10 +33,10 @@ export function renderPasswordField({ value = ' ', error = null, shown = false, 
 export function renderProfileRow(ctx, u) {
   return `
             <button type="button" class="${cx('card-border text-left pressable', !u.enabled && 'opacity-40')}" data-action="pick" data-id="${esc(u.id)}" ${!u.enabled ? 'aria-disabled="true"' : ''} data-cmp="ProfileRow" data-cmp-props="Level=${u.level},Enabled=${u.enabled ? 'yes' : 'no'}">
-              <div class="flex items-center gap-4 px-4 min-h-[72px]">
-                <span class="grid place-items-center size-12 rounded-pill bg-level-${u.level} text-black font-bold">${esc(`L${u.level}`)}</span>
+              <div class="flex items-center gap-4 px-4 py-2 min-h-[72px]">
+                <span class="grid place-items-center size-12 shrink-0 rounded-pill bg-level-${u.level} text-black font-bold">${esc(`L${u.level}`)}</span>
                 <span class="flex-1 min-w-0">
-                  <span class="block text-body-lg font-semibold truncate">${esc(u.name)}</span>
+                  <span class="block text-body-lg font-semibold leading-tight [overflow-wrap:anywhere]">${esc(u.name)}</span>
                   <span class="block text-label text-muted truncate">${esc(ctx.t(`level.${u.level}`))}</span>
                 </span>
                 ${icon('chevron', { size: 24, class: 'text-faint' })}

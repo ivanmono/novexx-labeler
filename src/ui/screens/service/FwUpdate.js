@@ -50,7 +50,7 @@ export function render(ctx, info) {
     const col = (label, version, sub, attr) => `
       <div class="flex-1 min-w-0 flex flex-col gap-1" ${attr}>
         <span class="t-caption text-muted max-w-full truncate" data-fit="13">${esc(label)}</span>
-        <span class="${cx('t-param text-title', version ? 'text-text' : 'text-faint/60')}" data-version>${esc(version ?? '—')}</span>
+        <span class="${cx('t-param text-title max-w-full truncate', version ? 'text-text' : 'text-faint/60')}" data-fit="16" data-version>${esc(version ?? '—')}</span>
         <span class="text-label text-muted break-words">${esc(sub)}</span>
       </div>`;
     const tone = { upgrade: 'text-status-run-ink', downgrade: 'text-status-warning-ink', same: 'text-muted', unknown: 'text-muted' }[dir];

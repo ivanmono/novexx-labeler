@@ -49,20 +49,21 @@
   }
   [data-orientation='portrait'] .hmi,
   [data-orientation='portrait-flipped'] .hmi {
-    grid-template-rows: var(--spacing-status) 1fr var(--spacing-bar);
-    grid-template-columns: 1fr;
+    /* minmax(0, …): long content never widens the shell and pushes the bars off the screen (DT-92) */
+    grid-template-rows: var(--spacing-status) minmax(0, 1fr) var(--spacing-bar);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'status' 'main' 'nav';
   }
   [data-orientation='landscape-lh'] .hmi,
   [data-orientation='landscape-lh-flipped'] .hmi {
-    grid-template-columns: var(--spacing-bar) 1fr var(--spacing-bar);
-    grid-template-rows: 1fr;
+    grid-template-columns: var(--spacing-bar) minmax(0, 1fr) var(--spacing-bar);
+    grid-template-rows: minmax(0, 1fr);
     grid-template-areas: 'nav main status';
   }
   [data-orientation='landscape-rh'] .hmi,
   [data-orientation='landscape-rh-flipped'] .hmi {
-    grid-template-columns: var(--spacing-bar) 1fr var(--spacing-bar);
-    grid-template-rows: 1fr;
+    grid-template-columns: var(--spacing-bar) minmax(0, 1fr) var(--spacing-bar);
+    grid-template-rows: minmax(0, 1fr);
     grid-template-areas: 'status main nav';
   }
   [data-orientation$='-flipped'] .hmi {
@@ -325,6 +326,14 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  /* a long user name takes two lines (DT-92) */
+  [data-orientation^='portrait'] .nav-bar__name[data-long] {
+    top: 33px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+    max-height: 40px;
   }
   /* landscape: the name is hidden (land:hidden, DT-34); the level badge alone stays in the rail */
 

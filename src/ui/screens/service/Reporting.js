@@ -44,7 +44,7 @@ export function render(ctx, { arg }) {
     const rows = SERVICE_COUNTERS.map((id, i) => {
       const p = ctx.param(id);
       return `<div class="${cx('flex items-baseline gap-3 px-4 py-2.5', i < SERVICE_COUNTERS.length - 1 && 'border-b border-line-soft')}" data-counter="${id}">
-          <span class="flex-1 min-w-0 text-body-sm text-muted truncate">${esc(ctx.t(SHORT[id]))}</span>
+          <span class="flex-1 min-w-0 text-body-sm text-muted truncate" data-fit="15">${esc(ctx.t(SHORT[id]))}</span>
           <span class="t-param text-body-sm text-text shrink-0" data-value>${esc(formatParamValue(ctx, p))}</span>
         </div>`;
     }).join('');
@@ -53,13 +53,13 @@ export function render(ctx, { arg }) {
         <div class="t-caption text-muted px-4 pt-2 pb-1">${esc(ctx.t('report.counters'))}</div>
         ${rows}
       </div></section>
-      <p class="t-caption text-faint px-1" data-last>${esc(last ? ctx.t('report.last', { when: stamp(new Date(last.at)), who: last.user ? `L${last.level} · ${last.user}` : `L${last.level}` }) : ctx.t('report.lastNone'))}</p>`;
+      <p class="t-caption text-faint px-1 [overflow-wrap:anywhere]" data-last>${esc(last ? ctx.t('report.last', { when: stamp(new Date(last.at)), who: last.user ? `L${last.level} · ${last.user}` : `L${last.level}` }) : ctx.t('report.lastNone'))}</p>`;
   };
 
   const commentField = (editing = false) => `
     <div class="pressable" data-action="edit" role="textbox" aria-multiline="true" aria-label="${esc(ctx.t('report.comment'))}" data-comment>
       <div class="card-border field-border"><div class="${cx('relative px-4 pt-3 pb-2 flex flex-col gap-1 min-h-[124px]', editing ? 'land:min-h-0 land:py-2' : 'land:min-h-[112px]')}">
-        <span class="${cx('flex-1 text-body leading-snug break-words line-clamp-3 whitespace-pre-wrap', editing && 'land:line-clamp-2 land:pr-16', comment ? 'text-text' : 'text-faint/60 land:text-label')}" ${comment ? '' : 'data-fit="16"'} data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
+        <span class="${cx('scroll-y flex-1 text-body leading-snug [overflow-wrap:anywhere] whitespace-pre-wrap', editing ? 'max-h-[92px] land:max-h-[62px] land:mr-20' : 'max-h-[152px] land:max-h-[92px]', comment ? 'text-text' : 'text-faint/60 land:text-label')}" data-fit="16" data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
         <span class="${cx('t-caption text-faint/60 self-end', editing && 'land:absolute land:right-4 land:bottom-2')}" data-count>${comment.length}/${COMMENT_MAX}</span>
       </div></div>
     </div>`;
@@ -70,7 +70,7 @@ export function render(ctx, { arg }) {
       ${icon('history', { size: 24, class: 'text-muted shrink-0 mt-px' })}
       <span class="flex flex-col gap-1 min-w-0">
         <span class="t-param text-label text-text whitespace-nowrap" data-now>${esc(stamp(now()))}</span>
-        <span class="text-label font-semibold text-level-${Math.max(0, Math.min(4, ctx.level))} truncate" data-who>${esc(who())}</span>
+        <span class="text-label font-semibold text-level-${Math.max(0, Math.min(4, ctx.level))} [overflow-wrap:anywhere]" data-who>${esc(who())}</span>
       </span>
     </div>`;
 
@@ -84,16 +84,19 @@ export function render(ctx, { arg }) {
         <div data-keys></div>
       </div>`;
     return `
-      <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-3 px-4 pt-4 pb-8 land:pb-3" data-reporting>
+      <!-- the button keeps its place; what does not fit above it scrolls (DT-92) -->
+      <div class="flex-1 min-h-0 flex flex-col gap-3 pb-8 land:pb-3" data-reporting>
+        <div class="scroll-y flex-1 min-h-0 flex flex-col land:flex-row gap-3 px-4 pt-4 [&>*]:shrink-0">
         <div class="flex flex-col gap-2 land:flex-1 land:basis-0 land:min-w-0">${counters()}</div>
-        <div class="flex flex-col gap-3 flex-1 land:basis-0 land:min-w-0">
+        <div class="flex flex-col gap-3 land:flex-1 land:basis-0 land:min-w-0">
           <div class="flex flex-col gap-2">
             <div class="t-caption text-muted px-1">${esc(ctx.t('report.comment'))}</div>
             ${commentField()}
           </div>
           ${stampBlock()}
-          <div class="mt-auto">${commit}</div>
         </div>
+        </div>
+        <div class="px-4 land:pl-0 land:self-end land:w-[calc(50%-6px)]" data-report-actions>${commit}</div>
       </div>`;
   };
 
@@ -108,6 +111,7 @@ export function render(ctx, { arg }) {
         f.textContent = comment || ctx.t('report.commentPlaceholder');
         f.classList.toggle('text-faint/60', !comment);
         f.classList.toggle('text-text', !!comment);
+        f.scrollTop = f.scrollHeight; // the end being typed stays in sight (DT-92)
         const c = el.querySelector('[data-count]');
         if (c) c.textContent = `${comment.length}/${COMMENT_MAX}`;
       };

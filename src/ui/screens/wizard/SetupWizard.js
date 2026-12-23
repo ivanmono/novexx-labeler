@@ -59,13 +59,13 @@ export function render(ctx, info, opts = {}) {
     const n = Math.min(run.step + 1, stepCount());
     return `
       <div class="flex flex-col gap-2 px-1" data-wizard-progress="${pct}">
-        <div class="flex items-baseline gap-3"><span class="t-caption text-muted flex-1">${esc(step.key === 'summary' ? ctx.t('wizard.summary') : ctx.t('wizard.stepOf', { n, of: stepCount() }))}</span><span class="t-param text-label text-text">${pct} %</span></div>
+        <div class="flex items-baseline gap-3"><span class="t-caption text-muted flex-1 min-w-0 break-words">${esc(step.key === 'summary' ? ctx.t('wizard.summary') : ctx.t('wizard.stepOf', { n, of: stepCount() }))}</span><span class="t-param text-label text-text">${pct} %</span></div>
         ${renderProgressBar({ value: pct / 100 })}
       </div>`;
   };
   const intro = () => `
       <div class="flex flex-col gap-1 px-1">
-        <h2 class="text-title font-bold leading-tight">${esc(ctx.t(`wizard.${step.key}.title`))}</h2>
+        <h2 class="text-title font-bold leading-tight" data-fit="18">${esc(ctx.t(`wizard.${step.key}.title`))}</h2>
         <p class="text-label text-muted leading-snug" data-step-purpose>${esc(ctx.t(`wizard.${step.key}.purpose`))}</p>
         ${
           step.params && isMandatory(step)

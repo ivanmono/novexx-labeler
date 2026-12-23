@@ -36,7 +36,7 @@ export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape
             ${node ? icon(node.icon, { size: 32, class: `text-branch-${node.branch ?? 'settings'} shrink-0` }) : ''}
             <span class="min-w-0 flex-1 flex flex-col gap-1 land:gap-0.5">
               <span class="${cx('text-body land:text-body-lg font-semibold', tight && landscape ? 'truncate' : 'line-clamp-2')}" data-fit="${tight && landscape ? 15 : 17}" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
-              <span class="block t-param font-bold text-body text-brand-hi truncate" data-quick-value="${p.id}">${esc(formatParamValue(ctx, p))}</span>
+              <span class="block t-param font-bold text-body text-brand-hi truncate" data-fit="16" data-quick-value="${p.id}">${esc(formatParamValue(ctx, p))}</span>
             </span>
           </div>
         </button>`;
@@ -97,10 +97,10 @@ export function render(ctx) {
     // device name and type · serial: top right in portrait, under the start column in landscape (DT-34);
     // in landscape the logo joins that column and the whole group is centred vertically (DT-39)
     const machineData = (cls) =>
-      `<div class="${cx('min-w-0 max-w-full flex flex-col gap-1', cls)}"><div class="text-body-sm font-semibold truncate max-w-full">${esc(name)}</div><div class="text-label text-muted truncate max-w-full">${esc(`${m.identity.type} · ${m.identity.serial}`)}</div></div>`;
+      `<div class="${cx('min-w-0 max-w-full flex flex-col gap-1', cls)}"><div class="text-body-sm font-semibold leading-tight ${name.length > 20 ? '[overflow-wrap:anywhere] line-clamp-2' : 'truncate'} max-w-full" data-fit="16" data-device-name>${esc(name)}</div><div class="text-label text-muted truncate max-w-full">${esc(`${m.identity.type} · ${m.identity.serial}`)}</div></div>`;
     return `
       <div class="home flex-1 min-h-0 flex flex-col land:grid land:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] land:grid-rows-[auto_minmax(0,1fr)_auto] select-none" data-home data-state="${st.key}">
-        <div class="home__top flex items-center justify-between px-6 py-2 land:hidden">
+        <div class="home__top flex items-center justify-between gap-6 px-6 py-2 land:hidden">
           ${renderLogo(ctx, { size: 140, variant: 'word' })}
           ${machineData('text-right land:hidden')}
         </div>

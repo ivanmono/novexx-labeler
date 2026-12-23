@@ -48,14 +48,15 @@ export function renderStatusBar({ machine, getParam, session, orientation = layo
   const st = statusOf(machine);
   const icons = statusIcons({ getParam, machine });
   const secure = session?.level === 4 && session.elevatedUntil ? hhmm(session.elevatedUntil) : null;
+  // elevated access beside many option icons: the icons move closer together (DT-92)
   return `
   <div class="hmi__status status-bar flex items-center justify-between gap-2 px-6 land:px-0.5 text-chrome select-none" data-status="${st.key}" data-cmp="StatusBar" data-cmp-props="State=${st.key},Orientation=${orientation}" role="status" aria-live="polite">
-    <div class="status-bar__state flex items-center gap-2 min-w-0">
+    <div class="status-bar__state flex items-center gap-2 shrink-0">
       <span class="status-bar__dot status-dot size-3 rounded-pill bg-${st.color} shrink-0" aria-hidden="true"></span>
       <span class="status-bar__label text-body-sm font-semibold text-text truncate">${esc(t(st.label))}</span>
     </div>
-    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-semibold truncate land:whitespace-normal land:overflow-visible land:text-clip" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
-    <div class="status-bar__icons flex items-center gap-3" data-icons>
+    ${secure ? `<span class="status-bar__secure text-label text-level-4 font-semibold min-w-0 max-h-full leading-[1.1] text-center text-balance overflow-hidden" data-fit="14" data-secure>${esc(t('status.secureUntil', { time: secure }))}</span>` : ''}
+    <div class="status-bar__icons flex items-center ${secure && icons.length > 4 ? 'gap-1' : 'gap-3'} shrink-0" data-icons>
       ${icons.map((i) => icon(i.name, { size: 24, label: i.title, class: cx(i.accent && 'text-status-error') })).join('')}
     </div>
   </div>`;

@@ -87,7 +87,9 @@ export function render(ctx, info) {
         field.classList.toggle('text-text', name !== '');
         if (count) count.textContent = `${name.length}/${MAX}`;
         const taken = findByName(ctx.store.get('formats'), name);
-        err.textContent = taken ? ctx.t('format.duplicate', { name: taken.name }) : error;
+        // a long name stands in the field right above: the message leaves it out, so its end is not lost (DT-92)
+        err.textContent = taken ? ctx.t(taken.name.length > 20 ? 'format.duplicateLong' : 'format.duplicate', { name: taken.name }) : error;
+        if (count) count.hidden = !!taken;
         dup.hidden = !taken;
         hint.hidden = !!taken || !!error;
         dup.innerHTML = taken
