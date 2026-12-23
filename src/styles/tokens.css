@@ -326,7 +326,7 @@
   --color-key: var(--hmi-keyboard-key);
   --color-key-pressed: var(--hmi-keyboard-key-pressed);
 
-  --font-sans: 'Barlow Condensed', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
   --font-mono: 'Ioskeley Mono', ui-monospace, monospace;
 
   /* type scale (docx §1 asks to check for larger sizes on the target display). Chosen on the real

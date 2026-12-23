@@ -48,8 +48,8 @@ export function render(ctx, info, opts = {}) {
     open()
       ? `<section class="card-border card-border--strong" data-secure-state="open"><div class="flex items-center gap-3 p-4">
           <span class="grid place-items-center size-12 rounded-pill bg-level-4 text-black font-bold shrink-0">L4</span>
-          <div class="flex-1 min-w-0"><div class="text-body font-medium text-level-4" data-open-until>${esc(ctx.t('secure.openUntil', { time: hhmm(session().elevatedUntil) }))}</div><div class="text-label text-muted">${esc(ctx.t('secure.closesItself'))}</div></div>
-          <button type="button" class="pressable shrink-0 px-4 min-h-touch-row rounded-md bg-surface-2 text-label font-medium" data-action="close">${esc(ctx.t('secure.closeNow'))}</button>
+          <div class="flex-1 min-w-0"><div class="text-body font-semibold text-level-4" data-open-until>${esc(ctx.t('secure.openUntil', { time: hhmm(session().elevatedUntil) }))}</div><div class="text-label text-muted">${esc(ctx.t('secure.closesItself'))}</div></div>
+          <button type="button" class="pressable shrink-0 px-4 min-h-touch-row rounded-md bg-surface-2 text-label font-semibold" data-action="close">${esc(ctx.t('secure.closeNow'))}</button>
         </div></section>`
       : `<section class="card-border" data-secure-state="closed"><div class="flex items-center gap-3 px-4 py-3">${icon('lock', { size: 26, class: 'text-muted shrink-0' })}<span class="text-body text-muted">${esc(ctx.t('secure.closed'))}</span></div></section>`;
 
@@ -57,7 +57,7 @@ export function render(ctx, info, opts = {}) {
       <button type="button" class="card-border pressable text-left" data-action="${action}">
         <div class="flex items-center gap-4 p-4 min-h-[96px]">
           <span class="grid place-items-center size-12 rounded-pill bg-surface-2 text-title font-bold shrink-0">${n}</span>
-          <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-body font-medium">${esc(title)}</span><span class="text-label text-muted leading-snug">${esc(text)}</span></span>
+          <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-body font-semibold">${esc(title)}</span><span class="text-label text-muted leading-snug">${esc(text)}</span></span>
           ${icon(ic, { size: 28, class: 'text-branch-usermgmt shrink-0' })}
         </div>
       </button>`;
@@ -68,7 +68,7 @@ export function render(ctx, info, opts = {}) {
       <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-secure="overview">
         <div class="flex flex-col gap-3">
           <section class="card-border" data-secure-explain><div class="p-4 flex flex-col gap-2">
-            <div class="flex flex-wrap items-center gap-2"><span class="text-body font-medium flex-[1_1_auto]">${esc(ctx.t('secure.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-surface-2 text-chrome shrink-0" data-device-only>${esc(ctx.t('secure.deviceOnly'))}</span></div>
+            <div class="flex flex-wrap items-center gap-2"><span class="text-body font-semibold flex-[1_1_auto]">${esc(ctx.t('secure.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-surface-2 text-chrome shrink-0" data-device-only>${esc(ctx.t('secure.deviceOnly'))}</span></div>
             <p class="text-label text-muted leading-snug">${esc(ctx.t('secure.explain', { min: minutes() }))}</p>
           </div></section>
           ${state()}
@@ -78,7 +78,7 @@ export function render(ctx, info, opts = {}) {
           ${path(2, 'enter', ctx.t('secure.enter'), ctx.t('secure.enterHint'), 'securecode')}
           ${
             open()
-              ? `<button type="button" class="pressable mt-2 flex items-center gap-3 px-4 min-h-touch-row rounded-md border-2 border-status-error/50 text-status-error-ink text-body font-medium" data-action="erase">${icon('alarm', { size: 24, class: 'shrink-0' })}<span class="flex-1 text-left">${esc(ctx.t('secure.erase'))}</span>${icon('chevron', { size: 22 })}</button>`
+              ? `<button type="button" class="pressable mt-2 flex items-center gap-3 px-4 min-h-touch-row rounded-md border-2 border-status-error/50 text-status-error-ink text-body font-semibold" data-action="erase">${icon('alarm', { size: 24, class: 'shrink-0' })}<span class="flex-1 text-left">${esc(ctx.t('secure.erase'))}</span>${icon('chevron', { size: 22 })}</button>`
               : ''
           }
         </div>
@@ -118,7 +118,7 @@ export function render(ctx, info, opts = {}) {
         <div class="card-border field-border"><div class="flex items-center justify-center px-4 h-16">
           <span class="t-param text-title tracking-[0.25em] ${code ? 'text-text' : 'text-faint/60'}" data-code>${esc(shown())}</span>
         </div></div>
-        <div class="text-label text-status-error-ink font-medium min-h-6 px-1" data-error aria-live="polite">${esc(error)}</div>
+        <div class="text-label text-status-error-ink font-semibold min-h-6 px-1" data-error aria-live="polite">${esc(error)}</div>
         <div data-keys></div>
       </div>`;
 
@@ -126,12 +126,12 @@ export function render(ctx, info, opts = {}) {
   const scope = opts.scope ?? 'logs';
   const eraseView = () => `
       <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 flex flex-col gap-3" data-secure="erase">
-        <p class="flex items-start gap-2 text-label text-status-error-ink font-medium leading-snug">${icon('alarm', { size: 22, class: 'shrink-0 mt-0.5' })}<span>${esc(ctx.t('secure.eraseWarn'))}</span></p>
+        <p class="flex items-start gap-2 text-label text-status-error-ink font-semibold leading-snug">${icon('alarm', { size: 22, class: 'shrink-0 mt-0.5' })}<span>${esc(ctx.t('secure.eraseWarn'))}</span></p>
         <div class="flex flex-col gap-2" role="radiogroup">${['logs', 'all']
           .map(
             (k) => `<button type="button" role="radio" aria-checked="${k === scope}" class="${cx('pressable card-border text-left', k === scope && 'card-border--strong')}" data-action="scope" data-scope="${k}">
               <div class="flex items-start gap-3 p-4"><span class="${cx('mt-1 grid place-items-center size-7 rounded-pill border-2 shrink-0', k === scope ? 'border-status-error bg-status-error text-white' : 'border-control')}">${k === scope ? icon('check', { size: 18, stroke: 3 }) : ''}</span>
-              <span class="flex flex-col gap-1"><span class="text-body font-medium">${esc(ctx.t(`secure.scope.${k}`))}</span><span class="text-label text-muted leading-snug">${esc(ctx.t(`secure.scopeHint.${k}`))}</span></span></div>
+              <span class="flex flex-col gap-1"><span class="text-body font-semibold">${esc(ctx.t(`secure.scope.${k}`))}</span><span class="text-label text-muted leading-snug">${esc(ctx.t(`secure.scopeHint.${k}`))}</span></span></div>
             </button>`,
           )
           .join('')}</div>

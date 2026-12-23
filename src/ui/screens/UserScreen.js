@@ -34,7 +34,7 @@ export function render(ctx) {
         <!-- landscape: management and log out share the bottom row, so log out needs no scrolling (DT-44) -->
         <div class="contents land:mt-auto land:grid land:grid-cols-[3fr_2fr] land:gap-4">
           <button type="button" class="card-border pressable text-left" data-action="manage">
-            <div class="flex items-center gap-3 px-4 min-h-touch">${icon('usermanage', { size: 32, class: 'text-branch-usermgmt' })}<span class="flex-1 text-body font-medium">${esc(ctx.t('user.manage'))}</span>${icon('chevron', { size: 24, class: 'text-faint' })}</div>
+            <div class="flex items-center gap-3 px-4 min-h-touch">${icon('usermanage', { size: 32, class: 'text-branch-usermgmt' })}<span class="flex-1 text-body font-semibold">${esc(ctx.t('user.manage'))}</span>${icon('chevron', { size: 24, class: 'text-faint' })}</div>
           </button>
           ${renderButton({ label: ctx.t('user.logout'), action: 'logout', icon: 'lock', extra: 'mt-auto land:mt-0' })}
         </div>

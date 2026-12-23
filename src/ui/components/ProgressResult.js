@@ -43,7 +43,7 @@ export function renderProgressResult(o) {
           <div class="flex items-baseline justify-between gap-3"><span class="text-body text-muted truncate" data-phase>${esc(phase)}</span><span class="t-param text-body-lg" data-pct>${pct} %</span></div>
           ${renderProgressBar({ value: pct / 100 })}
         </div>
-        ${warning ? `<div class="w-full flex items-start gap-2 text-left text-label font-medium text-status-warning-ink">${icon('alarm', { size: 24, class: 'shrink-0 translate-y-px' })}<span>${esc(warning)}</span></div>` : ''}`
+        ${warning ? `<div class="w-full flex items-start gap-2 text-left text-label font-semibold text-status-warning-ink">${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(warning)}</span></div>` : ''}`
       : `${message ? `<p class="text-body text-text max-w-full [overflow-wrap:anywhere]">${esc(message)}</p>` : ''}
         ${
           state === 'failure' && steps.length

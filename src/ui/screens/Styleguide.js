@@ -54,13 +54,13 @@ const COLOR_GROUPS = [
 ];
 const TYPE = [
   ['text-display', 'Display 48 · 1.1'],
-  ['text-hero font-medium', 'Hero 32 · 500'],
+  ['text-hero font-semibold', 'Hero 32 · 600'],
   ['text-title font-bold', 'Title 24 · 700'],
   ['text-body-lg', 'Body large 20'],
   ['text-body', 'Body 18 (base)'],
   ['text-body-sm', 'Body small 16'],
   ['text-label', 'Label 14'],
-  ['t-caption', 'Caption 12 · 500 · caps'],
+  ['t-caption', 'Caption 12 · 600 · caps'],
   ['t-param text-title', 'Ioskeley Mono 24 · 600  12.5 m/min'],
   ['t-param text-body', 'Ioskeley Mono 18 · 600  0.0.0.0'],
 ];
@@ -113,7 +113,7 @@ export function renderTokens() {
           .join('')}</div>`,
       ),
     ).join('')}
-    ${sec('Type scale (Barlow Condensed / Ioskeley Mono, self-hosted)', frame(`<div class="p-4 flex flex-col gap-3">${TYPE.map(([cls, label]) => `<div class="${cls} truncate">${label} — Etikettierer Übersicht</div>`).join('')}</div>`))}
+    ${sec('Type scale (Figtree / Ioskeley Mono, self-hosted)', frame(`<div class="p-4 flex flex-col gap-3">${TYPE.map(([cls, label]) => `<div class="${cls} truncate">${label} — Etikettierer Übersicht</div>`).join('')}</div>`))}
     ${sec(
       'Surfaces, radii, shadows',
       `

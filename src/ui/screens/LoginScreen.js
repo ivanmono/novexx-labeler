@@ -22,10 +22,10 @@ export function renderPasswordField({ value = ' ', error = null, shown = false, 
           <!-- up to 32 characters: two lines, then smaller, so the last one typed is always in sight (DT-92) -->
           <span class="flex-1 min-w-0 t-param text-title leading-[1.2] ${value.length > 16 ? 'tracking-normal' : 'tracking-[0.3em]'} [overflow-wrap:anywhere] max-h-[68px] overflow-hidden" data-fit="14" data-field aria-label="${esc(t('login.password'))}">${esc(value)}</span>
           <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome" data-action="toggleShow" aria-label="${esc(t(shown ? 'login.hide' : 'login.show'))}" data-show>${icon(shown ? 'listeye' : 'lock', { size: 26 })}</button>
-          <button type="button" class="pressable h-touch-row min-w-touch-row px-3 rounded-md bg-surface-2 text-label font-medium" data-action="mode" data-mode>${esc(modeLabel)}</button>
+          <button type="button" class="pressable h-touch-row min-w-touch-row px-3 rounded-md bg-surface-2 text-label font-semibold" data-action="mode" data-mode>${esc(modeLabel)}</button>
         </div>
       </div>
-      ${errorLine ? `<div class="text-label text-status-error-ink font-medium min-h-6 mt-1 mb-1 px-1" data-error aria-live="polite">${esc(error ?? '')}</div>` : ''}
+      ${errorLine ? `<div class="text-label text-status-error-ink font-semibold min-h-6 mt-1 mb-1 px-1" data-error aria-live="polite">${esc(error ?? '')}</div>` : ''}
     </div>`;
 }
 
@@ -36,7 +36,7 @@ export function renderProfileRow(ctx, u) {
               <div class="flex items-center gap-4 px-4 py-2 min-h-[72px]">
                 <span class="grid place-items-center size-12 shrink-0 rounded-pill bg-level-${u.level} text-black font-bold">${esc(`L${u.level}`)}</span>
                 <span class="flex-1 min-w-0">
-                  <span class="block text-body-lg font-medium leading-tight [overflow-wrap:anywhere]">${esc(u.name)}</span>
+                  <span class="block text-body-lg font-semibold leading-tight [overflow-wrap:anywhere]">${esc(u.name)}</span>
                   <span class="block text-label text-muted truncate">${esc(ctx.t(`level.${u.level}`))}</span>
                 </span>
                 ${icon('chevron', { size: 24, class: 'text-faint' })}

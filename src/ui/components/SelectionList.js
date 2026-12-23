@@ -11,7 +11,7 @@ import { esc, cx, onAction, reveal } from '../html.js';
 
 export function renderOptionRow({ id, label, selected, last = false }) {
   return `<button type="button" class="${cx('option-row pressable w-full text-left flex items-center justify-between gap-3 px-4 min-h-touch-row', !last && 'border-b border-line-soft')}" data-action="pick" data-id="${esc(String(id))}" ${selected ? 'aria-selected="true"' : ''} data-cmp="OptionRow" data-cmp-props="Selected=${selected ? 'yes' : 'no'}">
-      <span class="${cx('text-body break-words', selected ? 'font-medium text-text' : 'text-text')}">${esc(label)}</span>
+      <span class="${cx('text-body break-words', selected ? 'font-semibold text-text' : 'text-text')}">${esc(label)}</span>
       <span class="${cx('size-5 rounded-pill border-2 border-brand-mark shrink-0', selected && 'bg-brand-mark')}" aria-hidden="true"></span>
     </button>`;
 }

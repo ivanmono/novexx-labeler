@@ -45,7 +45,7 @@ export function render(ctx, { arg }) {
         ${
           ok
             ? ''
-            : `<div class="flex items-start gap-2 text-label font-medium text-status-error-ink" data-no-signal>${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('speed.noSignal'))}. <span class="font-normal text-muted">${esc(ctx.t('speed.noSignalHint'))}</span></span></div>`
+            : `<div class="flex items-start gap-2 text-label font-semibold text-status-error-ink" data-no-signal>${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('speed.noSignal'))}. <span class="font-normal text-muted">${esc(ctx.t('speed.noSignalHint'))}</span></span></div>`
         }
       </div></section>`;
   };
@@ -89,7 +89,7 @@ export function render(ctx, { arg }) {
     }
     const allowed = canActNode(node, ctx.level);
     return `<div class="flex flex-col land:flex-row land:items-center gap-2 land:gap-4">
-        <div class="flex items-center gap-2 text-label text-status-warning-ink px-1 land:flex-1">${icon('alarm', { size: 24, class: 'shrink-0 translate-y-px' })}<span>${esc(ctx.t('speed.moves'))}</span></div>
+        <div class="flex items-center gap-2 text-label text-status-warning-ink px-1 land:flex-1">${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('speed.moves'))}</span></div>
         <div class="${cx('grid land:w-[300px] land:shrink-0', !allowed && 'opacity-40')}">${renderButton({ label: ctx.t('speed.run'), action: allowed ? 'run' : 'locked', tone: 'primary', icon: allowed ? 'play' : 'lock' })}</div>
       </div>`;
   };

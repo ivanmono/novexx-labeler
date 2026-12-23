@@ -94,7 +94,7 @@ export function render(ctx, info) {
         ${label(`user.${name}`)}
         <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="${esc(ctx.t(`user.${name}`))}">${options
           .map(
-            (o) => `<button type="button" role="radio" aria-checked="${o === current}" class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-medium grid place-items-center', o === current ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="choose" data-field="${name}" data-value="${o}">${esc(text(o))}</button>`,
+            (o) => `<button type="button" role="radio" aria-checked="${o === current}" class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-semibold grid place-items-center', o === current ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="choose" data-field="${name}" data-value="${o}">${esc(text(o))}</button>`,
           )
           .join('')}</div>
       </div>`;

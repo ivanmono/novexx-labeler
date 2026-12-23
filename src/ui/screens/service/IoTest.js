@@ -58,7 +58,7 @@ export function render(ctx, { arg }) {
     const chips = [{ id: 'all', name: ctx.t('io.all') }, ...groups]
       .map(
         (g) =>
-          `<button type="button" class="${cx('pressable shrink-0 h-touch-row px-5 rounded-pill text-label font-medium', g.id === filter ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="filter" data-id="${esc(g.id)}" ${g.id === filter ? 'aria-pressed="true"' : ''}>${esc(g.name)}</button>`,
+          `<button type="button" class="${cx('pressable shrink-0 h-touch-row px-5 rounded-pill text-label font-semibold', g.id === filter ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="filter" data-id="${esc(g.id)}" ${g.id === filter ? 'aria-pressed="true"' : ''}>${esc(g.name)}</button>`,
       )
       .join('');
     const list = shown
@@ -70,7 +70,7 @@ export function render(ctx, { arg }) {
     const n = forcedPins().length;
     const strip = canForce
       ? `<div class="flex flex-col land:flex-row land:items-center gap-2 land:gap-4" data-io-forcing>
-          <div class="${cx('flex items-center gap-2 text-label px-1 land:flex-1', n ? 'text-status-warning-ink font-medium' : 'text-muted')}" data-forced-count="${n}">${icon('alarm', { size: 24, class: 'shrink-0 translate-y-px' })}<span>${esc(n ? (n === 1 ? ctx.t('io.forcedOne') : ctx.t('io.forcedCount', { n })) : ctx.t('speed.moves'))}</span></div>
+          <div class="${cx('flex items-center gap-2 text-label px-1 land:flex-1', n ? 'text-status-warning-ink font-semibold' : 'text-muted')}" data-forced-count="${n}">${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(n ? (n === 1 ? ctx.t('io.forcedOne') : ctx.t('io.forcedCount', { n })) : ctx.t('speed.moves'))}</span></div>
           <div class="${cx('grid land:w-[352px] land:shrink-0', !n && 'opacity-40')}">${renderButton({ label: ctx.t('io.resetAll'), action: n ? 'resetAll' : 'noneForced', tone: 'secondary', icon: 'back' })}</div>
         </div>`
       : `<div class="flex items-center gap-2 text-label text-muted px-1" data-io-readonly>${icon('lock', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('io.readOnly'))}</span></div>`;

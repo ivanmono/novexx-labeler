@@ -70,7 +70,7 @@ export function render(ctx, { arg }) {
       ${icon('history', { size: 24, class: 'text-muted shrink-0 mt-px' })}
       <span class="flex flex-col gap-1 min-w-0">
         <span class="t-param text-label text-text whitespace-nowrap" data-now>${esc(stamp(now()))}</span>
-        <span class="text-label font-medium text-level-${Math.max(0, Math.min(4, ctx.level))} [overflow-wrap:anywhere]" data-who>${esc(who())}</span>
+        <span class="text-label font-semibold text-level-${Math.max(0, Math.min(4, ctx.level))} [overflow-wrap:anywhere]" data-who>${esc(who())}</span>
       </span>
     </div>`;
 

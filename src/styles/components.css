@@ -209,7 +209,7 @@
 
   /* ---- type helpers ------------------------------------------------------- */
   .t-caption {
-    @apply text-caption font-medium uppercase tracking-[0.08em]; /* 0.15em at 13 px; tighter at 18 px (DT-15) */
+    @apply text-caption font-semibold uppercase tracking-[0.08em]; /* 0.15em at 13 px; tighter at 18 px (DT-15) */
   }
   .t-param {
     @apply font-mono font-semibold;
@@ -242,10 +242,6 @@
   .nav-bar__btn,
   .nav-bar__user {
     min-height: var(--spacing-touch);
-  }
-  /* the taller capitals of Barlow Condensed set icon and caption 1.4 px too low (DT-89) */
-  [data-orientation^='portrait'] .nav-bar__btn {
-    padding-bottom: 2px;
   }
   /* portrait: the level badge breaks out of the bar and sits on the state line (DT-06);
      screens keep 32 px clearance above the nav bar for it */
@@ -692,10 +688,6 @@
 /* placeholders and counters: the solid faint already is the quiet tone; 60 % of it fell to 1.7:1 */
 .text-faint\/60 {
   color: var(--hmi-text-faint);
-}
-/* Ioskeley Mono has no medium weight: values keep semibold where a medium label style meets them (DT-89) */
-.t-param.font-medium {
-  font-weight: 600;
 }
 /* Menu before login stays dimmed, but readable (it still leads to the login) */
 .nav-bar__btn.opacity-60 {

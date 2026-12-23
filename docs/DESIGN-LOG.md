@@ -935,3 +935,11 @@ Change:
 Shortened on purpose (`SHORTENED` in `tests/e2e/long-content.spec.js`): error messages in the list, quicklink titles, folders in the path, the selected file above the buttons, extremely wide user names in the title bar. Each stands in full one tap away or on the same page.
 Where: `components.css`, shell, list, row, field and dialog components, screens in `src/ui/screens`
 Status: code (Figma frames to update in the Figma pass)
+
+## DT-93 · Figtree back as the main font (2026-12-23, chat)
+
+Source: chat; replaces the font part of DT-89
+Change: Figtree is the text face again, with its own proportions (no 108 % scaling) and semibold (600) where Barlow Condensed had medium. Titles and level numbers stay bold; Ioskeley Mono values are unchanged. The small shifts that centred icons and labels beside Barlow's taller capitals are gone. The start button light and the domed role circle of DT-89 stay.
+The Barlow Condensed version is kept on branch `design/barlow-condensed` (`1c5aae3`).
+Where: `styles/app.css`, `styles/fonts.css`, `styles/tokens.css`, `styles/components.css`, components and screens in `src/ui`
+Status: code (Figma frames already use Figtree)

@@ -6,7 +6,8 @@ Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
 - **Long content check done (2026-12-23, P4-13, DT-92):** every screen state with the longest names, highest values and fullest lists; new check that no control is moved, covered or off the screen.
 - **Alignment check done (2026-12-23, P4-12, DT-91):** margins, edges, gaps and centring measured on every screen state; one 16 px page margin everywhere.
-- **Start screen design done (2026-12-22, P4-15, DT-89):** circling light on the start button, Barlow Condensed instead of Figtree, domed role circle; not yet seen on the real panel.
+- **Figtree is back (2026-12-23, DT-93):** the Barlow Condensed version is kept on branch `design/barlow-condensed`.
+- **Start screen design done (2026-12-22, P4-15, DT-89):** circling light on the start button, domed role circle; not yet seen on the real panel.
 - **Contrast test done (2026-12-22, P4-10, DT-88):** text, icons and controls measured in both themes on every screen state; dark inks, field and switch outlines fixed.
 - **Layout check extended (2026-12-22, P4-11, DT-90):** 23 missing states and portrait 180° added; every state passes in all six orientations.
 - **German pass done (2026-11-30, P4-03, DT-84):** every text in German (330 drafts, open point #75), length audit report, German walks in both orientations, long words fit.

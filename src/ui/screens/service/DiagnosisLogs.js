@@ -56,7 +56,7 @@ export function render(ctx, { arg }) {
         <span class="t-param font-normal text-caption text-text" aria-hidden="true">•</span>
         <span class="t-param text-label text-muted">${esc(stamp(e.at))}</span>
       </div>
-      <div class="text-label font-medium [overflow-wrap:anywhere] text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">L${esc(String(e.level ?? 0))}${e.user ? ` · ${esc(e.user)}` : ''}</div>
+      <div class="text-label font-semibold [overflow-wrap:anywhere] text-level-${Math.max(0, Math.min(4, e.level ?? 0))}">L${esc(String(e.level ?? 0))}${e.user ? ` · ${esc(e.user)}` : ''}</div>
       <div class="text-body [overflow-wrap:anywhere]">${esc(e.detail)}</div>
     </div>`;
 
@@ -70,8 +70,8 @@ export function render(ctx, { arg }) {
     const toggle = `
       <section class="card-border card-border--strong" data-diag-toggle><div class="flex items-center gap-3 pl-4 pr-2 min-h-touch">
         <span class="flex-1 min-w-0 flex flex-col">
-          <span class="text-body font-medium">${esc(ctx.t('diag.recording'))}</span>
-          <span class="${cx('text-label font-medium', on ? 'text-status-run-ink' : 'text-muted')}" data-diag-state="${on ? 'on' : 'off'}">${esc(ctx.t(on ? 'diag.on' : 'diag.off'))}</span>
+          <span class="text-body font-semibold">${esc(ctx.t('diag.recording'))}</span>
+          <span class="${cx('text-label font-semibold', on ? 'text-status-run-ink' : 'text-muted')}" data-diag-state="${on ? 'on' : 'off'}">${esc(ctx.t(on ? 'diag.on' : 'diag.off'))}</span>
         </span>
         ${canToggle ? '' : icon('lock', { size: 22, class: 'text-muted shrink-0' })}
         ${renderSwitch({ on, disabled: !canToggle, action: canToggle ? 'toggle' : 'locked', id: 'diag', label: ctx.t('diag.recording') }).replace('hmi-switch ', 'hmi-switch hmi-switch--brand ')}
