@@ -11,7 +11,7 @@ import { esc, cx } from '../html.js';
 export function renderPasswordRules(result, { strict = false } = {}) {
   return `<ul class="flex flex-wrap gap-2 px-1" data-pw-rules data-ok="${result.ok}" aria-live="polite">${result.rules
     .map(
-      (x) => `<li class="${cx('flex items-center gap-1.5 pl-2 pr-3 pt-[3px] pb-px rounded-pill text-label font-semibold', x.ok ? 'bg-status-run/15 text-status-run-ink' : strict ? 'bg-status-error/15 text-status-error-ink' : 'bg-surface-2 text-chrome')}" data-rule="${x.key}" data-met="${x.ok}">${icon(x.ok ? 'check' : 'stop', { size: 18, stroke: x.ok ? 3 : 2 })}${esc(t(`user.rule.${x.key}`, { n: x.n }))}</li>`,
+      (x) => `<li class="${cx('flex items-center gap-1.5 pl-2 pr-3 pt-[3px] pb-px rounded-pill text-label font-semibold', x.ok ? 'bg-status-run/15 text-status-run-ink' : strict ? 'bg-status-error/15 text-status-error-ink' : 'bg-surface-2 text-chrome')}" data-rule="${x.key}" data-met="${x.ok}" data-cmp="PasswordRule" data-cmp-props="State=${x.ok ? 'met' : strict ? 'missed' : 'open'}">${icon(x.ok ? 'check' : 'stop', { size: 18, stroke: x.ok ? 3 : 2 })}${esc(t(`user.rule.${x.key}`, { n: x.n }))}</li>`,
     )
     .join('')}</ul>`;
 }

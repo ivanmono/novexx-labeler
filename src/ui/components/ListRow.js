@@ -12,7 +12,7 @@
  * Also here: the end-of-list marker and the scroll indication (a fade plus "more" chevron at the
  * bottom edge of a scroll area while content continues below it).
  *
- * Figma: `ListRow · Kind × State × Icon × Divider`, `ListEnd`.
+ * Figma: `ListRow · Kind × State × Icon × Divider × Tag`, `ListEnd`.
  */
 import { icon } from './Icon.js';
 import { t } from '../../core/i18n.js';
@@ -38,7 +38,7 @@ export function renderListRow(row) {
     id = '',
     tag = '',
   } = row;
-  const props = `Kind=${kind},State=${state},Icon=${iconName ? 'yes' : 'no'},Divider=${last ? 'no' : 'yes'}`;
+  const props = `Kind=${kind},State=${state},Icon=${iconName ? 'yes' : 'no'},Divider=${last ? 'no' : 'yes'},Tag=${tag ? 'yes' : 'no'}`;
   const divider = !last && 'border-b border-line-soft';
   if (kind === 'value') {
     return `<div class="${cx('list-row flex items-center justify-between gap-4 min-h-touch-row px-4 py-2', divider)}" data-cmp="ListRow" data-cmp-props="${props}"><span class="text-body text-muted">${esc(title)}</span><span class="text-body font-semibold text-right min-w-0 [overflow-wrap:anywhere]">${valueHtml ?? esc(value)}</span></div>`;

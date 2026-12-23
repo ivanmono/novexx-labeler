@@ -49,7 +49,7 @@ export function renderQuickEmpty(ctx, { landscape = isLandscape() } = {}) {
   return `<div class="card-border opacity-50" data-cmp="QuicklinkCard" data-cmp-props="State=empty,Layout=${landscape ? 'row' : 'tile'}"><div class="p-3 min-h-[114px] land:min-h-0 flex flex-col justify-center gap-1"><div class="text-label text-muted">${esc(ctx.t('home.quicklinkEmpty'))}</div><div class="text-caption text-faint">${esc(ctx.t('home.quicklinkHint'))}</div></div></div>`;
 }
 
-/** Start / pause control (Figma StartButton · Machine=ready|run|alarm × Locked=yes|no). */
+/** Start / pause control (Figma StartButton · Machine=ready|run|pause|warning|alarm × Locked=yes|no). */
 export function renderStartButton(ctx, machine, level) {
   const st = statusOf(machine);
   const running = machine.state === 'run';
@@ -61,7 +61,7 @@ export function renderStartButton(ctx, machine, level) {
   // the light around the button (DT-89): it circles only in the running state
   const light = { run: 'run', pause: 'pause', standby: 'pause', warning: 'warning', alarm: 'alarm' }[st.key] ??
     (st.key !== 'ready' ? 'off' : locked ? 'locked' : 'ready');
-  const machineKey = running ? 'run' : st.key === 'alarm' ? 'alarm' : 'ready';
+  const machineKey = ['run', 'pause', 'warning', 'alarm'].includes(light) ? light : 'ready';
   // the icon takes the state colour with the glow (DT-41); otherwise brand, or muted when locked
   const tone =
     st.key === 'alarm'
@@ -73,10 +73,10 @@ export function renderStartButton(ctx, machine, level) {
           : locked
             ? 'text-muted'
             : 'text-brand-hi';
-  const button = `<button type="button" class="home__run pressable shrink-0 grid place-items-center rounded-pill size-36 card-border card-border--strong" data-action="toggle" aria-label="${esc(ctx.t(running ? 'home.pause' : 'home.start'))}" ${disabled ? 'aria-disabled="true"' : ''} ${pulse ? `data-pulse="${pulse}"` : ''} data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}">
+  const button = `<button type="button" class="home__run pressable shrink-0 grid place-items-center rounded-pill size-36 card-border card-border--strong" data-action="toggle" aria-label="${esc(ctx.t(running ? 'home.pause' : 'home.start'))}" ${disabled ? 'aria-disabled="true"' : ''} ${pulse ? `data-pulse="${pulse}"` : ''}>
             <span class="home__face grid place-items-center rounded-pill size-full ${tone}">${START_SPILL}${icon(running ? 'pause' : 'play', { size: 64 })}</span>
           </button>`;
-  return renderStartLight(button, light);
+  return renderStartLight(button, light, `data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}"`);
 }
 
 /** Machine-state pill under the start control (Figma StatePill · State). */

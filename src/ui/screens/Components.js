@@ -18,7 +18,9 @@ import { renderProfileRow, renderPasswordField } from './LoginScreen.js';
 import { renderNumericField, numericErrorText } from '../components/NumericKeypad.js';
 import { renderTextField } from '../components/AlphaKeyboard.js';
 import { renderListRow, renderListEnd } from '../components/ListRow.js';
-import { renderTableRow, renderTableHeader } from '../components/TableRow.js';
+import { renderSwitch, renderTableRow, renderTableHeader } from '../components/TableRow.js';
+import { renderCommentField } from './service/Reporting.js';
+import { renderPasswordRules } from '../components/PasswordRules.js';
 import { renderProgressResult } from '../components/ProgressResult.js';
 import { renderPlaceholder } from '../components/Placeholder.js';
 import { renderPathBar } from '../components/FileBrowser.js';
@@ -64,6 +66,17 @@ const LINE_MACHINE = {
 };
 const USER_BY_LEVEL = [null, 's.operator', 'a.supervisor', 'm.mustermann', 'm.mustermann'];
 
+/** Combinations the screens use beyond the basic ones (P4-16). */
+const LIST_ROW_EXTRA = [
+  { kind: 'select', last: true },
+  { kind: 'select', tag: 'Loaded' },
+  { kind: 'select', tag: 'Loaded', state: 'selected' },
+  { kind: 'select', icon: 'file', last: true },
+  { kind: 'select', icon: 'file', last: true, state: 'disabled' },
+  { kind: 'nav', icon: 'lock', last: true },
+];
+const PARAM_CARDS = [{}, { changed: true, value: '45 m/min', defaultText: 'Default 30 m/min' }];
+
 const section = (title, items) => `
   <section class="flex flex-col gap-3" data-cmp-section="${esc(title)}">
     <h2 class="t-caption text-muted">${esc(title)}</h2>
@@ -91,6 +104,22 @@ export function render(ctx) {
           ),
         ),
       ),
+    );
+  // what the bar can show besides the state (portrait): USB drive, recording, elevated access
+  const usb = { ...STATUS_STATES.ready, usb: true };
+  const recording = (id) => (id === 900 ? true : getParam(id));
+  const elevated = { level: 4, elevatedUntil: new Date(2026, 0, 1, 10, 25).getTime() };
+  for (const o of [
+    ...Object.keys(STATUS_STATES).map((k) => ({ machine: { ...STATUS_STATES[k], usb: true } })),
+    { machine: STATUS_STATES.ready, getParam: recording },
+    { machine: STATUS_STATES.ready, session: elevated },
+    { machine: usb, getParam: recording },
+    { machine: usb, session: elevated },
+    { machine: STATUS_STATES.ready, getParam: recording, session: elevated },
+    { machine: usb, getParam: recording, session: elevated },
+  ])
+    statusBars.push(
+      `<div class="w-[480px] h-status grid [grid-template-areas:'status']">${renderStatusBar({ getParam, session: {}, orientation: 'portrait', ...o })}</div>`,
     );
   const navBars = [];
   for (const level of [0, 1, 2, 3, 4])
@@ -132,6 +161,8 @@ export function render(ctx) {
     { title: ctx.t('login.title'), subtitle: 's.operator · L1 Operator' },
     { title: menuTree.title ?? 'Main menu', back: false },
     ...menuTree.children.map((m) => ({ title: m.title, branch: m.branch })),
+    ...['production', 'service', 'settings'].map((branch) => ({ title: 'Select Format', subtitle: '5 formats', branch })),
+    { title: 'Firmware update', back: false, branch: 'service' },
   ].map((p) => `<div class="w-[480px] grid">${renderTitleBar(p)}</div>`);
   const toasts = [
     renderToast({ text: ctx.t('toast.saved'), kind: 'ok' }),
@@ -179,7 +210,12 @@ export function render(ctx) {
     [STATUS_STATES.run, 1],
     [STATUS_STATES.alarm, 0],
     [STATUS_STATES.alarm, 1],
-  ].map(([m, level]) => `<div class="flex">${renderStartButton(ctx, m, level)}</div>`);
+    [STATUS_STATES.pause, 0],
+    [STATUS_STATES.pause, 1],
+    [STATUS_STATES.warning, 0],
+    [STATUS_STATES.warning, 1],
+    // `.home`: the soft light behind the running button belongs to the home screen
+  ].map(([m, level]) => `<div class="home flex p-32">${renderStartButton(ctx, m, level)}</div>`);
   const pills = Object.values(STATUS_STATES).map(
     (m) => `<div class="flex">${renderStatePill(ctx, statusOf(m))}</div>`,
   );
@@ -232,6 +268,7 @@ export function render(ctx) {
     renderListRow({ kind: 'select', ...file }),
     renderListRow({ kind: 'select', ...file, state: 'selected' }),
     renderListRow({ kind: 'select', ...file, state: 'disabled' }),
+    ...LIST_ROW_EXTRA.map((r) => renderListRow({ title: 'Standard 100x50', meta: '12.09.26 · L3', ...r })),
   ].map(card);
   const listEnd = [`<div class="w-[448px] grid">${renderListEnd()}</div>`];
   const io = (o) =>
@@ -299,7 +336,9 @@ export function render(ctx) {
     renderButton({ label: ctx.t('home.ackWarnings'), action: 'noop' }),
     renderButton({ label: ctx.t('home.start'), action: 'noop', tone: 'primary' }),
     renderButton({ label: ctx.t('picker.set'), action: 'noop', tone: 'primary', icon: 'check', iconStroke: 3 }),
+    renderButton({ label: ctx.t('wizard.next'), action: 'noop', tone: 'primary', icon: 'chevron', iconStroke: 2, iconEnd: true }),
     renderButton({ label: ctx.t('home.resetAlarm'), action: 'noop', tone: 'danger' }),
+    renderButton({ label: ctx.t('home.resetAlarm'), action: 'noop', tone: 'danger', icon: 'alarm' }),
   ].map((h) => `<div class="w-[448px] grid">${h}</div>`);
   const keys = [
     renderKey('q'),
@@ -356,6 +395,11 @@ export function render(ctx) {
   const paramRowHtml = paramRows.map(
     (r) => `<div class="w-[448px] grid">${renderParamRow({ ...r, last: true })}</div>`,
   );
+  // the card face (Favourites, User modified): the screen above the name
+  for (const o of PARAM_CARDS)
+    paramRowHtml.push(
+      `<div class="w-[448px] grid"><div class="card-border"><div>${renderParamRow({ ...row({ help: true, context: { label: 'Speed', branch: 'settings' }, ...o }), last: true })}</div></div></div>`,
+    );
   const groupHeaders = [`<div class="w-[448px] grid">${renderGroupHeader('Information')}</div>`];
   const optionRows = [
     renderOptionRow({
@@ -396,7 +440,22 @@ export function render(ctx) {
     renderPasswordField({ value: ' ' }),
     renderPasswordField({ value: '••••' }),
     renderPasswordField({ value: ' ', error: ctx.t('login.wrong') }),
+    renderCommentField(ctx, { comment: '' }),
+    renderCommentField(ctx, { comment: 'Roller replaced' }),
   ].map((h) => `<div class="w-[448px] grid">${h}</div>`);
+  const switches = [
+    { on: true },
+    { on: false },
+    { on: true, disabled: true },
+    { on: false, disabled: true },
+    { on: true, teal: true },
+    { on: true, disabled: true, teal: true },
+  ].map((o) => `<div class="flex">${renderSwitch(o)}</div>`);
+  const pwRules = [
+    renderPasswordRules({ ok: true, rules: [{ key: 'length', ok: true, n: 8 }] }),
+    renderPasswordRules({ ok: false, rules: [{ key: 'length', ok: false, n: 8 }] }),
+    renderPasswordRules({ ok: false, rules: [{ key: 'length', ok: false, n: 8 }] }, { strict: true }),
+  ];
   ctx.shell.setScreen({
     title: 'Components',
     back: true,
@@ -431,6 +490,8 @@ export function render(ctx) {
         ${section('Slider · State', sliders)}
         ${section('DateTimePicker · Kind × State', pickers)}
         ${section('Input · Kind × State', inputs)}
+        ${section('Switch · On × Enabled', switches)}
+        ${section('PasswordRule · State', pwRules)}
       </div>`,
   });
 }

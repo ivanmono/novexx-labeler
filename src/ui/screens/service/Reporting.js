@@ -22,6 +22,17 @@ import { esc, cx, hhmm, onAction } from '../../html.js';
 /** The "since last service" counters the commit resets (docx: "four", lists three; open point #55). */
 export const SERVICE_COUNTERS = [719, 720, 721];
 export const COMMENT_MAX = 240;
+/** Technician comment, several lines (Figma `Input · Kind=comment`). */
+export function renderCommentField(ctx, { comment, editing = false }) {
+  return `
+    <div class="pressable" data-action="edit" role="textbox" aria-multiline="true" aria-label="${esc(ctx.t('report.comment'))}" data-comment data-cmp="Input" data-cmp-props="Kind=comment,State=${comment ? 'filled' : 'empty'}">
+      <div class="card-border field-border"><div class="${cx('relative px-4 pt-3 pb-2 flex flex-col gap-1 min-h-[124px]', editing ? 'land:min-h-0 land:py-2' : 'land:min-h-[112px]')}">
+        <span class="${cx('scroll-y flex-1 text-body leading-snug [overflow-wrap:anywhere] whitespace-pre-wrap', editing ? 'max-h-[92px] land:max-h-[62px] land:mr-20' : 'max-h-[152px] land:max-h-[92px]', comment ? 'text-text' : 'text-faint/60 land:text-label')}" data-fit="16" data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
+        <span class="${cx('t-caption text-faint/60 self-end', editing && 'land:absolute land:right-4 land:bottom-2')}" data-count>${comment.length}/${COMMENT_MAX}</span>
+      </div></div>
+    </div>`;
+}
+
 /** Short row labels: the block header already says "since the last service". */
 const SHORT = { 719: 'report.distance', 720: 'report.time', 721: 'report.labels' };
 
@@ -56,13 +67,7 @@ export function render(ctx, { arg }) {
       <p class="t-caption text-faint px-1 [overflow-wrap:anywhere]" data-last>${esc(last ? ctx.t('report.last', { when: stamp(new Date(last.at)), who: last.user ? `L${last.level} · ${last.user}` : `L${last.level}` }) : ctx.t('report.lastNone'))}</p>`;
   };
 
-  const commentField = (editing = false) => `
-    <div class="pressable" data-action="edit" role="textbox" aria-multiline="true" aria-label="${esc(ctx.t('report.comment'))}" data-comment>
-      <div class="card-border field-border"><div class="${cx('relative px-4 pt-3 pb-2 flex flex-col gap-1 min-h-[124px]', editing ? 'land:min-h-0 land:py-2' : 'land:min-h-[112px]')}">
-        <span class="${cx('scroll-y flex-1 text-body leading-snug [overflow-wrap:anywhere] whitespace-pre-wrap', editing ? 'max-h-[92px] land:max-h-[62px] land:mr-20' : 'max-h-[152px] land:max-h-[92px]', comment ? 'text-text' : 'text-faint/60 land:text-label')}" data-fit="16" data-entry>${esc(comment || ctx.t('report.commentPlaceholder'))}</span>
-        <span class="${cx('t-caption text-faint/60 self-end', editing && 'land:absolute land:right-4 land:bottom-2')}" data-count>${comment.length}/${COMMENT_MAX}</span>
-      </div></div>
-    </div>`;
+  const commentField = (editing = false) => renderCommentField(ctx, { comment, editing });
 
   // filled in automatically: date and time on the first line, the logged-in user below
   const stampBlock = () => `

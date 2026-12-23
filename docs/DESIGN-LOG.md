@@ -237,7 +237,7 @@ Source: chat — restyle the Favourites list card
 Change: instead of one card with divided rows, each favourite is its own card (12 px apart). Above the name, the screen(s) the parameter lives on in the menu-branch colour ("Speed", "Stop · Label" when it appears on two screens), so a favourite says where it comes from. The name is semibold; the star is dropped on this screen (every row is a favourite). Value, changed marker, chevron and help button stay; un-starring still works from the help pop-up.
 Where: `src/ui/screens/ParamListScreen.js` (favourites branch), `src/ui/components/ParamRow.js` (`context`)
 Before → after: `favourites-portrait-*`
-Status: code only — the favourites screen is not in the presentation set; Figma frame to follow
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-26 · Favourite card: help top right, chevron at the edge, smaller one-line value (2026-11-05, chat)
 
@@ -409,7 +409,7 @@ Change:
 - Landscape: Log out sat 32 px below the fold (it needed scrolling). User management and Log out now share the bottom row (3 : 2 width, so "User management" stays on one line); the page fits without scrolling, also with the L4 "secure until" row.
 Where: `src/ui/screens/UserScreen.js`
 Before → after: `user-*`
-Status: code only — the user screen is not in the presentation set; Figma frame to follow
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-45 · Slider styled after the first draft's playground slider (2026-11-06, chat)
 
@@ -518,7 +518,7 @@ Change (Mono's design, first version for gate G3-1):
 - Decision: after Create or Overwrite the saved format is marked loaded, because the live values now equal it.
 Where: `src/ui/screens/formats/*.js`, `src/core/formats.js`, `src/data/seed/formats.json`, `ListRow` (`tag`)
 Before → after: `formats-*` (formats.spec)
-Status: code only — Figma frames with P3-22b
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-55 · Keyboard submit key shows a check (2026-11-10, chat)
 
@@ -537,7 +537,7 @@ Change (Mono's design, first version):
 - Product rate shows "Off (Calc Product Rate)" when parameter 136 is off instead of a number.
 Where: `src/ui/screens/service/SpeedTest.js`, `src/core/simulator.js`
 Before → after: `speedtest-*` (speedtest.spec)
-Status: code only — Figma frames with P3-22b
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-57 · IO-Test screen (2026-11-10, P3-06)
 
@@ -686,7 +686,7 @@ Change:
 - The primary "Create user" carries the bold check (DT-65) and stays dimmed until valid; a tap on it then explains instead of doing nothing.
 - Leaving with an entry asks "Discard the new user?" (Discard / Keep editing), also from back, menu and user.
 Where: `src/ui/screens/users/CreateUser.js`, `src/core/validate.js`, `src/app.js` (`leaveGuard`)
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-71 · User Management, own account (2026-11-30, P3-16a)
 
@@ -697,7 +697,7 @@ Change:
 - Password change as three steps on one view; the step name sits above the field in portrait and is dropped in landscape so the keyboard fits; errors in one red line under the field.
 - Landscape: two columns (account | language); cards align to the top.
 Where: `src/ui/screens/users/UserManagement.js`, `components/PasswordRules.js`
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-72 · User Management, L3 face (2026-11-30, P3-16b)
 
@@ -708,7 +708,7 @@ Change:
 - ParamID entry: one field with the ID and the parameter name live beside it, number keys below.
 - Read-only states are shown before tapping (lock on the row, a note on the page, dimmed chips) and explained when tapped.
 Where: `src/ui/screens/users/UserAdmin.js`, `src/core/users.js`
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-73 · Secure Code (2026-11-30, P3-17)
 
@@ -720,7 +720,7 @@ Change:
 - Code entry: 8 digits shown as "1234 5678" with placeholders, number keys below.
 - Erase: two scope cards with a red radio; red "Erase" button; destructive confirmation naming the scope.
 Where: `src/ui/screens/users/SecureCode.js`, `src/core/securecode.js`, `src/core/qr.js`
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-74 · L4-only tiles are hidden below L4 (2026-11-30, P3-18)
 
@@ -734,7 +734,7 @@ Status: code
 Source: docx §8.11 (planned for later: shown as a preview)
 Change: the same QR tile as Secure Code (DT-73), a "Preview" pill in warning tint next to the heading, the explanation, a card "Shared in the link" with label / value rows (values in Ioskeley), the link in small mono text, and a "Link template · 906" row (lock icon below L3). Missing serial: a dashed 248 px box with the reason in place of the code.
 Where: `src/ui/screens/help/ReportingQr.js`
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-76 · Search (2026-11-30, P3-20)
 
@@ -744,7 +744,7 @@ Change:
 - States: start placeholder with how it works, "type 2 or more", no-match placeholder, and "Showing the first 30 of n; type more" in warning ink above the list.
 - The found row flashes once in the brand tint on its own screen, scrolled into the middle.
 Where: `src/ui/screens/help/Search.js`, `src/core/search.js`, `ParamListScreen.js`, `components.css` (hmi-found)
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-77 · Setup wizard (2026-11-30, P3-21)
 
@@ -756,7 +756,7 @@ Change:
 - Summary: one card per step with a status chip (Done / Skipped / Open) and per parameter Changed (old → new) / Confirmed / Skipped.
 - Landscape: the step text on the left (42 %), the rows on the right; the password step drops the progress header so the keyboard fits.
 Where: `src/ui/screens/wizard/SetupWizard.js`, `src/core/wizard.js`, `src/app.js`
-Status: code (Figma deferred)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-78 · Teaching actions confirm and report (2026-11-30, P2-10)
 
@@ -777,7 +777,7 @@ Change (light theme only unless noted):
 - Both themes: the slider's "Default" label uses brand-hi instead of brand.
 - Home banner: singular "1 warning" / "1 error".
 Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered light overrides), `components/Slider.js`, `screens/HomeScreen.js`
-Status: code (Figma light variables to update with P4-09a)
+Status: both for the variables (P4-16); Figma light frames open (P4-09a)
 
 ## DT-80 · Password entry fits the panel (2026-11-30, chat)
 
@@ -798,7 +798,7 @@ Change (light theme only):
 - brand-hi #115a54, run ink #0e6630: readable on brand and run tints (selected rows, "Changed" chips).
 - Secondary buttons: white fill with a 1 px line outline; the grey fill matched the bottom of the page gradient and the button vanished (wizard Back, IO-Test "All outputs back to normal", Backup "Create backup here").
 Where: `src/styles/tokens.css` (light block), `src/styles/components.css` (unlayered `.btn-secondary` light override), `components/Button.js` (`btn-secondary` class)
-Status: code (Figma light variables to update with P4-09a)
+Status: both for the variables (P4-16); Figma light frames open (P4-09a)
 
 ## DT-82 · Landscape: elevated-access note wraps instead of being cut (2026-11-30, P4-02a)
 
@@ -843,7 +843,7 @@ Status: code
 Source: chat — "I don't like the shift key above the German ü"; then "add a row to make the keys bigger, keep the special signs in the last two rows"
 Change: five rows of at most 10 keys (a four-row German DIN layout with 11 per row was tried first and dropped: keys too small). Rows: q–p · a–l · y–m ü ö ä · ⇧ - _ . @ ⌫ · 123 space ✓. The letter rows hold only letters; shift, the signs, backspace, 123, space and enter are all in the last two rows, so no umlaut sits next to or under shift (DT-22 had the umlaut row right under it). Symbols layout unchanged (five rows), both 324 px tall in portrait.
 Where: `components/Keyboard.js` (shared by every text field)
-Status: code (Figma Key frames to update with the deferred Figma pass)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-87 · Parameter values: IP addresses and other one-word values on one line (2026-11-30, chat)
 
@@ -871,7 +871,7 @@ Change, both themes:
 Kept, with reason (`EXCEPTIONS` in `tests/e2e/contrast.js`): state dots beside their written state and the state line on the nav bar (docx §5.2 keeps the status hue in both themes); the slider's yellow / green fill in light (the outlined thumb and the written value show the position).
 Open for the designer: level badge in dark, white on orange 3.0:1 and on purple 3.9:1 (DT-50). It passes as large bold text (22 px), only just on orange; black would read 6.9:1 and 5.3:1.
 Where: `src/styles/tokens.css`, `src/styles/components.css`, field, list, button, toast and switch components
-Status: code (Figma variables to update in the Figma pass; new: brand-mark, control-line, track, status-error-fill, level inks)
+Status: both (variables in both themes, P4-16)
 
 ## DT-89 · Start button light, Barlow Condensed, domed role circle (2026-12-22, P4-15, chat)
 
@@ -885,7 +885,7 @@ Change, role circle in the nav bar (L0 to L4): gradient from the level colour to
 After the merge with DT-90 to DT-92 (2026-12-23): the taller capitals moved a few icons and labels more than 1 px off the middle. Back and Menu (portrait) stand 1 px higher; the warning icon on Speed Test, IO-Test and the progress view stand 1 px lower, the save icon on "Overwrite instead" half a pixel.
 Technical: only transform and opacity animate. The home screen now updates in place (`src/ui/morph.js`) instead of being rebuilt, so the light keeps its position.
 Where: `components/StartLight.js`, `styles/start-light.css`, `styles/fonts.css`, `styles/components.css`, `styles/tokens.css`, `HomeScreen.js`, `src/ui/morph.js`
-Status: code (Figma: font, start button and role circle to update with the deferred Figma pass; real panel not checked, P4-14)
+Status: both for dark portrait (P4-16; Figma shows one still moment of the light); real panel not checked (P4-14)
 
 
 ## DT-90 · Layout: message banner in landscape, broken words, moving screen (2026-12-22, P4-11)
@@ -917,7 +917,7 @@ Change:
 Kept, with reason (`EXCEPTIONS` in `tests/e2e/alignment.js`): Home in landscape has the start column at the left of the cards; the account of another administrator has no parameter lists, so its right column is empty in landscape; the ParamID beside the chevron on Reporting QR stands 1 px higher (code font).
 Open for the designer: three icon drawings do not stand in the middle of their box (menu 2 px, new user 2 px, USB 1.5 px too low); two "See also" rows in one card have no divider, parameter rows do.
 Where: screens in `src/ui/screens`, `Button.js`, `ParamRow.js`, `ui/fit.js` (`data-hug`)
-Status: code (Figma frames of the later screens to update in the Figma pass)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-92 · Long content: nothing lost, controls keep their place (2026-12-23, P4-13)
 
@@ -934,7 +934,7 @@ Change:
 - Error History search takes 40 characters, like the parameter search.
 Shortened on purpose (`SHORTENED` in `tests/e2e/long-content.spec.js`): error messages in the list, quicklink titles, folders in the path, the selected file above the buttons, extremely wide user names in the title bar. Each stands in full one tap away or on the same page.
 Where: `components.css`, shell, list, row, field and dialog components, screens in `src/ui/screens`
-Status: code (Figma frames to update in the Figma pass)
+Status: both for dark portrait (P4-16); Figma light and landscape frames open (P4-09a/b)
 
 ## DT-93 · Figtree back as the main font (2026-12-23, chat)
 
@@ -942,4 +942,4 @@ Source: chat; replaces the font part of DT-89
 Change: Figtree is the text face again, with its own proportions (no 108 % scaling) and semibold (600) where Barlow Condensed had medium. Titles and level numbers stay bold; Ioskeley Mono values are unchanged. The small shifts that centred icons and labels beside Barlow's taller capitals are gone. The start button light and the domed role circle of DT-89 stay.
 The Barlow Condensed version is kept on branch `design/barlow-condensed` (`1c5aae3`).
 Where: `styles/app.css`, `styles/fonts.css`, `styles/tokens.css`, `styles/components.css`, components and screens in `src/ui`
-Status: code (Figma frames already use Figtree)
+Status: both

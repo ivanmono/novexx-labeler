@@ -100,20 +100,17 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
       const dir = { x: Math.sin(th), y: -Math.cos(th) };
       const len = Math.abs(w * dir.x) + Math.abs(h * dir.y);
       const s = { x: w / 2 - (dir.x * len) / 2, y: h / 2 - (dir.y * len) / 2 };
-      const e = { x: w / 2 + (dir.x * len) / 2, y: h / 2 + (dir.y * len) / 2 };
-      const sx = s.x / w,
-        sy = s.y / h,
-        ex = e.x / w,
-        ey = e.y / h;
-      const vx = ex - sx,
-        vy = ey - sy;
-      const M = [
-        [vx, -vy, sx + 0.5 * vy],
-        [vy, vx, sy - 0.5 * vx],
-      ];
+      // layer (0..1) → gradient space; the angle holds in pixels, so w and h scale each axis
+      const ax = (w * dir.x) / len,
+        ay = (h * dir.y) / len,
+        bx = (-w * dir.y) / len,
+        by = (h * dir.x) / len;
       return {
         type: 'GRADIENT_LINEAR',
-        gradientTransform: invert(M),
+        gradientTransform: [
+          [ax, ay, -(s.x * dir.x + s.y * dir.y) / len],
+          [bx, by, 0.5 - (bx + by) / 2],
+        ],
         gradientStops: parseStops(parts, tokens),
       };
     }
@@ -125,7 +122,8 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
         cx = 0.5,
         cy = 0.5;
       const head = parts[0];
-      if (/%|at /.test(head) && !parseColor(head.split(' ')[0])) {
+      if (/closest-side/.test(head)) parts.shift();
+      else if (/%|at /.test(head) && !parseColor(head.split(' ')[0])) {
         parts.shift();
         const size = head.match(/^([\d.]+)%\s+([\d.]+)%/);
         if (size) {
@@ -211,6 +209,9 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
   // ---- tokens: bind Figma variables / text styles where the serializer named one -----------
   // (variables, textStyles and colourCollection are loaded in the page section below, before build runs)
   const boundSolid = (c, token, alpha) => {
+    // a tint has a variable of its own that carries the alpha, so it follows the theme (P4-16)
+    const tint = token && alpha < 1 && variables.get(`colour/tint/${token.slice(7).replace('/', '-')}-${Math.round(alpha * 100)}`);
+    if (tint) return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', tint);
     const v = token && variables.get(token);
     if (!v) return solid(c);
     // translucent fills stay unbound: Figma resets a bound paint's opacity to 1 on a mode change or a
@@ -257,6 +258,8 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     48: 'display',
   };
   /** Exact match → HMI/* text style; otherwise bind font size and family variables (weight stays free). */
+  const later = [];
+  const flushStyles = () => Promise.all(later.splice(0).map(([t, id]) => t.setTextStyleIdAsync(id)));
   async function applyType(t, fnt) {
     const styleName = (
       (STYLE_BY_WEIGHT[fnt.weight] || 'Regular') + (fnt.italic ? ' Italic' : '')
@@ -273,8 +276,8 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
           : s.lineHeight.unit === 'PERCENT' && Math.abs(s.lineHeight.value - lhPct) < 1) &&
         Math.abs((s.letterSpacing.unit === 'PERCENT' ? s.letterSpacing.value : 0) - lsPct) < 0.5,
     );
-    if (style) {
-      await t.setTextStyleIdAsync(style.id);
+    if (style && !fnt.mixed) {
+      later.push([t, style.id]); // applied together at the end: one wait instead of one per text
       return;
     }
     const sz = variables.get(`type/size/${SIZE_TOKEN[fnt.size]}`);
@@ -330,6 +333,8 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     f.resize(Math.max(0.01, n.w), Math.max(0.01, n.h));
     f.clipsContent = !!n.clip;
     f.opacity = n.opacity ?? 1;
+    f.effects = []; // a refilled variant keeps nothing of its old look
+    f.strokes = [];
     const fills = [];
     for (const p of n.fills || []) {
       if (p.kind === 'solid') {
@@ -388,12 +393,21 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
         }
       }
     }
+    if (n.edge) {
+      const g = gradientPaint(n.edge.css, n.w, n.h);
+      if (g) {
+        f.strokes = [g];
+        f.strokeWeight = n.edge.w;
+        f.strokeAlign = 'INSIDE';
+      }
+    }
     if (n.shadow) {
       // CSS inset shadows: a hard side edge (title-bar branch colour, DT-24) → an edge bar; a
       // uniform hard ring (action pill, DT-47) → an inside stroke. Figma's inner shadow on a
       // frame without fill would paint onto the children instead.
       const eff = shadowEffects(n.shadow);
-      f.effects = eff.filter((e) => e.type !== 'INNER_SHADOW');
+      f.effects = eff.filter((e) => e.type !== 'INNER_SHADOW' || (e.radius && fills.length)); // soft shading of a filled shape stays
+      if (f.effects.some((e) => e.type === 'DROP_SHADOW' && e.spread)) f.clipsContent = true; // Figma ignores spread otherwise
       for (const e of eff.filter((x) => x.type === 'INNER_SHADOW' && !x.radius)) {
         const c = { r: e.color.r, g: e.color.g, b: e.color.b, a: e.color.a };
         if (e.offset.x && !e.offset.y && !e.spread) {
@@ -416,7 +430,7 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     }
     for (const ch of n.children || []) {
       const c = await build(ch, f, n.x, n.y, n.layout);
-      if (c && n.layout) applyChildLayout(c, ch, n.x, n.y, n.layout);
+      if (c && n.layout && ch.type !== 'light') applyChildLayout(c, ch, n.x, n.y, n.layout);
     }
     return f;
   }
@@ -444,6 +458,8 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     if (Math.abs(inst.width - n.w) > 1) {
       const walk = (p) => {
         if (!('children' in p) || !p.layoutMode || p.layoutMode === 'NONE') return;
+        const hugs = (p.layoutMode === 'HORIZONTAL' ? p.primaryAxisSizingMode : p.counterAxisSizingMode) === 'AUTO';
+        if (hugs && p !== inst) return; // follows its content, not the row (a value at the right edge)
         const inner = p.width - p.paddingLeft - p.paddingRight;
         for (const c of p.children) {
           if (c.layoutPositioning === 'ABSOLUTE') continue;
@@ -480,10 +496,47 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     // overrides, matched in DOM order (the variant was built from the same markup);
     // one Promise.all per kind: sequential awaits of loadFontAsync / getMainComponentAsync hang the bridge
     const texts = inst.findAll((x) => x.type === 'TEXT').slice(0, (n.texts || []).length);
-    const changed = texts.filter((t, i) => t.characters !== n.texts[i]);
-    await Promise.all(changed.map((t) => figma.loadFontAsync(t.fontName)));
+    // null: the variant has this text, the screen does not show it
+    // null: the variant has this text, the screen does not show it. A wrapper left without a visible
+    // child goes too (an auto-layout frame would keep its height)
+    const hide = (x) => {
+      x.visible = false;
+      const p = x.parent;
+      if (p && p !== inst && p.type === 'FRAME' && p.children.every((c) => !c.visible)) hide(p);
+    };
+    texts.forEach((t, i) => {
+      if (n.texts[i] === null) hide(t);
+    });
+    // parts a screen leaves out (the force column of the read-only IO test)
+    for (const name of n.hidden || []) inst.findAll((x) => x.name === name).forEach(hide);
+    const changed = texts.filter((t, i) => n.texts[i] != null && t.characters !== n.texts[i]);
     changed.forEach((t) => {
-      t.characters = n.texts[texts.indexOf(t)];
+      const s = n.texts[texts.indexOf(t)];
+      t.characters = s;
+    });
+    // a parameter value wraps at its spaces within 45 % of the row; one token (an IP address) never
+    // breaks (DT-87). A maximum width cannot be changed on an instance, so the break is written out.
+    if (n.set === 'ParamRow' && n.props.Layout === 'row' && texts[2] && /\s/.test(texts[2].characters)) {
+      const t = texts[2];
+      const max = n.props.Changed === 'yes' ? 124 : 140;
+      if (t.width > max) {
+        const lines = [];
+        for (const w of t.characters.split(/\s+/)) {
+          const next = lines.length ? `${lines[lines.length - 1]} ${w}` : w;
+          t.characters = next;
+          if (lines.length && t.width <= max) lines[lines.length - 1] = next;
+          else lines.push(w);
+        }
+        t.characters = lines.join('\u2028');
+      }
+    }
+    // text the app shrinks to fit (`data-fit`)
+    (n.textSizes || []).forEach((z, i) => {
+      if (z && texts[i]) texts[i].fontSize = z;
+    });
+    // the screen wraps a text further than the variant does (a long file name)
+    (n.textLines || []).forEach((l, i) => {
+      if (l && texts[i] && texts[i].maxLines) texts[i].maxLines = l;
     });
     // text colour overrides (a level-coloured value in a plain row): bound token or plain colour
     (n.textColors || []).forEach((tc, i) => {
@@ -506,7 +559,7 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     });
     const icons = inst.findAll((x) => x.type === 'INSTANCE' && x.name.startsWith('icon/'));
     const nIcons = Math.min(icons.length, (n.icons || []).length);
-    const mains = await Promise.all(icons.slice(0, nIcons).map((ic) => ic.getMainComponentAsync()));
+    const mains = iconMains.get(comp.id) || [];
     for (let i = 0; i < nIcons; i++) {
       const want = iconComponents.get(`icon/24/${n.icons[i].icon}`);
       const main = mains[i];
@@ -536,6 +589,17 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
       const f = inst.findOne((x) => x.name === s.name);
       if (f && (Math.abs(f.width - s.w) > 0.5 || Math.abs(f.height - s.h) > 0.5))
         f.resize(Math.max(0.01, s.w), Math.max(0.01, s.h));
+      // a layer inside an instance keeps its size: let the bar fill its track and pad the track instead
+      if (f && Math.abs(f.width - s.w) > 0.5 && f.parent.layoutMode && f.parent.layoutMode !== 'NONE') {
+        f.layoutSizingHorizontal = 'FILL';
+        f.parent.paddingRight = Math.max(0, f.parent.width - s.w);
+      }
+    }
+    // a card stretched by its grid row (menu tile, quicklink) is taller than its content
+    if (hugH && inst.layoutMode === 'VERTICAL' && n.h - inst.height > 1.5 && inst.children.filter((c) => c.visible && c.layoutPositioning !== 'ABSOLUTE').length === 1) {
+      inst.resize(inst.width, n.h);
+      for (const c of inst.children)
+        if (c.type === 'FRAME' && c.layoutPositioning !== 'ABSOLUTE') c.layoutSizingVertical = 'FILL';
     }
     // slots: content a screen puts inside the component (sheet / modal body). The instance takes
     // the captured box, the variant's placeholder grows to the slot height and empties, and the
@@ -561,9 +625,115 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     return inst;
   }
 
+  // ---- the light around the start button (DT-89), stopped at LIGHT_ANGLE ------------------------------
+  const LIGHT_ANGLE = 45;
+  const mix = (a, b, k) => ({ r: a.r + (b.r - a.r) * k, g: a.g + (b.g - a.g) * k, b: a.b + (b.b - a.b) * k });
+  /** Closed outline of an arc that swells from w0 (tail, -sweep°) to w1 (tip, 0°) and ends round. */
+  const cometPath = (r, sweep, w0, w1, pow) => {
+    const out = [],
+      inn = [];
+    const at = (rad, deg) => {
+      const a = ((deg - 90) * Math.PI) / 180;
+      return `${(120 + rad * Math.cos(a)).toFixed(2)} ${(120 + rad * Math.sin(a)).toFixed(2)}`;
+    };
+    for (let i = 0; i <= 60; i++) {
+      const k = i / 60,
+        w = (w0 + (w1 - w0) * k ** pow) / 2;
+      out.push(at(r + w, -sweep * (1 - k)));
+      inn.unshift(at(r - w, -sweep * (1 - k)));
+    }
+    for (let i = 1; i < 6; i++) {
+      const a = (i / 6) * Math.PI;
+      out.push(`${(120 + (w1 / 2) * Math.sin(a)).toFixed(2)} ${(120 - r - (w1 / 2) * Math.cos(a)).toFixed(2)}`);
+    }
+    return `M ${out.join(' L ')} L ${inn.join(' L ')} Z`;
+  };
+  function buildLight(n, parent, ox, oy) {
+    const [light, tail, tip, deep] = [n.light, n.tail, n.tip, n.deep].map(parseColor);
+    const f = figma.createFrame();
+    parent.appendChild(f);
+    f.name = n.name;
+    f.resize(n.w, n.h);
+    f.fills = [];
+    f.clipsContent = false;
+    if (parent.layoutMode && parent.layoutMode !== 'NONE') f.layoutPositioning = 'ABSOLUTE';
+    f.x = n.x - ox;
+    f.y = n.y - oy;
+    f.opacity = n.opacity ?? 1;
+    if (n.part === 'spill') {
+      // light that falls on the button's face, turned with the comet
+      f.clipsContent = true;
+      f.cornerRadius = n.w / 2;
+      const a = ((LIGHT_ANGLE - 90) * Math.PI) / 180;
+      const e = figma.createEllipse();
+      f.appendChild(e);
+      e.resize(192, 192);
+      e.x = 72 + 73 * Math.cos(a - 0.3) - 96;
+      e.y = 72 + 73 * Math.sin(a - 0.3) - 96;
+      e.fills = [{ type: 'GRADIENT_RADIAL', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [
+        { position: 0, color: { ...mix(light, light, 0), a: n.spill } },
+        { position: 0.5, color: { ...mix(deep, deep, 0), a: n.far } },
+        { position: 1, color: { ...mix(deep, deep, 0), a: 0 } },
+      ] }];
+      return f;
+    }
+    if (n.part === 'ring') {
+      const e = figma.createEllipse();
+      f.appendChild(e);
+      e.resize(170, 170);
+      e.x = e.y = 35;
+      e.fills = [];
+      e.strokes = [{ type: 'SOLID', color: mix(light, light, 0), opacity: n.line }];
+      e.strokeWeight = 2;
+      e.strokeAlign = 'INSIDE';
+      return f;
+    }
+    // orbit: soft glow, comet, thin light on the inner edge; an angular gradient carries colour and fade.
+    // Each layer fills the 240 px box (an invisible square keeps the gradient centred on the button).
+    const layer = (name, r, sweep, w0, w1, pow, fade, opacity, blur) => {
+      const v = figma.createVector();
+      f.appendChild(v);
+      v.name = name;
+      v.vectorPaths = [{ windingRule: 'NONZERO', data: cometPath(r, sweep, w0, w1, pow) }];
+      v.strokes = [];
+      const steps = [0, 0.25, 0.5, 0.62, 0.8, 1];
+      const stops = steps.map((k) => ({
+        position: (360 - sweep * (1 - k)) / 360 - 0.02,
+        color: { ...(k < 0.62 ? mix(tail, light, k / 0.62) : mix(light, tip, (k - 0.62) / 0.38)), a: k ** fade },
+      }));
+      stops.unshift({ position: 0, color: { ...mix(tip, tip, 0), a: sweep > 340 ? 0 : 1 } }, { position: 0.02, color: { ...mix(tail, tail, 0), a: 0 } });
+      stops.push({ position: 1, color: { ...mix(tip, tip, 0), a: 1 } });
+      // angular gradient around the button's centre, starting just past the tip
+      const b = { x: v.x, y: v.y, w: v.width, h: v.height };
+      const cx = (120 - b.x) / b.w,
+        cy = (120 - b.y) / b.h;
+      const th = ((-90 + 7.2) * Math.PI) / 180;
+      const R = 120;
+      const ux = (R * Math.cos(th)) / b.w, uy = (R * Math.sin(th)) / b.h;
+      const px = (-R * Math.sin(th)) / b.w, py = (R * Math.cos(th)) / b.h;
+      v.fills = [{ type: 'GRADIENT_ANGULAR', gradientTransform: invert([[2 * ux, 2 * px, cx - ux - px], [2 * uy, 2 * py, cy - uy - py]]), gradientStops: stops }];
+      v.opacity = opacity;
+      if (blur) v.effects = [{ type: 'LAYER_BLUR', blurType: 'NORMAL', radius: blur, visible: true }];
+    };
+    layer('glow wide', 84, 170, 6, 34, 1, 1.5, 0.45 * n.glow, 22);
+    layer('glow near', 84, 220, 3, 12, 1, 1.5, 0.8 * n.glow, 8);
+    layer('comet', 84, 300, 1.2, 5.2, 2.2, 1.1, 1, 0);
+    layer('rim', 71, 190, 2, 2, 1, 1.4, 1, 0);
+    // turn the whole layer around its centre
+    const a = (LIGHT_ANGLE * Math.PI) / 180,
+      c = Math.cos(a),
+      s = Math.sin(a);
+    f.relativeTransform = [
+      [c, -s, n.x - ox + 120 - 120 * c + 120 * s],
+      [s, c, n.y - oy + 120 - 120 * s - 120 * c],
+    ];
+    return f;
+  }
+
   // ---- node creation ------------------------------------------------------------------------
   async function build(n, parent, ox = 0, oy = 0, L = null) {
     if (n.type === 'instance') return placeInstance(n, parent, ox, oy);
+    if (n.type === 'light') return buildLight(n, parent, ox, oy);
     if (n.type === 'text') {
       const t = figma.createText();
       parent.appendChild(t);
@@ -572,9 +742,17 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
       t.fontSize = n.font.size;
       if (n.font.lineHeight) t.lineHeight = { value: n.font.lineHeight, unit: 'PIXELS' };
       if (n.font.letterSpacing) t.letterSpacing = { value: n.font.letterSpacing, unit: 'PIXELS' };
-      await applyType(t, n.font);
+      await applyType(t, n.lead ? { ...n.font, mixed: true } : n.font);
       const c = parseColor(n.font.color);
       if (c || n.font.token) setFills(t, [boundSolid(c, n.font.token, n.font.alpha)]);
+      // an inline run in front of the text with its own look ("Administrator · password …")
+      if (n.lead) {
+        const end = n.lead.text.length;
+        t.setRangeFontName(0, end, await font(n.lead.font.family, n.lead.font.weight, n.lead.font.italic));
+        t.setRangeFontSize(0, end, n.lead.font.size);
+        const lc = parseColor(n.lead.font.color);
+        t.setRangeFills(0, end, [boundSolid(lc, n.lead.font.token, n.lead.font.alpha)]);
+      }
       t.name = n.name;
       const align =
         { left: 'LEFT', start: 'LEFT', center: 'CENTER', right: 'RIGHT', end: 'RIGHT' }[
@@ -609,8 +787,10 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
         // multi-line: the full column (Figma's Figtree is wider), anchored at the box when the box is
         // the wider one — a right-aligned wrapped message keeps its right edge instead of overflowing
         const wide = n.lines > 1 && (n.boxW || 0) >= n.w;
-        t.x = (n.lines > 1 && !wide ? n.x : n.boxX) - ox;
-        t.resize(n.lines > 1 ? Math.max(n.w, n.boxW || 0) : n.boxW, n.h);
+        // left-aligned text keeps its own left edge (the box can carry padding)
+        const inset = wide && align === 'LEFT' ? Math.max(0, n.x - n.boxX) : 0;
+        t.x = (n.lines > 1 && !wide ? n.x : n.boxX + inset) - ox;
+        t.resize(n.lines > 1 ? Math.max(n.w, (n.boxW || 0) - inset) : n.boxW, n.h);
         t.textAutoResize = 'HEIGHT'; // resize() resets auto-resize to NONE; multi-line must keep growing
         t.y = n.y - oy;
         if (truncated) {
@@ -777,7 +957,41 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
   if (cmpPage)
     for (const s of cmpPage.findAll((x) => x.type === 'COMPONENT_SET'))
       componentSets.set(s.name, s);
-  if (components) return buildComponentSets(CAPTURES, page);
+  // everything Figma answers asynchronously is asked for once, up front: the fonts of the captures and
+  // of the variants they use, and the icons inside those variants (each single wait can take a second)
+  const iconMains = new Map();
+  {
+    const fonts = new Map(),
+      used = new Set();
+    const walk = (n) => {
+      if (n.font) fonts.set(`${n.font.family}|${n.font.weight}|${n.font.italic}`, n.font);
+      if (n.type === 'instance') {
+        const c = componentFor(n.set, n.props);
+        if (!c) throw new Error(`no component ${n.set} / ${variantName(n.props)} — build the set first`);
+        used.add(c);
+      }
+      (n.children || []).forEach(walk);
+      (n.slots || []).forEach((s) => walk(s.node));
+    };
+    CAPTURES.forEach((c) => walk(c.root));
+    const inUse = new Map();
+    for (const c of used)
+      for (const t of c.findAll((x) => x.type === 'TEXT'))
+        if (t.fontName !== figma.mixed) inUse.set(JSON.stringify(t.fontName), t.fontName);
+    await Promise.all([
+      ...[...fonts.values()].map((f) => font(f.family, f.weight, f.italic)),
+      ...[...inUse.values()].map((f) => figma.loadFontAsync(f)),
+      ...[...used].map(async (c) => {
+        const icons = c.findAll((x) => x.type === 'INSTANCE' && x.name.startsWith('icon/'));
+        iconMains.set(c.id, await Promise.all(icons.map((i) => i.getMainComponentAsync())));
+      }),
+    ]);
+  }
+  if (components) {
+    const sets = await buildComponentSets(CAPTURES, page);
+    await flushStyles();
+    return sets;
+  }
   const results = [];
   let cursorX = page.children.reduce((m, c) => Math.max(m, c.x + c.width + gap), 0);
   for (const cap of CAPTURES) {
@@ -805,5 +1019,6 @@ async function buildFrames(CAPTURES, PAGE, { gap = 80, components = false } = {}
     frame.setPluginData('hmi.generated', new Date().toISOString());
     results.push({ name: cap.name, id: frame.id, x, y });
   }
+  await flushStyles();
   return results;
 }

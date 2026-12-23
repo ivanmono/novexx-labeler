@@ -34,8 +34,9 @@ export function renderSwitch({
   action = 'force',
   id = '',
   label = '',
+  teal = false, // settings switch (diagnosis recording); amber is for forcing
 } = {}) {
-  return `<button type="button" role="switch" aria-checked="${on}" ${disabled ? 'aria-disabled="true"' : ''} aria-label="${esc(label)}" class="${cx('hmi-switch pressable grid place-items-center size-touch-row justify-self-center', disabled && 'opacity-40')}" data-action="${esc(action)}" data-id="${esc(String(id))}"><span class="hmi-switch__track"><span class="hmi-switch__knob"></span></span></button>`;
+  return `<button type="button" role="switch" aria-checked="${on}" ${disabled ? 'aria-disabled="true"' : ''} aria-label="${esc(label)}" class="${cx('hmi-switch', teal && 'hmi-switch--brand', 'pressable grid place-items-center size-touch-row justify-self-center', disabled && 'opacity-40')}" data-action="${esc(action)}" data-id="${esc(String(id))}" data-cmp="Switch" data-cmp-props="On=${on ? 'yes' : 'no'},Enabled=${disabled ? 'no' : 'yes'},Tone=${teal && on ? 'teal' : 'force'}"><span class="hmi-switch__track"><span class="hmi-switch__knob"></span></span></button>`;
 }
 
 /**

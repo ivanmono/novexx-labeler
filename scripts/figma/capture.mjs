@@ -10,6 +10,8 @@ import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STATES as PHASE12 } from '../../tests/e2e/phase12-states.js';
+import { STATES as PHASE3 } from '../../tests/e2e/phase3-states.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -563,6 +565,45 @@ const STATES = [
       },
     },
   ].map((x) => ({ theme: 'dark', orientation: 'portrait', special: true, ...x })),
+  // P4-16: states shared with the layout and contrast walks; [frame, state of the walk]
+  ...[
+    ['home/warning-L2', 'home-warning'],
+    ['favourites/list-L3', 'favourites'],
+    ['favourites/empty-L3', 'favourites-empty'],
+    ['editor/time', 'edit-time'],
+    ['editor/quicklink', 'edit-quicklink'],
+    ['editor/confirm', 'confirm'],
+    ['applicatortest/L3', 'applicatortest', 1],
+    ['testmode/L3', 'testmode', 1],
+    ['speedtest/running-L2', 'speedtest-running', 1],
+    ['backup/done-L2', 'backup-done', 1],
+    ['backup/loaded-L3', 'backup-loaded', 1],
+    ['createuser/blocked-L3', 'createuser-blocked', 1],
+    ['createuser/password-L3', 'createuser-password', 1],
+    ['usermanage/own-L1', 'usermanage-own', 1],
+    ['usermanage/password-L1', 'usermanage-password', 1],
+    ['usermanage/list-L3', 'useradmin-list', 1],
+    ['usermanage/user-L3', 'useradmin-user', 1],
+    ['usermanage/ids-L3', 'useradmin-ids', 1],
+    ['usermanage/readonly-L3', 'useradmin-readonly', 1],
+    ['securecode/L0', 'securecode', 1],
+    ['securecode/request-L3', 'securecode-request', 1],
+    ['securecode/open-L4', 'securecode-open', 1],
+    ['securecode/erase-L4', 'securecode-erase', 1],
+    ['country/L4', 'country', 1],
+    ['reportingqr/L1', 'reportingqr', 1],
+    ['search/results-L3', 'search-results', 1],
+    ['search/toomany-L3', 'search-toomany', 1],
+    ['search/nomatch-L3', 'search-nomatch', 1],
+    ...['password', 'pw-new', 'pw-repeat', 'pw-done', 'machine', 'display', 'network', 'labelling', 'summary'].map(
+      (k) => [`wizard/${k}`, `wizard-${k}`, 1],
+    ),
+  ].map(([frame, key, special]) => {
+    const st = [...PHASE12, ...PHASE3].find((x) => x[0] === key);
+    if (!st) throw new Error(`no walk state ${key}`);
+    const [screen, state] = frame.split('/');
+    return { screen, state, route: st[1], level: st[2], steps: st[3], theme: 'dark', orientation: 'portrait', special: !!special, added: true };
+  }),
 ].map((s) => ({ ...s, name: `${s.screen} / ${s.theme} / ${s.orientation} / ${s.state}` }));
 
 // --presentation: the 12 screens picked for the client presentation (2026-11-06), dark, in the
@@ -601,6 +642,22 @@ if (args.includes('--presentation')) {
       STATES.push({ ...st, orientation, name: `${st.screen} / dark / ${orientation} / ${st.state}` });
 }
 
+// --dark: every dark portrait state (the scope of P4-16); --added: only the ones added there
+if (args.includes('--dark') || args.includes('--added')) {
+  const picked = STATES.filter((x) => x.theme === 'dark' && (args.includes('--dark') || x.added));
+  STATES.length = 0;
+  STATES.push(...picked);
+}
+/** Stop running animations at one moment, so a capture is repeatable: the comet at 45°, the rest halfway. */
+const freeze = () => {
+  for (const a of document.getAnimations()) {
+    const t = a.effect?.getComputedTiming();
+    if (!t || a.playState !== 'running') continue;
+    a.pause();
+    a.currentTime = (t.delay ?? 0) + Number(t.duration) * ({ 'start-orbit': 0.125, 'hmi-glow-pulse': 0 }[a.animationName] ?? 0.5);
+  }
+};
+
 mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 
@@ -619,6 +676,7 @@ if (args.includes('--components')) {
   });
   await page.waitForSelector('[data-components]');
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(freeze);
   await page.addScriptTag({ content: serializer });
   const sets = await page.evaluate(() => window.__hmiSerializeComponents());
   writeFileSync(resolve(outDir, 'components.json'), JSON.stringify(sets));
@@ -655,6 +713,7 @@ for (const s of STATES) {
   });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(150);
+  await page.evaluate(freeze);
   await page.addScriptTag({ content: serializer });
   const data = await page.evaluate(() => window.__hmiSerialize());
   const file = `${s.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.json`;

@@ -76,7 +76,8 @@ export const START_SPILL = '<span class="start-spill" aria-hidden="true" data-st
  * Put the light around the start button.
  * @param {string} button markup of the button
  * @param {'run'|'pause'|'ready'|'locked'|'warning'|'alarm'|'off'} light
+ * @param {string} [attrs] attributes for the root (the Figma component marker)
  */
-export function renderStartLight(button, light) {
-  return `<div class="start-stage shrink-0" data-light="${light}"><span class="start-bloom" aria-hidden="true" data-static></span>${button}${RING}${ORBIT}</div>`;
+export function renderStartLight(button, light, attrs = '') {
+  return `<div class="start-stage shrink-0" data-light="${light}" ${attrs}><span class="start-bloom" aria-hidden="true" data-static></span>${button}${RING}${ORBIT}</div>`;
 }

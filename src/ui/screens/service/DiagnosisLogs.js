@@ -74,7 +74,7 @@ export function render(ctx, { arg }) {
           <span class="${cx('text-label font-semibold', on ? 'text-status-run-ink' : 'text-muted')}" data-diag-state="${on ? 'on' : 'off'}">${esc(ctx.t(on ? 'diag.on' : 'diag.off'))}</span>
         </span>
         ${canToggle ? '' : icon('lock', { size: 22, class: 'text-muted shrink-0' })}
-        ${renderSwitch({ on, disabled: !canToggle, action: canToggle ? 'toggle' : 'locked', id: 'diag', label: ctx.t('diag.recording') }).replace('hmi-switch ', 'hmi-switch hmi-switch--brand ')}
+        ${renderSwitch({ on, disabled: !canToggle, action: canToggle ? 'toggle' : 'locked', id: 'diag', label: ctx.t('diag.recording'), teal: true })}
       </div></section>`;
     const status = d.since
       ? `<div class="flex flex-col gap-2 px-1" data-diag-status>

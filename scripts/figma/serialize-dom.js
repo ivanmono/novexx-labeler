@@ -62,6 +62,11 @@
     'level-2',
     'level-3',
     'level-4',
+    'level-0-ink',
+    'level-1-ink',
+    'level-2-ink',
+    'level-3-ink',
+    'level-4-ink',
     'branch-settings',
     'branch-production',
     'branch-info',
@@ -90,19 +95,22 @@
   const figmaName = (v) => {
     let m;
     if ((m = v.match(/^gradient-(.+)-(\d+|mid)$/))) return `colour/gradient/${m[1]}/${m[2]}`;
-    if ((m = v.match(/^status-(\w+)-ink$/))) return `colour/status-ink/${m[1]}`;
-    if ((m = v.match(/^(status|level|branch)-(\w+)$/))) return `colour/${m[1]}/${m[2]}`;
+    if ((m = v.match(/^(status|level)-(\w+)-ink$/))) return `colour/${m[1]}-ink/${m[2]}`;
+    if ((m = v.match(/^(status|level|branch)-(\w+(?:-fill)?)$/))) return `colour/${m[1]}/${m[2]}`;
     if (v === 'keyboard-key') return 'colour/key';
     if (v === 'keyboard-key-pressed') return 'colour/key-pressed';
     return `colour/${v}`;
   };
   /** Tailwind utility colour name (bg-X / text-X / border-X, see @theme in tokens.css) → Figma name */
-  const utilityToken = (u) => {
+  const utilityToken = (u, text = false) => {
     if (u === 'muted') return 'colour/text-muted';
+    if (u === 'control') return 'colour/control-line';
     if (u === 'faint') return 'colour/text-faint';
     let m;
     if ((m = u.match(/^status-(\w+)-ink$/))) return `colour/status-ink/${m[1]}`;
-    if ((m = u.match(/^(status|level|branch)-(\w+)$/))) return `colour/${m[1]}/${m[2]}`;
+    // `text-level-n` takes the ink, `bg-level-n` the full colour (tokens.css, DT-88)
+    if (text && (m = u.match(/^level-(\d)$/))) return `colour/level-ink/${m[1]}`;
+    if ((m = u.match(/^(status|level|branch)-(\w+(?:-fill)?)$/))) return `colour/${m[1]}/${m[2]}`;
     return `colour/${u}`;
   };
   const KNOWN = new Set(COLOUR_VARS.map(figmaName));
@@ -215,7 +223,7 @@
       for (const c of e.classList) {
         const m = c.match(re);
         if (!m) continue;
-        const token = utilityToken(m[1]);
+        const token = utilityToken(m[1], c.startsWith('text-'));
         if (KNOWN.has(token)) out.push({ token, alpha: m[2] ? +m[2] / 100 : 1 });
       }
       if (out.length || e.classList.contains('hmi')) break;
@@ -309,7 +317,9 @@
     const y1 = Math.min(...rects.map((r) => r.top));
     const x2 = Math.max(...rects.map((r) => r.right));
     const y2 = Math.max(...rects.map((r) => r.bottom));
-    let text = node.textContent.replace(/\s+/g, ' ').trim();
+    let text = /^pre/.test(cs.whiteSpace) // kept line breaks (the help text)
+      ? node.textContent.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim()
+      : node.textContent.replace(/\s+/g, ' ').trim();
     if (cs.textTransform === 'uppercase') text = text.toUpperCase();
     return {
       text,
@@ -329,25 +339,32 @@
         color: cs.backgroundColor,
         ...withToken(cs.backgroundColor, el ? classCandidates(el, ['bg'], false) : []),
       });
-    if (cs.backgroundImage && cs.backgroundImage !== 'none')
-      fills.push({
-        kind: 'image',
-        css: cs.backgroundImage,
-        stops: gradientStopTokens(cs.backgroundImage),
-      });
+    // a gradient edge drawn as a second background under a transparent border (the role circle, DT-89):
+    // the border-box layer becomes a gradient stroke
+    let edge;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+      let css = cs.backgroundImage;
+      if (cs.backgroundClip === 'padding-box, border-box' && px(cs.borderTopWidth) > 0) {
+        const [fill, line] = splitTop(css);
+        css = fill;
+        edge = { css: line, w: px(cs.borderTopWidth) };
+      }
+      fills.push({ kind: 'image', css, stops: gradientStopTokens(css) });
+    }
     const bw = ['Top', 'Right', 'Bottom', 'Left'].map((s) => px(cs[`border${s}Width`]));
     const bc = ['Top', 'Right', 'Bottom', 'Left'].map((s) => cs[`border${s}Color`]);
     const bcands = el ? classCandidates(el, ['border', 'ring'], false) : [];
-    const border = bw.some((w) => w > 0)
+    const border = !edge && bw.some((w) => w > 0)
       ? { widths: bw, colors: bc, tokens: bc.map((c) => colourToken(c, bcands)?.token ?? null) }
       : null;
-    const radius = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((c) =>
-      px(cs[`border${c}Radius`]),
-    );
+    const radius = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((c) => {
+      const v = cs[`border${c}Radius`];
+      return /%/.test(v) ? 9999 : px(v); // only 50 % circles are used
+    });
     const radiusToken =
       radius.every((r) => r === radius[0]) && RADII[radius[0]] ? RADII[radius[0]] : undefined;
     const shadow = cs.boxShadow && cs.boxShadow !== 'none' ? cs.boxShadow : null;
-    return { fills, border, radius, radiusToken, shadow };
+    return { fills, border, radius, radiusToken, shadow, ...(edge ? { edge } : {}) };
   }
 
   function pseudo(el, which, base) {
@@ -544,10 +561,63 @@
     return out;
   }
 
+  /**
+   * The light around the start button (StartLight.js) is ~800 SVG strokes and a turning gradient: emit
+   * its colours only, the builder draws the same shape with a few vectors, stopped at one angle.
+   */
+  function startLight(el, base) {
+    const part = ['ring', 'orbit', 'spill'].find((k) => el.classList.contains(`start-${k}`));
+    if (!part) return null;
+    const cs = getComputedStyle(el);
+    const opacity = px(cs.opacity);
+    if (opacity === 0) return { skip: true };
+    const stage = el.closest('.start-stage');
+    const r = stage.getBoundingClientRect();
+    const size = part === 'spill' ? 144 : 240;
+    const probe = document.createElement('i');
+    stage.appendChild(probe);
+    const colour = (v) => {
+      probe.style.color = `var(--${v})`;
+      return getComputedStyle(probe).color;
+    };
+    const sv = getComputedStyle(stage);
+    const node = {
+      type: 'light',
+      name: `light/${part}`,
+      part,
+      abs: true,
+      x: px(r.left + r.width / 2 - size / 2 - base.left),
+      y: px(r.top + r.height / 2 - size / 2 - base.top),
+      w: size,
+      h: size,
+      opacity,
+      light: colour('light'),
+      tail: colour('light-tail'),
+      tip: colour('light-tip'),
+      deep: colour('light-deep'),
+      glow: parseFloat(sv.getPropertyValue('--light-glow')),
+      spill: parseFloat(sv.getPropertyValue('--spill')) / 100,
+      far: parseFloat(sv.getPropertyValue('--spill-far')) / 100,
+    };
+    if (part === 'ring') node.line = px(getComputedStyle(el.firstElementChild).strokeOpacity);
+    probe.remove();
+    return node;
+  }
+
   function walk(el, base, out, o = {}) {
     if (el.id === 'dev-panel' || el.hasAttribute('data-sprite')) return;
+    const lit = startLight(el, base);
+    if (lit) {
+      if (!lit.skip) out.push(lit);
+      return;
+    }
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    if (cs.display === 'contents') {
+      // no box of its own: the children lay out as if it were not there
+      for (const c of el.children) walk(c, base, out, o);
+      return;
+    }
     const opacity = px(cs.opacity);
     if (opacity === 0) return;
     const r = el.getBoundingClientRect();
@@ -571,6 +641,9 @@
       const sub = [];
       walk(el, base, sub, { ...o, full: true, inCmp: true });
       const root = sub[0];
+      const props = parseProps(el.dataset.cmpProps);
+      // the arrow of "Next" stands after the label
+      if (el.dataset.cmp === 'Button' && props.Icon === 'yes' && root?.children[0]?.type !== 'icon') props.Icon = 'end';
       const slots = [...el.querySelectorAll('[data-cmp-slot]')]
         .filter((s) => s.parentElement.closest('[data-cmp]') === el)
         .map((s) => {
@@ -584,7 +657,7 @@
           ...root,
           type: 'instance',
           set: el.dataset.cmp,
-          props: parseProps(el.dataset.cmpProps),
+          props,
           texts: collect(root, 'text').map((t) => t.text),
           icons: collect(root, 'icon').map((i) => ({
             icon: i.icon,
@@ -655,10 +728,14 @@
     const paint = paintOf(cs, el);
     // a glow drawn on a full-size ::after so it can pulse (the start button, DT-46) becomes the
     // element's own shadow in Figma, at full strength
-    if (!paint.shadow) {
+    {
       const ac = getComputedStyle(el, '::after');
-      if (ac && ac.content !== 'none' && ac.boxShadow && ac.boxShadow !== 'none' && ac.position === 'absolute' && px(ac.top) === 0 && px(ac.left) === 0 && px(ac.right) === 0 && px(ac.bottom) === 0)
-        paint.shadow = ac.boxShadow;
+      if (ac && ac.content !== 'none' && ac.boxShadow && ac.boxShadow !== 'none' && ac.position === 'absolute' && px(ac.top) <= 0 && [ac.left, ac.right, ac.bottom].every((v) => px(v) === px(ac.top))) {
+        // drawn on a larger box (the running halo, 12 px outside): the same light is a wider spread
+        const out = -px(ac.top);
+        const glow = splitTop(ac.boxShadow).map((l) => l.replace(/(-?[\d.]+)px$/, (_, v) => `${+v + out}px`)).join(', ');
+        paint.shadow = paint.shadow ? `${paint.shadow}, ${glow}` : glow;
+      }
     }
     const clip =
       /hidden|auto|scroll|clip/.test(cs.overflow) || /hidden|auto|scroll/.test(cs.overflowY);
@@ -697,7 +774,14 @@
         if (!child.textContent.trim()) continue;
         const t = textLines(child, cs, base);
         if (!t) continue;
-        target.push({
+        // the number of an ordered list hangs in the margin; inside a component it leads the text,
+        // so the variant and its overrides keep the same number of texts
+        const nr =
+          el.tagName === 'LI' && el.parentElement.tagName === 'OL' && child === el.firstChild
+            ? `${[...el.parentElement.children].indexOf(el) + 1}.`
+            : null;
+        if (nr && o.inCmp) t.text = `${nr} ${t.text}`;
+        const text = {
           type: 'text',
           name: t.text.slice(0, 40),
           ...t,
@@ -725,7 +809,12 @@
                 : null,
           boxX: rel.x,
           boxW: rel.w,
-        });
+        };
+        if (nr && !o.inCmp) {
+          const em = text.font.size;
+          target.push({ ...text, name: nr, text: nr, x: px(t.x - em * 1.03), w: px(em * 0.75), h: px(t.h / t.lines), lines: 1, maxLines: null });
+        }
+        target.push(text);
       } else if (child.nodeType === Node.ELEMENT_NODE) {
         walk(child, base, target, { ...o, parent: node ?? o.parent });
       }

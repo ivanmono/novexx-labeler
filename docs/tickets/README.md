@@ -16,7 +16,7 @@ git-ignored `.redmine-key`) refreshes the six issues from the ticket files; `--d
 Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mjs` (never changes existing tasks):
 
 - UI tests: P4-10 [#171865](https://projects.mono-software.com/issues/171865), P4-11 [#171866](https://projects.mono-software.com/issues/171866), P4-12 [#171867](https://projects.mono-software.com/issues/171867), P4-13 [#171868](https://projects.mono-software.com/issues/171868), P4-14 [#171869](https://projects.mono-software.com/issues/171869)
-- Design: P4-15 [#171964](https://projects.mono-software.com/issues/171964) (created by hand, not by the script)
+- Design: P4-15 [#171964](https://projects.mono-software.com/issues/171964), P4-16 [#172154](https://projects.mono-software.com/issues/172154) (created by hand, not by the script)
 - Questions for PID, one per topic ([../CLIENT-QUESTIONS.md](../CLIENT-QUESTIONS.md)):
   - [#171870](https://projects.mono-software.com/issues/171870) Display hardware, browser engine, rotation and touch size
   - [#171871](https://projects.mono-software.com/issues/171871) Parameter list: errors and missing data
@@ -66,7 +66,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P1-12](P1-12.md)   | Home screen                                                                      | L    | done        |
 | [P1-13](P1-13.md)   | Login flow                                                                       | M    | done        |
 | [P1-14](P1-14.md)   | Dev panel complete and Playwright harness                                        | M    | done        |
-| [P1-15](P1-15.md)   | Figma: shell components and first screens                                        | M    | in progress |
+| [P1-15](P1-15.md)   | Figma: shell components and first screens                                        | M    | done        |
 | [P1-16](P1-16.md)   | Stand-by state and wake                                                          | M    | done        |
 | [P1-17](P1-17.md)   | Figma: tokens bound in the generated frames (variables, text styles, theme mode) | M    | done        |
 | [P1-18](P1-18.md)   | Touch test on the panel; touch targets and type re-based                         | M    | done        |
@@ -127,9 +127,9 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P3-19](P3-19.md)   | Reporting QR                                                   | S    | done   |
 | [P3-20](P3-20.md)   | Search                                                         | M    | done   |
 | [P3-21](P3-21.md)   | Setup wizard                                                   | L    | done   |
-| [P3-22a](P3-22a.md) | Figma: special-screen components                               | M    | in progress  |
-| [P3-22b](P3-22b.md) | Figma: Formats and Service frames (portrait dark)              | M    | todo   |
-| [P3-22c](P3-22c.md) | Figma: Users, Help, Wizard frames (portrait dark)              | M    | todo   |
+| [P3-22a](P3-22a.md) | Figma: special-screen components                               | M    | done         |
+| [P3-22b](P3-22b.md) | Figma: Formats and Service frames (portrait dark)              | M    | done   |
+| [P3-22c](P3-22c.md) | Figma: Users, Help, Wizard frames (portrait dark)              | M    | done   |
 
 ## Phase 4 - Themes, layouts, languages, audits
 
@@ -156,6 +156,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P4-13](P4-13.md)   | UI test: long and extreme content                       | S    | done   |
 | [P4-14](P4-14.md)   | UI test: check on the real panel                        | M    | todo   |
 | [P4-15](P4-15.md)   | Start button motion and domed role circle                | M    | done   |
+| [P4-16](P4-16.md)   | Figma sync: dark portrait                               | L    | done   |
 
 ## Phase 5 - Spec, prototype, handover
 

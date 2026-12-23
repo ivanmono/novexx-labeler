@@ -18,7 +18,7 @@ describe('ListRow', () => {
     const el = dom(
       renderListRow({ kind: 'select', title: 'A', icon: 'recipe', state: 'selected', last: true }),
     ).firstElementChild;
-    expect(el.dataset.cmpProps).toBe('Kind=select,State=selected,Icon=yes,Divider=no');
+    expect(el.dataset.cmpProps).toBe('Kind=select,State=selected,Icon=yes,Divider=no,Tag=no');
     expect(el.getAttribute('aria-selected')).toBe('true');
   });
   it('disabled rows are aria-disabled; value rows are not buttons', () => {

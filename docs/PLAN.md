@@ -4,6 +4,7 @@
 
 Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 
+- **Figma sync done for dark portrait (2026-12-23, P4-16):** colours, 31 component sets and 87 frames level with the app; light and landscape frames are still the old layout (P4-09a/b).
 - **Long content check done (2026-12-23, P4-13, DT-92):** every screen state with the longest names, highest values and fullest lists; new check that no control is moved, covered or off the screen.
 - **Alignment check done (2026-12-23, P4-12, DT-91):** margins, edges, gaps and centring measured on every screen state; one 16 px page margin everywhere.
 - **Figtree is back (2026-12-23, DT-93):** the Barlow Condensed version is kept on branch `design/barlow-condensed`.
@@ -13,7 +14,7 @@ Read this first, then `CLAUDE.md`, `docs/FIGMA.md` and the next ticket.
 - **German pass done (2026-11-30, P4-03, DT-84):** every text in German (330 drafts, open point #75), length audit report, German walks in both orientations, long words fit.
 - **Landscape pass done (2026-11-30, P4-02a/b, DT-82, DT-83):** layout audit over every screen in LH, RH and 180°; elevated-access note wraps; Phase 3 cut values fixed.
 - **Light theme pass done (2026-11-30, P4-01a/b, DT-79, DT-81):** contrast audit over all Phase 1–3 screens, light tokens fixed, secondary buttons outlined in light.
-- **Setup wizard done (2026-11-30, P3-21, DT-77).** All Phase 3 screens are built; Figma frames (P3-22a–c) deferred.
+- **Setup wizard done (2026-11-30, P3-21, DT-77).** All Phase 3 screens are built; Figma frames (P3-22a–c) followed with P4-16.
 - **Search done (2026-11-30, P3-20, DT-76).**
 - **Reporting QR done (2026-11-30, P3-19, DT-75).**
 - **Country Settings done (2026-11-30, P3-18):** tile hidden below L4.
@@ -314,6 +315,7 @@ Exit: every node in the draw.io tree plus the four docx-only screens is reachabl
 | P4-13 | **Added 2026-12-22.** UI test: long and extreme content (run before P4-08) | S |
 | P4-14 | **Added 2026-12-22.** UI test: check on the real panel (needs the board) | M |
 | P4-15 | **Added 2026-12-22.** Start button motion and domed role circle (DT-89) | M |
+| P4-16 | **Added 2026-12-23.** Figma sync: colours, components and all dark portrait frames (covers the rest of P1-15 and P3-22a–c) | L |
 
 ### Phase 5 — Spec, prototype, handover (docx §10)
 

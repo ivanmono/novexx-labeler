@@ -14,7 +14,7 @@ https://www.figma.com/design/kNEZtQrnGyteWqDZIi0JAf/Novexx-Presentations
 | HMI / 03 Screens – Portrait                 | generated              | 480×800 frames, dark and light, one per screen.                                                                                                                                                                                                                                                          |
 | HMI / 03 Screens – Landscape LH             | generated              | 800×480 frames.                                                                                                                                                                                                                                                                                          |
 | HMI / 03 Screens – Landscape RH             | generated              | 800×480 frames.                                                                                                                                                                                                                                                                                          |
-| HMI / 04 Flows                              | generated              | Prototype wiring home → menu → parameter → edit → back plus special screens.                                                                                                                                                                                                                             |
+| HMI / 05 Flows                              | generated              | Prototype wiring home → menu → parameter → edit → back plus special screens.                                                                                                                                                                                                                             |
 
 Frame naming: `<screen-id> / <theme> / <orientation> / <state>` e.g. `home / dark / portrait / running-L0`.
 Variable naming mirrors `src/styles/tokens.css` semantic names: `colour/bg`, `colour/surface`, `colour/status/run`, `colour/level/3`, `colour/branch/settings` …
@@ -234,6 +234,17 @@ Refilling the masters dropped the frames' per-row overrides, so the 36 presentat
   replace the old RH frame in its place. The content area (x 80 – 720) is the same in both captures.
 - Not rebuilt: the 16 portrait frames outside the presentation set (login profiles, user, stand-by, favourites, light
   variants …) keep the pre-board sizes until P4-09.
+
+### Sync P4-16 (2026-12-23): dark portrait level with the app
+
+- **Pages:** 32 dark portrait frames on `HMI / 03 Screens – Portrait`, 55 on `HMI / 04 Screens – Special` (one labelled row per screen, in menu order). Leftovers moved to `HMI / 99 Archive`. The 3 light and 24 landscape frames have the new colours and components but the layout of November; a label on the page says so (P4-09a/b).
+- **Variables:** new `brand-mark`, `control-line`, `track`, `status/error-fill`, `level-ink/0…4`, `on-level`, `gradient/knob/0…2`, `gradient/level-n/shade|edge-hi|edge-lo`. See-through tints are variables that carry their alpha (`colour/tint/<token>-<percent>`), so they follow a theme switch. This replaces the rule above that leaves them unbound.
+- **Sets:** 31. New: `Switch` (On × Disabled × Tone), `PasswordRule`. New properties: StatusBar `Extra`, ListRow `Tag`, ParamRow `Layout`, Input `Kind=comment`, Button `Icon=end` (the arrow of "Next"), StartButton pause and warning. The start button shows one still moment of the light.
+- **Column layout:** TableRow and TableHeader are auto layout now; hiding the `force` part gives the read-only face.
+- **Short payloads:** `capture.mjs <dir> --dark` and `--components` into the same folder → `pack.mjs <dir> <out>` → `pack.mjs --print <out> <frames…>` prints the checksum and payload of a batch. In Figma `hmi.run` checks the checksum, unpacks and builds. All 87 frames are about 70 kB; ten frames build in 1–8 s.
+- **Rebuild without a payload:** each frame keeps its packed source in `hmi.src`. After a builder or component change, `hmi.rebuild` builds the frames of a page again (55 in 10–40 s). The 32 Portrait frames were built before that and have no source yet.
+- **Helpers in the file** (plugin data on the root): `bridge-helpers.js` lists them. The dictionary `pack-dict.json` must not change while frames use it.
+- **Builder** (length 45395, checksum 1355575510, same in Figma): waits are batched (one `Promise.all` for fonts and icon masters, text styles at the end), which is why a frame takes less than a second instead of minutes. Linear gradients keep their CSS angle on non-square layers (before, card edges came out too dark). Also new: a leading text run (`lead`), texts the screen hides, line breaks for long parameter values (a maximum width cannot be changed on an instance).
 
 ## Icon export
 
