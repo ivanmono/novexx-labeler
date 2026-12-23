@@ -155,7 +155,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [P4-12](P4-12.md)   | UI test: alignment and spacing                          | M    | done   |
 | [P4-13](P4-13.md)   | UI test: long and extreme content                       | S    | done   |
 | [P4-14](P4-14.md)   | UI test: check on the real panel                        | M    | todo   |
-| [P4-15](P4-15.md)   | Start button motion, Barlow Condensed, domed role circle | M    | done   |
+| [P4-15](P4-15.md)   | Start button motion and domed role circle                | M    | done   |
 
 ## Phase 5 - Spec, prototype, handover
 

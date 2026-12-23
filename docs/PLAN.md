@@ -313,7 +313,7 @@ Exit: every node in the draw.io tree plus the four docx-only screens is reachabl
 | P4-12 | **Added 2026-12-22.** UI test: alignment and spacing (run before P4-08) | M |
 | P4-13 | **Added 2026-12-22.** UI test: long and extreme content (run before P4-08) | S |
 | P4-14 | **Added 2026-12-22.** UI test: check on the real panel (needs the board) | M |
-| P4-15 | **Added 2026-12-22.** Start button motion, Barlow Condensed font, domed role circle (DT-89) | M |
+| P4-15 | **Added 2026-12-22.** Start button motion and domed role circle (DT-89) | M |
 
 ### Phase 5 — Spec, prototype, handover (docx §10)
 
