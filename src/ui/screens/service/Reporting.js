@@ -79,12 +79,12 @@ export function render(ctx, { arg }) {
     const commit = `<div class="${cx('grid', !canCommit && 'opacity-40')}">${renderButton({ label: ctx.t('report.commit'), action: canCommit ? 'commit' : 'commitLocked', tone: 'primary', icon: canCommit ? 'check' : 'lock', iconStroke: canCommit ? 3 : null })}</div>`;
     if (keyboard)
       return `
-      <div class="flex-1 min-h-0 flex flex-col px-3 pt-3 gap-2" data-reporting data-editing>
+      <div class="flex-1 min-h-0 flex flex-col px-4 pt-3 gap-2" data-reporting data-editing>
         ${commentField(true)}
         <div data-keys></div>
       </div>`;
     return `
-      <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-3 px-3 pt-3 pb-8 land:pb-3" data-reporting>
+      <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-3 px-4 pt-4 pb-8 land:pb-3" data-reporting>
         <div class="flex flex-col gap-2 land:flex-1 land:basis-0 land:min-w-0">${counters()}</div>
         <div class="flex flex-col gap-3 flex-1 land:basis-0 land:min-w-0">
           <div class="flex flex-col gap-2">

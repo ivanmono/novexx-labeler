@@ -34,10 +34,10 @@ export function render(ctx, info) {
       ? `<div class="size-[248px] shrink-0 rounded-md border-2 border-dashed border-line grid place-items-center text-center p-4 text-label text-muted" data-qr-missing>${esc(ctx.t('rqr.missing', { fields: r.missing.map((k) => ctx.t(`rqr.field.${k}`)).join(', ') }))}</div>`
       : `<div class="rounded-md overflow-hidden bg-white p-1 shrink-0 [&>svg]:block" data-qr-host>${qrSvg(r.url, { px: 248, label: ctx.t('rqr.qrLabel') })}</div>`;
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 flex flex-col land:flex-row items-center land:items-start gap-4" data-rqr>
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 flex flex-col land:flex-row items-center land:items-start gap-4" data-rqr>
         ${qr}
         <div class="flex flex-col gap-3 w-full land:flex-1 land:min-w-0 shrink-0">
-          <div class="flex items-center gap-2"><span class="text-body font-semibold flex-1">${esc(ctx.t('rqr.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-status-warning/20 text-status-warning-ink shrink-0" data-preview>${esc(ctx.t('rqr.preview'))}</span></div>
+          <div class="flex items-center gap-2"><span class="text-body font-semibold flex-1">${esc(ctx.t('rqr.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-status-warning/15 text-status-warning-ink shrink-0" data-preview>${esc(ctx.t('rqr.preview'))}</span></div>
           <p class="text-label text-muted leading-snug" data-rqr-explain>${esc(ctx.t('rqr.explain'))}</p>
           <div class="card-border"><div class="py-1" data-rqr-fields>
             <div class="t-caption text-muted px-4 pt-2 pb-1">${esc(ctx.t('rqr.shared'))}</div>

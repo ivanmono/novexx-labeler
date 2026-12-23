@@ -79,8 +79,8 @@ export function render(ctx) {
       html: `
         <div class="flex-1 min-h-0 flex flex-col" data-password data-user="${esc(user.id)}">
           <!-- field, error and keys stay together at the bottom; the free space sits above (DT-21) -->
-          <div class="px-3 pt-3 mt-auto">${renderPasswordField({ value: masked() })}</div>
-          <div class="px-3 pb-8 land:pb-3" data-keys></div>
+          <div class="px-4 pt-3 mt-auto">${renderPasswordField({ value: masked() })}</div>
+          <div class="px-4 pb-8 land:pb-3" data-keys></div>
         </div>`,
       mount(el) {
         const host = el.querySelector('[data-keys]');

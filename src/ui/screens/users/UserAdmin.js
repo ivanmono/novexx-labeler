@@ -61,7 +61,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
   const listView = () => {
     const { enabled, disabled } = sortUsers(users());
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 flex flex-col gap-3" data-mgmt="admin">
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 flex flex-col gap-3" data-mgmt="admin">
         <div class="flex items-center gap-3 px-1">
           <span class="text-label text-muted flex-1" data-user-count>${esc(ctx.t('admin.count', { n: enabled.length }))}</span>
         </div>
@@ -114,7 +114,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
     const levelOk = canChangeLevel(u, rights);
     const levels = [...new Set([...grantableLevels(ctx.level), u.level])].sort();
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 grid grid-cols-1 land:grid-cols-2 gap-x-4 gap-y-4 content-start" data-mgmt="user" data-uid="${esc(u.id)}" data-editable="${editable}">
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 grid grid-cols-1 land:grid-cols-2 gap-x-4 gap-y-4 content-start" data-mgmt="user" data-uid="${esc(u.id)}" data-editable="${editable}">
         <div class="flex flex-col gap-4">
           <div class="card-border"><div class="flex items-center gap-4 p-4">
             ${badge(u, 'size-14 text-body-lg')}
@@ -155,7 +155,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
   const masked = (s) => (show ? s : '•'.repeat(s.length)) || ' ';
 
   const resetView = () => `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-mgmt="reset" data-step="${step}">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-4 pt-3 land:pt-1.5" data-mgmt="reset" data-step="${step}">
         ${renderPwHeading({ label: `${target()?.name ?? ''} · ${ctx.t(`mgmt.pw.${step}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[step]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${step === 'new' ? renderPasswordRules(checkPassword(entry.new, policy()), { strict }) : ''}
@@ -167,7 +167,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
     return p ? paramLabel(ctx, p) : entry.id ? ctx.t('admin.idUnknown') : ctx.t('admin.idHint');
   };
   const idsView = () => `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 px-3 pt-3 land:pt-1.5" data-mgmt="ids" data-which="${which}">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 px-4 pt-3 land:pt-1.5" data-mgmt="ids" data-which="${which}">
         <div class="t-caption text-muted px-1 land:hidden">${esc(target()?.name ?? '')} · ${esc(ctx.t(`admin.${which}`))}</div>
         <div class="card-border field-border"><div class="flex items-center gap-3 px-4 h-16">
           <span class="t-param text-body-sm leading-[35px] w-[5ch] ${entry.id ? 'text-text' : 'text-faint/60'}" data-id-entry>${esc(entry.id || 'ID')}</span>

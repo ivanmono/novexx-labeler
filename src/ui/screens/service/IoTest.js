@@ -64,26 +64,26 @@ export function render(ctx, { arg }) {
     const list = shown
       .map(
         (g) =>
-          `${filter === 'all' ? renderGroupHeader(g.name) : ''}<div class="card-border" data-group="${esc(g.id)}"><div class="py-1">${renderTableHeader({ force: canForce })}${rowsFor(g, canForce)}</div></div>`,
+          `${filter === 'all' ? `<div class="-mx-3">${renderGroupHeader(g.name)}</div>` : ''}<div class="card-border" data-group="${esc(g.id)}"><div class="py-1">${renderTableHeader({ force: canForce })}${rowsFor(g, canForce)}</div></div>`,
       )
       .join('');
     const n = forcedPins().length;
     const strip = canForce
       ? `<div class="flex flex-col land:flex-row land:items-center gap-2 land:gap-4" data-io-forcing>
           <div class="${cx('flex items-center gap-2 text-label px-1 land:flex-1', n ? 'text-status-warning-ink font-semibold' : 'text-muted')}" data-forced-count="${n}">${icon('alarm', { size: 24, class: 'shrink-0' })}<span>${esc(n ? (n === 1 ? ctx.t('io.forcedOne') : ctx.t('io.forcedCount', { n })) : ctx.t('speed.moves'))}</span></div>
-          <div class="${cx('grid land:w-[320px] land:shrink-0', !n && 'opacity-40')}">${renderButton({ label: ctx.t('io.resetAll'), action: n ? 'resetAll' : 'noneForced', tone: 'secondary', icon: 'back' })}</div>
+          <div class="${cx('grid land:w-[352px] land:shrink-0', !n && 'opacity-40')}">${renderButton({ label: ctx.t('io.resetAll'), action: n ? 'resetAll' : 'noneForced', tone: 'secondary', icon: 'back' })}</div>
         </div>`
       : `<div class="flex items-center gap-2 text-label text-muted px-1" data-io-readonly>${icon('lock', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('io.readOnly'))}</span></div>`;
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-io-test>
-        <div class="flex gap-2 px-3 pt-3 overflow-x-auto scroll-y" role="tablist" data-io-filter>${chips}</div>
+        <div class="flex gap-2 px-4 pt-4 overflow-x-auto scroll-y" role="tablist" data-io-filter>${chips}</div>
         <div class="scroll-hint flex-1 min-h-0">
-          <div class="scroll-y h-full px-3 pt-1" data-scroll>
+          <div class="scroll-y h-full px-4 pt-1" data-scroll>
             <div class="flex items-center gap-2 t-caption text-muted px-1 pt-2"><span class="status-dot size-2.5 rounded-pill bg-status-run" aria-hidden="true"></span>${esc(ctx.t('io.live'))}</div>
             ${list}${renderListEnd()}
           </div>
         </div>
-        <div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-io-actions>${strip}</div>
+        <div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-io-actions>${strip}</div>
       </div>`;
   };
 

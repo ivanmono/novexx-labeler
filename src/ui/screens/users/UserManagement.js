@@ -84,7 +84,7 @@ export function render(ctx, info, opts = {}) {
     if (!u)
       return `<div class="flex-1 grid place-items-center text-center text-muted text-body p-6" data-mgmt-noaccount>${esc(ctx.t('mgmt.noAccount'))}</div>`;
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-mgmt="own">
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-mgmt="own">
         <div class="flex flex-col gap-3">
           ${header(u)}
           <div class="card-border"><div class="py-1">
@@ -101,7 +101,7 @@ export function render(ctx, info, opts = {}) {
     const key = STEPS[step];
     const rules = key === 'new' ? renderPasswordRules(checkPassword(entry.new, policy()), { strict }) : '';
     return `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-mgmt="password" data-step="${key}">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-4 pt-3 land:pt-1.5" data-mgmt="password" data-step="${key}">
         ${renderPwHeading({ label: `${ctx.t('mgmt.step', { n: step + 1, of: STEPS.length })} · ${ctx.t(`mgmt.pw.${key}`)}`, error, caption: true })}
         <div data-pw-host>${renderPasswordField({ value: masked(entry[key]), shown: show, modeLabel: keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
         ${rules}

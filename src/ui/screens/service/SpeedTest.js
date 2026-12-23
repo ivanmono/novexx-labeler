@@ -54,7 +54,7 @@ export function render(ctx, { arg }) {
     const st = m().speedTest;
     const r = st.result;
     const row = (label, value, attr = '') =>
-      `<div class="flex items-baseline justify-between gap-4 min-h-touch-row border-b border-line-soft last:border-b-0" ${attr}><span class="text-body text-muted">${esc(label)}</span><span class="t-param text-body-lg land:text-body text-right whitespace-nowrap">${value}</span></div>`;
+      `<div class="flex items-center min-h-touch-row border-b border-line-soft last:border-b-0" ${attr}><div class="flex-1 flex items-baseline justify-between gap-4 land:gap-3"><span class="min-w-0 text-body land:text-label text-muted">${esc(label)}</span><span class="t-param text-body-lg land:text-body text-right whitespace-nowrap">${value}</span></div></div>`;
     let body;
     if (st.running)
       body = `<p class="text-body text-muted py-4" data-result-state="running">${esc(ctx.t('list.loading'))}</p>`;
@@ -96,8 +96,8 @@ export function render(ctx, { arg }) {
 
   const view = () => `
     <div class="flex-1 min-h-0 flex flex-col" data-speed-test>
-      <div class="scroll-y flex-1 min-h-0 p-3 flex flex-col land:grid land:grid-cols-2 land:items-start gap-3">${live()}${result()}</div>
-      <div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-speed-actions>${actions()}</div>
+      <div class="scroll-y flex-1 min-h-0 p-4 flex flex-col land:grid land:grid-cols-2 land:items-start gap-3">${live()}${result()}</div>
+      <div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-speed-actions>${actions()}</div>
     </div>`;
 
   ctx.shell.setScreen({

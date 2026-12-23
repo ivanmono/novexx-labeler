@@ -69,7 +69,7 @@ export function renderParamRow(row) {
       <span class="col-start-1 row-start-1 mb-2 text-label font-semibold text-branch-${esc(context.branch)} truncate">${esc(context.label)}</span>
       <span class="${cx('col-start-1 row-start-2 text-label font-semibold line-clamp-2 break-words min-w-0', locked ? 'text-muted' : 'text-text')}">${esc(label)}</span>
       <span class="col-start-1 row-start-3 t-param text-caption text-faint" aria-label="ParamID">${pid}</span>
-      ${valueBox('col-start-2 row-start-2 flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
+      ${valueBox('col-start-2 row-start-2 justify-self-end flex items-center gap-2 max-w-[260px]', 'text-label break-words min-w-0')}
       ${defaultText ? `<span class="col-start-2 row-start-3 pr-[30px] text-right text-caption text-faint break-words max-w-[260px]" data-default>${esc(defaultText)}</span>` : ''}
     </${tag}>`
     : '';
@@ -92,7 +92,7 @@ export function renderParamRow(row) {
         // up to 16 characters widens the value instead of breaking (DT-90)
         /\s/.test(String(value ?? '').trim())
           ? valueBox(cx('flex items-center gap-2 shrink-0 max-w-[45%]', wordsFit && 'min-w-min'), cx('text-label line-clamp-3 break-words', wordsFit ? 'min-w-min' : 'min-w-0'))
-          : valueBox('flex items-center gap-2 shrink-0 max-w-[62%]', 'text-label whitespace-nowrap')
+          : valueBox('flex items-center gap-2 shrink-0 max-w-[66%]', 'text-label whitespace-nowrap')
       }
     </${tag}>`;
   // the help indicator is its own touch target (docx §7.1), so the row keeps one action

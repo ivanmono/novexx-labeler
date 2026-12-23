@@ -55,7 +55,7 @@ export function renderListRow(row) {
   return `<button type="button" class="${cx('list-row pressable w-full text-left flex items-center gap-3 px-4 py-2 min-h-touch-row', divider, selected && 'bg-brand/15', disabled && 'opacity-40')}" data-action="${esc(action)}" data-id="${esc(String(id))}" ${selected ? 'aria-selected="true"' : ''} ${disabled ? 'aria-disabled="true"' : ''} data-cmp="ListRow" data-cmp-props="${props}">
       ${lead}
       <span class="flex-1 min-w-0 flex flex-col">
-        <span class="${cx('text-body break-words line-clamp-2', selected ? 'font-semibold' : '')}">${esc(title)}</span>
+        <span class="${cx('text-body break-words line-clamp-3', selected ? 'font-semibold' : '')}">${esc(title)}</span>
         ${meta ? `<span class="text-label text-muted break-words">${esc(meta)}</span>` : ''}
       </span>
       ${tag ? `<span class="list-row__tag shrink-0 px-3 pt-[5px] pb-[3px] rounded-pill bg-brand/20 text-brand-hi t-caption" data-tag>${esc(tag)}</span>` : ''}

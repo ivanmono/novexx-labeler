@@ -88,17 +88,17 @@ export function render(ctx, { arg }) {
     const n = ctx.store.get('errorlog').length;
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-error-history>
-        <div class="px-3 pt-3">
+        <div class="px-4 pt-4">
           <div class="pressable" data-action="search" role="search" data-err-search>${renderTextField({ value: query, placeholder: ctx.t('err.search') })}</div>
           <div data-keys ${keyboard ? '' : 'hidden'}></div>
         </div>
         <div class="scroll-hint flex-1 min-h-0 mt-1">
-          <div class="scroll-y h-full px-3" data-scroll>${listHtml()}</div>
+          <div class="scroll-y h-full px-4" data-scroll>${listHtml()}</div>
         </div>
         ${
           keyboard
             ? ''
-            : `<div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-err-actions>
+            : `<div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-err-actions>
           <div class="${cx('grid', (!n || !canClear) && 'opacity-40')}">${renderButton({ label: ctx.t('err.clear'), action: !canClear ? 'clearLocked' : n ? 'clear' : 'nothing', tone: 'secondary', icon: canClear ? 'stop' : 'lock' })}</div>
         </div>`
         }

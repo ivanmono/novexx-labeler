@@ -47,7 +47,7 @@ Binding document: `docs/sources/Frontend_Design_Requirements_Labeller_HMI_v1.6.d
 | §9 Icons | Outline, single colour, recolourable per state and theme; Mono's icons take precedence | P0-04 | data:validate, styleguide | done |
 | §9.1 Icon list | 67 names mapped to screens | P0-04, P0-02 | data:validate | done |
 | §10 Deliverables | Figma file by screen group, HTML/CSS, components with states, tokens for both themes, all screens in 3 layouts x 2 themes, icons, spec, prototype | P0-08, P1-15, P2-16, P3-22a-c, P4-09a-b, P5-01, P5-02 | Figma vs screenshots | in progress |
-| §10.1 General acceptance | Complete structure; touch targets on demo display; 3 layouts; 2 themes; states; performance; licences | P4-04, P4-05, P4-06, P5-03 | checklist P5-03 | todo |
+| §10.1 General acceptance | Complete structure; touch targets on demo display; 3 layouts; 2 themes; states; performance; licences | P4-12, P4-04, P4-05, P4-06, P5-03 | checklist P5-03 | todo |
 | §11 Open points | Wizard list, help texts, text resources with ID ranges and 30 % German, modal styling from PID | P1-05, P2-11, P3-21, P4-03, P5-04 | OPEN-POINTS.md | in progress |
 
 ## 2. Screen tree (drawio / clickdummy, 62 nodes)

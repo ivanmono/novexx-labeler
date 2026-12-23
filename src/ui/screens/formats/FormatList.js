@@ -58,12 +58,12 @@ export function renderFormatPage(ctx, { formats, loadedId, selectedId, status = 
   return `
     <div class="flex-1 min-h-0 flex flex-col" data-formats>
       <div class="scroll-hint flex-1 min-h-0">
-        <div class="scroll-y h-full px-3 pt-3" data-scroll>
+        <div class="scroll-y h-full px-4 pt-4" data-scroll>
           <div class="card-border"><div class="py-1">${rows}</div></div>
           ${renderListEnd()}
         </div>
       </div>
-      <div class="px-3 pt-2 pb-8 land:pb-3 flex flex-col land:flex-row land:items-center gap-2 land:gap-4 border-t border-line-soft" data-format-actions>
+      <div class="px-4 pt-2 pb-8 land:pb-3 flex flex-col land:flex-row land:items-center gap-2 land:gap-4 border-t border-line-soft" data-format-actions>
         ${statusLine}
         <div class="${cx('grid land:w-[280px] land:shrink-0', !button.enabled && 'opacity-40')}" data-primary="${button.enabled ? 'on' : 'off'}">${renderButton({ label: button.label, action: button.action, tone: 'primary', icon: button.icon ?? null })}</div>
       </div>

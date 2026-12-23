@@ -31,8 +31,21 @@ export function fit(el) {
   }
 }
 
+/**
+ * A label marked `data-hug` that wraps keeps the full width of its button, so icon and text sit off
+ * centre; make it as wide as its longest line (P4-12).
+ */
+function hug(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const text = range.getBoundingClientRect();
+  if (text.height > parseFloat(getComputedStyle(el).lineHeight) * 1.5) el.style.width = `${Math.ceil(text.width) + 1}px`;
+}
+
 export function fitAll(root = document) {
   const groups = new Map();
+  const hugging = root.querySelectorAll('[data-hug]');
+  for (const el of hugging) el.style.width = '';
   for (const el of root.querySelectorAll('[data-fit]')) {
     fit(el);
     const g = el.dataset.fitGroup;
@@ -42,6 +55,7 @@ export function fitAll(root = document) {
     const size = Math.min(...els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
     for (const el of els) el.style.fontSize = `${size}px`;
   }
+  hugging.forEach(hug);
 }
 
 /** Watch `root` and fit after every change (batched per frame). */

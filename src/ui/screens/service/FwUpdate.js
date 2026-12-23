@@ -55,7 +55,7 @@ export function render(ctx, info) {
       </div>`;
     const tone = { upgrade: 'text-status-run-ink', downgrade: 'text-status-warning-ink', same: 'text-muted', unknown: 'text-muted' }[dir];
     return `
-      <section class="card-border" data-versions data-direction="${dir}"><div class="p-4 flex flex-col gap-3">
+      <section class="card-border" data-versions data-direction="${dir}"><div class="p-4 land:py-3 flex flex-col gap-3 land:gap-2">
         <div class="flex items-start gap-3">
           ${col(ctx.t('fw.installed'), cur.firmware, cur.firmwareDate ? ctx.t('fw.since', { date: fmtIso(cur.firmwareDate) }) : '', 'data-installed')}
           <span class="self-center text-faint shrink-0">${icon('chevron', { size: 28, stroke: 3 })}</span>
@@ -69,7 +69,7 @@ export function render(ctx, info) {
     const f = pick();
     const can = canActNode(node, ctx.level);
     return `
-      <div class="flex flex-col gap-3 px-3 pt-2 pb-8 land:pb-3 land:pt-3 border-t border-line-soft land:border-t-0 land:w-[340px] land:shrink-0 land:overflow-y-auto" data-fw-panel>
+      <div class="flex flex-col gap-3 px-4 pt-2 pb-8 land:pb-3 land:pt-4 border-t border-line-soft land:border-t-0 land:pl-0 land:gap-2 land:w-[332px] land:shrink-0 land:overflow-y-auto" data-fw-panel>
         ${versions()}
         <p class="flex items-start gap-2 text-label text-muted leading-snug px-1" data-fw-note>${icon('help', { size: 22, class: 'shrink-0 mt-px' })}<span>${esc(ctx.t('fw.whatHappens'))}</span></p>
         <div class="${cx('grid', (!f || !can) && 'opacity-40')}">${renderButton({
@@ -83,11 +83,11 @@ export function render(ctx, info) {
 
   const selectView = () => {
     if (!usbIn())
-      return `<div class="flex-1 min-h-0 flex flex-col justify-center px-3" data-fw data-no-usb>${renderFileBrowser({ path, entries: [], usb: false })}</div>`;
+      return `<div class="flex-1 min-h-0 flex flex-col justify-center px-4" data-fw data-no-usb>${renderFileBrowser({ path, entries: [], usb: false })}</div>`;
     return `
       <div class="flex-1 min-h-0 flex flex-col land:flex-row" data-fw>
         <div class="scroll-hint flex-1 min-h-0 min-w-0">
-          <div class="scroll-y h-full px-3 pt-3" data-scroll>${renderFileBrowser({ path, entries: listFirmware(ctx.store.get('usb'), path), selected })}</div>
+          <div class="scroll-y h-full px-4 pt-4" data-scroll>${renderFileBrowser({ path, entries: listFirmware(ctx.store.get('usb'), path), selected })}</div>
         </div>
         ${panel()}
       </div>`;
@@ -95,7 +95,7 @@ export function render(ctx, info) {
 
   // ---- update / result views -------------------------------------------------------------------
   const updateView = () => `
-      <div class="flex-1 min-h-0 flex flex-col justify-center px-3" data-fw-update>
+      <div class="flex-1 min-h-0 flex flex-col justify-center px-4" data-fw-update>
         ${renderProgressResult({
           state: 'running',
           title: ctx.t('fw.installing', { v: job.file.version }),
@@ -106,7 +106,7 @@ export function render(ctx, info) {
       </div>`;
 
   const resultView = () => `
-      <div class="flex-1 min-h-0 overflow-y-auto flex flex-col px-3 py-3 [&>*]:my-auto" data-fw-result="${result.kind}">
+      <div class="flex-1 min-h-0 overflow-y-auto flex flex-col px-4 py-4 [&>*]:my-auto" data-fw-result="${result.kind}">
         ${renderProgressResult({
           state: result.kind === 'success' ? 'success' : 'failure',
           title: result.title,

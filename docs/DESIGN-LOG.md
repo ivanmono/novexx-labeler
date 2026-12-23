@@ -885,3 +885,21 @@ Change:
 - Text fitting measures the exact width: a title half a pixel too wide used to end in "…".
 Where: `HomeScreen.js`, `ParamRow.js`, `ui/html.js`, `ui/fit.js`, `Standby.js`, pickers and lists
 Status: code
+
+## DT-91 · Alignment: one page margin, values and labels in line (2026-12-23, P4-12)
+
+Source: plan P4-12, alignment check and screenshot review of every screen
+Change:
+- Page margin 16 px on every screen. Menus, lists, editors and Home had it; the later screens (formats, tests, files, users, secure code, wizard, search, log-in keyboard, error overlay) had 12 px. Pages without a keyboard also start 16 px under the title bar.
+- User modified parameters: value and chevron end at the right on every card, above the default (they started where the default text started, so they jumped from card to card).
+- Speed test: the result rows stand in the middle of their row, not at its top.
+- Buttons keep at least 12 px beside their label; "All outputs back to normal" (landscape) and "Add to favourites" touched the edge. The first is 352 px wide in landscape (was 320).
+- Buttons with an icon and a label on two lines (German) are centred as a whole; the icon stood at the left edge.
+- Firmware update in landscape: 16 px between the two columns, and the Install button fits on the screen.
+- IP addresses in the landscape wizard no longer push the chevron 5 px to the right.
+- What the wider margin needed: list titles (file names) may take three lines, speed test labels are 20 px in landscape, the "Preview" chip on Reporting QR has a lighter fill (contrast 4.5:1).
+- IO-Test: the card caption starts where captions above cards start on the other screens.
+Kept, with reason (`EXCEPTIONS` in `tests/e2e/alignment.js`): Home in landscape has the start column at the left of the cards; the account of another administrator has no parameter lists, so its right column is empty in landscape; the ParamID beside the chevron on Reporting QR stands 1 px higher (code font).
+Open for the designer: three icon drawings do not stand in the middle of their box (menu 2 px, new user 2 px, USB 1.5 px too low); two "See also" rows in one card have no divider, parameter rows do.
+Where: screens in `src/ui/screens`, `Button.js`, `ParamRow.js`, `ui/fit.js` (`data-hug`)
+Status: code (Figma frames of the later screens to update in the Figma pass)

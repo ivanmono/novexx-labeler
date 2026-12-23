@@ -74,12 +74,12 @@ export function render(ctx, info) {
 
   const view = () => `
       <div class="flex-1 min-h-0 flex flex-col" data-search>
-        <div class="px-3 pt-3">
+        <div class="px-4 pt-4">
           <div class="pressable" data-action="type" role="search" data-search-field>${renderTextField({ value: query, placeholder: ctx.t('search.placeholder') })}</div>
           <div data-keys ${keyboard ? '' : 'hidden'}></div>
         </div>
         <div class="scroll-hint flex-1 min-h-0 mt-1">
-          <div class="scroll-y h-full px-3 pb-4" data-scroll>${listHtml()}</div>
+          <div class="scroll-y h-full px-4 pb-4" data-scroll>${listHtml()}</div>
         </div>
       </div>`;
 

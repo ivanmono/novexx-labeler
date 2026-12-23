@@ -136,7 +136,7 @@ export function render(ctx) {
     };
     return `
       <div class="absolute inset-0 z-30 flex flex-col justify-end bg-overlay" data-error-overlay role="dialog" aria-modal="true" aria-label="${esc(ctx.t('home.errorsTitle'))}">
-        <div class="card-border card-border--strong m-3 max-h-[80%] flex"><div class="flex flex-col min-h-0 w-full">
+        <div class="card-border card-border--strong m-4 max-h-[80%] flex"><div class="flex flex-col min-h-0 w-full">
           <div class="flex items-center gap-3 px-4 pt-4 pb-2"><span class="text-status-error-ink">${icon('alarm', { size: 32 })}</span><h2 class="text-title font-bold flex-1">${esc(ctx.t('home.errorsTitle'))}</h2>
             <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome" data-action="closeErrors" aria-label="${esc(ctx.t('action.close'))}">${icon('plus', { size: 28, class: 'rotate-45' })}</button></div>
           <div class="scroll-y min-h-0 px-2 pb-2">

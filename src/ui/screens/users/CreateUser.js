@@ -102,7 +102,7 @@ export function render(ctx, info) {
   const footer = () => {
     const ok = valid();
     return `
-      <div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-2 gap-3" data-user-actions>
+      <div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-2 gap-3" data-user-actions>
         ${renderButton({ label: ctx.t('action.cancel'), action: 'cancel', tone: 'secondary' })}
         <div class="${cx('grid', !ok && 'opacity-40')}" data-save-state="${ok ? 'ready' : 'blocked'}">${renderButton({ label: ctx.t('user.save'), action: ok ? 'save' : 'saveBlocked', tone: 'primary', icon: 'check', iconStroke: 3 })}</div>
       </div>`;
@@ -113,13 +113,13 @@ export function render(ctx, info) {
       return `<div class="flex-1 grid place-items-center text-center text-muted text-body p-6" data-user-locked>${esc(ctx.t('toast.needsLevel', { n: node.accessAction ?? 3 }))}</div>`;
     if (editing)
       return `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5 [&_[data-field-password]]:land:gap-1" data-create-user data-editing="${editing}">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-4 pt-3 land:pt-1.5 [&_[data-field-password]]:land:gap-1" data-create-user data-editing="${editing}">
         ${editing === 'name' ? nameField() : passwordField()}
         <div data-keys></div>
       </div>`;
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-create-user>
-        <div class="scroll-y flex-1 min-h-0 px-3 pt-3 pb-4 grid grid-cols-1 land:grid-cols-2 gap-x-4 gap-y-4 content-start">
+        <div class="scroll-y flex-1 min-h-0 px-4 pt-4 pb-4 grid grid-cols-1 land:grid-cols-2 gap-x-4 gap-y-4 content-start">
           <div class="flex flex-col gap-4">${nameField()}${passwordField()}</div>
           <div class="flex flex-col gap-4">
             ${chips('level', levels, form.level, (l) => `L${l} ${ctx.t(`level.${l}`)}`)}

@@ -65,7 +65,7 @@ export function render(ctx, info, opts = {}) {
   const overview = () => {
     const left = requestsLeft(secure().requests, limit(), Date.now());
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-secure="overview">
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 grid grid-cols-1 land:grid-cols-2 gap-3 content-start" data-secure="overview">
         <div class="flex flex-col gap-3">
           <section class="card-border" data-secure-explain><div class="p-4 flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2"><span class="text-body font-semibold flex-[1_1_auto]">${esc(ctx.t('secure.what'))}</span><span class="t-caption px-2 pt-[3px] pb-px rounded-pill bg-surface-2 text-chrome shrink-0" data-device-only>${esc(ctx.t('secure.deviceOnly'))}</span></div>
@@ -92,7 +92,7 @@ export function render(ctx, info, opts = {}) {
     const id = machine();
     const url = requestUrl({ serial: id.serial, type: id.type, fw: id.firmware, reqId: req.id });
     return `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 flex flex-col land:flex-row items-center land:items-start gap-4" data-secure="request" data-req="${esc(req.id)}">
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 flex flex-col land:flex-row items-center land:items-start gap-4" data-secure="request" data-req="${esc(req.id)}">
         <div class="rounded-md overflow-hidden bg-white p-1 shrink-0 [&>svg]:block" data-qr-host>${qrSvg(url, { px: 248, label: ctx.t('secure.qrLabel') })}</div>
         <div class="flex flex-col gap-3 w-full land:flex-1 land:min-w-0 shrink-0">
           <div><div class="t-caption text-muted">${esc(ctx.t('secure.reqNo'))}</div><div class="t-param text-title" data-req-id>${esc(req.id)}</div></div>
@@ -113,7 +113,7 @@ export function render(ctx, info, opts = {}) {
   let error = '';
   const shown = () => (code + '·'.repeat(CODE_LENGTH - code.length)).replace(/^(.{4})/, '$1 ');
   const enterView = () => `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 px-3 pt-3 land:pt-1.5" data-secure="enter">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 px-4 pt-3 land:pt-1.5" data-secure="enter">
         <div class="t-caption text-muted px-1 land:hidden">${esc(ctx.t('secure.codeLabel'))}</div>
         <div class="card-border field-border"><div class="flex items-center justify-center px-4 h-16">
           <span class="t-param text-title tracking-[0.25em] ${code ? 'text-text' : 'text-faint/60'}" data-code>${esc(shown())}</span>
@@ -125,8 +125,8 @@ export function render(ctx, info, opts = {}) {
   // ---- erase -----------------------------------------------------------------------------------------
   const scope = opts.scope ?? 'logs';
   const eraseView = () => `
-      <div class="flex-1 min-h-0 scroll-y p-3 pb-8 land:pb-3 flex flex-col gap-3" data-secure="erase">
-        <p class="flex items-start gap-2 text-label text-status-error-ink font-semibold leading-snug">${icon('alarm', { size: 22, class: 'shrink-0 mt-px' })}<span>${esc(ctx.t('secure.eraseWarn'))}</span></p>
+      <div class="flex-1 min-h-0 scroll-y p-4 pb-8 land:pb-4 flex flex-col gap-3" data-secure="erase">
+        <p class="flex items-start gap-2 text-label text-status-error-ink font-semibold leading-snug">${icon('alarm', { size: 22, class: 'shrink-0 mt-0.5' })}<span>${esc(ctx.t('secure.eraseWarn'))}</span></p>
         <div class="flex flex-col gap-2" role="radiogroup">${['logs', 'all']
           .map(
             (k) => `<button type="button" role="radio" aria-checked="${k === scope}" class="${cx('pressable card-border text-left', k === scope && 'card-border--strong')}" data-action="scope" data-scope="${k}">

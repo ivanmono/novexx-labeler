@@ -177,10 +177,11 @@ export const LANDSCAPES = ['landscape-lh', 'landscape-rh', 'landscape-lh-flipped
 /**
  * Visit each state in each orientation (all four landscapes unless given), audit the layout and take
  * a screenshot (P4-02a/b; P4-03 runs it in German, portrait and landscape).
+ * `audit` takes another check for the same walk (alignment.js, P4-12).
  * STATES: [name, route, level, step?] — step(page) brings the screen into the state.
  * @returns {Promise<Record<string, object[]|string>>} findings per `name--orientation`
  */
-export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES, lang = 'en' }) {
+export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, orientations = LANDSCAPES, lang = 'en', audit = auditLayout }) {
   const report = {};
   page.setDefaultTimeout(5000);
   page.setDefaultNavigationTimeout(20_000); // page loads slow down when many workers run
@@ -195,7 +196,7 @@ export async function landscapeWalk(page, testInfo, STATES, { open, hideDev, ori
       if (step) await step(page).catch((e) => (report[`${key}-error`] = String(e).slice(0, 160)));
       await page.waitForTimeout(300);
       await page.evaluate(() => document.fonts.ready.then(() => true));
-      report[key] = await auditLayout(page);
+      report[key] = await audit(page);
       await page.screenshot({ path: testInfo.outputPath(`${key}.png`) });
     }
   }

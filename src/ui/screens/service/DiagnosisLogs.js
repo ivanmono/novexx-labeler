@@ -100,11 +100,11 @@ export function render(ctx, { arg }) {
       </div>`;
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-diag>
-        <div class="px-3 pt-3 flex flex-col gap-3">${toggle}${canToggle ? '' : `<p class="text-label text-muted px-1">${esc(ctx.t('diag.needsL3'))}</p>`}</div>
+        <div class="px-4 pt-4 flex flex-col gap-3">${toggle}${canToggle ? '' : `<p class="text-label text-muted px-1">${esc(ctx.t('diag.needsL3'))}</p>`}</div>
         <div class="scroll-hint flex-1 min-h-0 mt-2">
-          <div class="scroll-y h-full px-3 flex flex-col gap-3" data-scroll>${status}${list}</div>
+          <div class="scroll-y h-full px-4 flex flex-col gap-3" data-scroll>${status}${list}</div>
         </div>
-        <div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-diag-actions>${actions}</div>
+        <div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft" data-diag-actions>${actions}</div>
       </div>`;
   };
 

@@ -80,7 +80,7 @@ export function render(ctx, info, opts = {}) {
       step.key === 'summary'
         ? `<div class="${cx('grid', !canFinish(run) && 'opacity-40')}">${renderButton({ label: ctx.t('wizard.finish'), action: canFinish(run) ? 'finish' : 'finishBlocked', tone: 'primary', icon: 'check', iconStroke: 3 })}</div>`
         : `<button type="button" class="pressable h-touch rounded-md bg-brand text-on-brand text-body font-semibold flex items-center justify-center gap-2" data-action="next" data-cmp="Button" data-cmp-props="Tone=primary,Icon=yes"><span>${esc(ctx.t('wizard.next'))}</span>${icon('chevron', { size: 24, stroke: 2 })}</button>`;
-    return `<div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-3 gap-3" data-wizard-nav>${back}${skip}${next}</div>`;
+    return `<div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-3 gap-3" data-wizard-nav>${back}${skip}${next}</div>`;
   };
 
   // ---- password step -----------------------------------------------------------------------------------
@@ -92,12 +92,12 @@ export function render(ctx, info, opts = {}) {
     if (run.status.password === 'done')
       return `
       <div class="flex-1 min-h-0 flex flex-col" data-wizard="password" data-pw-done>
-        <div class="scroll-y flex-1 min-h-0 p-3 flex flex-col gap-4">${header()}${intro()}
+        <div class="scroll-y flex-1 min-h-0 p-4 flex flex-col gap-4">${header()}${intro()}
           <div class="card-border"><div class="flex items-center gap-3 p-4">${icon('check', { size: 28, stroke: 3, class: 'text-status-run-ink shrink-0' })}<span class="text-body">${esc(ctx.t('wizard.pwDone', { name: u?.name ?? '' }))}</span></div></div>
         </div>${footer()}
       </div>`;
     return `
-      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-3 pt-3 land:pt-1.5" data-wizard="password" data-phase="${pw.phase}">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 land:gap-1 px-4 pt-3 land:pt-1.5" data-wizard="password" data-phase="${pw.phase}">
         <div class="land:hidden flex flex-col gap-2">${header()}</div>
         ${renderPwHeading({ label: ctx.t(`wizard.pw.${pw.phase}`, { name: u?.name ?? '' }), error: pw.error })}
         <div data-pw-host>${renderPasswordField({ value: masked(pw[pw.phase]), shown: pw.show, modeLabel: pw.keyMode === 'num' ? 'ABC' : '123', errorLine: false })}</div>
@@ -122,7 +122,7 @@ export function render(ctx, info, opts = {}) {
   // landscape: what the step is for on the left, the rows scrolling on the right
   const frame = (key, rows) => `
       <div class="flex-1 min-h-0 flex flex-col" data-wizard="${key}">
-        <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-4 land:gap-5 p-3 land:pb-2">
+        <div class="flex-1 min-h-0 flex flex-col land:flex-row gap-4 land:gap-5 p-4 land:pb-2">
           <div class="flex flex-col gap-4 land:gap-3 land:w-[38%] shrink-0 land:min-h-0 land:overflow-y-auto">${header()}${intro()}</div>
           <div class="scroll-y flex-1 min-h-0 flex flex-col gap-3" data-scroll>${rows}</div>
         </div>

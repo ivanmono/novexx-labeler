@@ -80,7 +80,7 @@ export function render(ctx, { arg }) {
       icon: canCreate ? 'files' : 'lock',
     });
     return `
-      <div class="px-3 pt-2 pb-8 land:pb-3 border-t border-line-soft flex flex-col gap-2" data-backup-actions>
+      <div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft flex flex-col gap-2" data-backup-actions>
         <div class="text-label text-muted truncate px-1 min-h-6 land:hidden" data-selection>${
           file
             ? `${esc(ctx.t(`backup.kind.${kindOf(file.name)}`))} · ${esc(file.name)}`
@@ -95,12 +95,12 @@ export function render(ctx, { arg }) {
 
   const browseView = () => {
     if (!usbIn())
-      return `<div class="flex-1 min-h-0 flex flex-col justify-center px-3" data-backup data-no-usb>${renderFileBrowser({ path, entries: [], usb: false })}</div>`;
+      return `<div class="flex-1 min-h-0 flex flex-col justify-center px-4" data-backup data-no-usb>${renderFileBrowser({ path, entries: [], usb: false })}</div>`;
     const entries = listFolder(ctx.store.get('usb'), path);
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-backup>
         <div class="scroll-hint flex-1 min-h-0">
-          <div class="scroll-y h-full px-3 pt-3" data-scroll>${renderFileBrowser({ path, entries, selected })}</div>
+          <div class="scroll-y h-full px-4 pt-4" data-scroll>${renderFileBrowser({ path, entries, selected })}</div>
         </div>
         ${footer()}
       </div>`;
@@ -123,7 +123,7 @@ export function render(ctx, { arg }) {
   };
 
   const nameView = () => `
-      <div class="flex-1 min-h-0 flex flex-col px-3 pt-3 gap-3 land:gap-2" data-backup-name>
+      <div class="flex-1 min-h-0 flex flex-col px-4 pt-3 gap-3 land:gap-2" data-backup-name>
         <div class="t-caption text-muted px-1">${esc(ctx.t('backup.fileName'))} · ${esc(path.join(' › '))}</div>
         <div class="pressable" data-action="editName" data-name-field>${renderTextField({ value: stem, error: nameError(), wrap: true })}</div>
         ${
@@ -138,7 +138,7 @@ export function render(ctx, { arg }) {
       </div>`;
 
   const runView = () => `
-      <div class="flex-1 min-h-0 flex flex-col justify-center px-3" data-backup-run>
+      <div class="flex-1 min-h-0 flex flex-col justify-center px-4" data-backup-run>
         ${renderProgressResult({
           state: 'running',
           title: ctx.t(job.op === 'create' ? 'backup.running.create' : 'backup.running.load'),
@@ -149,7 +149,7 @@ export function render(ctx, { arg }) {
       </div>`;
 
   const resultView = () => `
-      <div class="flex-1 min-h-0 overflow-y-auto flex flex-col px-3 py-3 [&>*]:my-auto" data-backup-result="${result.ok ? 'ok' : 'failed'}">
+      <div class="flex-1 min-h-0 overflow-y-auto flex flex-col px-4 py-4 [&>*]:my-auto" data-backup-result="${result.ok ? 'ok' : 'failed'}">
         ${renderProgressResult({
           state: result.ok ? 'success' : 'failure',
           title: result.title,

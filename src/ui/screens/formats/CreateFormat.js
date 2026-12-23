@@ -63,7 +63,7 @@ export function render(ctx, info) {
     branch: node.branch,
     html: `
       <div class="flex-1 min-h-0 flex flex-col" data-create-format>
-        <div class="px-3 pt-3 flex flex-col gap-1 mt-auto">
+        <div class="px-4 pt-3 flex flex-col gap-1 mt-auto">
           <div class="t-caption text-muted px-1 land:hidden">${esc(ctx.t('format.name'))}</div>
           <!-- landscape: the overwrite offer sits beside the field so the keyboard keeps its room -->
           <div class="flex flex-col land:flex-row land:items-start gap-2">
@@ -72,7 +72,7 @@ export function render(ctx, info) {
           </div>
           <div class="text-label text-muted px-1 land:hidden" data-hint>${esc(ctx.t('format.createHint', { n: ids.length }))}</div>
         </div>
-        <div class="px-3 pt-2 pb-8 land:pb-3" data-keys></div>
+        <div class="px-4 pt-2 pb-8 land:pb-3" data-keys></div>
       </div>`,
     mount(el) {
       const field = el.querySelector('[data-entry]');
