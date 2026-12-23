@@ -30,6 +30,7 @@ export const DECORATION = [
   ['.slider__ticks span', 'tick marks; value, minimum and maximum are written out'],
   ['.slider__thumb-inner', 'inside of the thumb, measured with it as one shape'],
   ['.sheet__grip', 'grip mark; the sheet closes with its close button'],
+  ['.start-spill, .start-bloom', 'light around the start button; the state is written below it'],
 ];
 
 /** Findings that stay: { kind, match(issue), reason }. */
@@ -108,13 +109,24 @@ export async function audit(page, { root = 'body', kinds = ['text'] } = {}) {
         const far = Math.max(at(r.left, r.top), at(r.right, r.top), at(r.left, r.bottom), at(r.right, r.bottom));
         return [near, far].map((t) => stops[0].map((v, i) => v + (stops[1][i] - v) * t));
       };
+      /** Background layers behind the content, bottom first. A layer that only shows as the border
+       *  (clipped to the border box under one clipped to the padding box) is left out. */
+      const layersOf = (cs) => {
+        const layers = cs.backgroundImage.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient\(|url\(|none)/);
+        const clips = cs.backgroundClip.split(/,\s*/);
+        const clip = (i) => clips[i % clips.length];
+        const inner = layers.some((_, i) => clip(i) === 'padding-box');
+        return layers.filter((_, i) => !(inner && clip(i) === 'border-box')).reverse();
+      };
       const paint = (n, under, rect) => {
         const cs = getComputedStyle(n);
         const op = opacityOf(n);
         const col = fade(rgba(cs.backgroundColor), op);
         let out = col[3] > 0 ? under.map((u) => over(col, u)) : under;
-        const stops = radialAt(cs.backgroundImage, colours(cs.backgroundImage), rect);
-        if (stops.length) out = out.flatMap((u) => stops.map((s) => over(fade(s, op), u)));
+        for (const layer of layersOf(cs)) {
+          const stops = radialAt(layer, colours(layer), rect);
+          if (stops.length) out = extremes(out.flatMap((u) => stops.map((s) => over(fade(s, op), u))));
+        }
         return extremes(out);
       };
       /** Colours behind the content of `el` (its own background included): darkest and lightest. */

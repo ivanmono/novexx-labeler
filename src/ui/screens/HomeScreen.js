@@ -11,7 +11,10 @@ import { renderButton } from '../components/Button.js';
 import { statusOf } from '../shell/StatusBar.js';
 import { isLandscape, onDisplayChange } from '../../core/theme.js';
 import { formatParamValue, paramLabel, relTime } from '../format.js';
-import { esc, onAction, cx } from '../html.js';
+import { esc, onAction, cx, el as parse } from '../html.js';
+import { morph } from '../morph.js';
+import { fitAll } from '../fit.js';
+import { START_SPILL, renderStartLight } from '../components/StartLight.js';
 import { confirmAction } from '../components/ConfirmDialog.js';
 import { errorText } from '../../core/errorlog.js';
 import { currentLanguage } from '../../core/i18n.js';
@@ -35,7 +38,7 @@ export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape
           <div class="${cx('h-full p-3 min-h-[114px] land:min-h-0 flex items-center gap-3', tight && 'land:py-2.5')}">
             ${node ? icon(node.icon, { size: 32, class: `text-branch-${node.branch ?? 'settings'} shrink-0` }) : ''}
             <span class="min-w-0 flex-1 flex flex-col gap-1 land:gap-0.5">
-              <span class="${cx('text-body land:text-body-lg font-semibold', tight && landscape ? 'truncate' : 'line-clamp-2')}" data-fit="${tight && landscape ? 15 : 17}" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
+              <span class="${cx('text-body land:text-body-lg font-medium', tight && landscape ? 'truncate' : 'line-clamp-2')}" data-fit="${tight && landscape ? 15 : 17}" data-fit-group="quick">${esc(paramLabel(ctx, p))}</span>
               <span class="block t-param font-bold text-body text-brand-hi truncate" data-fit="16" data-quick-value="${p.id}">${esc(formatParamValue(ctx, p))}</span>
             </span>
           </div>
@@ -50,12 +53,14 @@ export function renderQuickEmpty(ctx, { landscape = isLandscape() } = {}) {
 export function renderStartButton(ctx, machine, level) {
   const st = statusOf(machine);
   const running = machine.state === 'run';
-  // running, warning and alarm glow pulses (DT-46): drawn by .home__run[data-pulse] instead of a shadow class
+  // running, warning and alarm glow: drawn by .home__run[data-pulse]; warning and alarm pulse (DT-46)
   const pulse =
     st.key === 'alarm' ? 'error' : st.key === 'warning' ? 'warning' : running ? 'run' : null;
-  const glow = pulse ? '' : 'shadow-glow-brand';
   const disabled = st.key === 'alarm' || st.key === 'booting';
   const locked = level < 1 && !running;
+  // the light around the button (DT-89): it circles only in the running state
+  const light = { run: 'run', pause: 'pause', standby: 'pause', warning: 'warning', alarm: 'alarm' }[st.key] ??
+    (st.key !== 'ready' ? 'off' : locked ? 'locked' : 'ready');
   const machineKey = running ? 'run' : st.key === 'alarm' ? 'alarm' : 'ready';
   // the icon takes the state colour with the glow (DT-41); otherwise brand, or muted when locked
   const tone =
@@ -68,9 +73,10 @@ export function renderStartButton(ctx, machine, level) {
           : locked
             ? 'text-muted'
             : 'text-brand-hi';
-  return `<button type="button" class="${cx('home__run pressable shrink-0 grid place-items-center rounded-pill size-36 card-border card-border--strong', glow)}" data-action="toggle" aria-label="${esc(ctx.t(running ? 'home.pause' : 'home.start'))}" ${disabled ? 'aria-disabled="true"' : ''} ${pulse ? `data-pulse="${pulse}"` : ''} data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}">
-            <span class="grid place-items-center rounded-pill size-full ${tone}">${icon(running ? 'pause' : 'play', { size: 64 })}</span>
+  const button = `<button type="button" class="home__run pressable shrink-0 grid place-items-center rounded-pill size-36 card-border card-border--strong" data-action="toggle" aria-label="${esc(ctx.t(running ? 'home.pause' : 'home.start'))}" ${disabled ? 'aria-disabled="true"' : ''} ${pulse ? `data-pulse="${pulse}"` : ''} data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}">
+            <span class="home__face grid place-items-center rounded-pill size-full ${tone}">${START_SPILL}${icon(running ? 'pause' : 'play', { size: 64 })}</span>
           </button>`;
+  return renderStartLight(button, light);
 }
 
 /** Machine-state pill under the start control (Figma StatePill · State). */
@@ -97,7 +103,7 @@ export function render(ctx) {
     // device name and type · serial: top right in portrait, under the start column in landscape (DT-34);
     // in landscape the logo joins that column and the whole group is centred vertically (DT-39)
     const machineData = (cls) =>
-      `<div class="${cx('min-w-0 max-w-full flex flex-col gap-1', cls)}"><div class="text-body-sm font-semibold leading-tight ${name.length > 20 ? '[overflow-wrap:anywhere] line-clamp-2' : 'truncate'} max-w-full" data-fit="16" data-device-name>${esc(name)}</div><div class="text-label text-muted truncate max-w-full">${esc(`${m.identity.type} · ${m.identity.serial}`)}</div></div>`;
+      `<div class="${cx('min-w-0 max-w-full flex flex-col gap-1', cls)}"><div class="text-body-sm font-medium leading-tight ${name.length > 20 ? '[overflow-wrap:anywhere] line-clamp-2' : 'truncate'} max-w-full" data-fit="16" data-device-name>${esc(name)}</div><div class="text-label text-muted truncate max-w-full">${esc(`${m.identity.type} · ${m.identity.serial}`)}</div></div>`;
     return `
       <div class="home flex-1 min-h-0 flex flex-col land:grid land:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] land:grid-rows-[auto_minmax(0,1fr)_auto] select-none" data-home data-state="${st.key}">
         <div class="home__top flex items-center justify-between gap-6 px-6 py-2 land:hidden">
@@ -115,7 +121,7 @@ export function render(ctx) {
         ${
           nErr || nWarn
             ? `
-        <button type="button" class="${cx('home__banner land:col-span-2 pressable flex items-center gap-3 px-4 min-h-touch-row border-t text-body-sm font-semibold', nErr ? 'bg-status-error/15 border-status-error/40 text-status-error-ink' : 'bg-status-warning/15 border-status-warning/40 text-status-warning-ink')}" data-action="errors">
+        <button type="button" class="${cx('home__banner land:col-span-2 pressable flex items-center gap-3 px-4 min-h-touch-row border-t text-body-sm font-medium', nErr ? 'bg-status-error/15 border-status-error/40 text-status-error-ink' : 'bg-status-warning/15 border-status-warning/40 text-status-warning-ink')}" data-action="errors">
           ${icon('alarm', { size: 24 })}<span class="flex-1 text-left">${esc([nErr ? ctx.t(nErr === 1 ? 'home.errorsOne' : 'home.errors', { n: nErr }) : '', nWarn ? ctx.t(nWarn === 1 ? 'home.warningsOne' : 'home.warnings', { n: nWarn }) : ''].filter(Boolean).join(' · '))}</span><span class="t-caption">${esc(ctx.t('home.showErrors'))}</span>
         </button>`
             : ''
@@ -214,8 +220,10 @@ export function render(ctx) {
       });
       const refresh = () => {
         const wasOpen = !!overlay;
-        el.innerHTML = draw();
-        overlay = null;
+        closeOverlay();
+        // patched in place, so the start button's light keeps its position (DT-89)
+        morph(el.querySelector('[data-home]'), parse(draw()));
+        fitAll(el);
         if (
           wasOpen &&
           (ctx.store.get('machine').errors.length || ctx.store.get('machine').warnings.length)

@@ -873,6 +873,21 @@ Open for the designer: level badge in dark, white on orange 3.0:1 and on purple 
 Where: `src/styles/tokens.css`, `src/styles/components.css`, field, list, button, toast and switch components
 Status: code (Figma variables to update in the Figma pass; new: brand-mark, control-line, track, status-error-fill, level inks)
 
+## DT-89 · Start button light, Barlow Condensed, domed role circle (2026-12-22, P4-15, chat)
+
+Source: chat; settled in 16 rounds on a standalone test page
+Change, start button (replaces the breathing glow of DT-46 while running):
+- Running: a comet of light circles the button once in 4 s, with a second light on the button's inner edge in step with it. It stops where it is on pause and goes on from there. The button is a softly domed knob.
+- Ready, locked, warning, alarm: a still 2 px ring. On warning and alarm it pulses with the glow at the DT-46 tempo; the button's own border there is 1.5 px (was 4 px dark, 3 px light) and the halo a little softer.
+- Home screen while running: soft green light behind the button, a slow light along the top edge of the quicklink cards, the nav bar line fades slowly up and down. Reduced motion stops all of it.
+Change, font: Barlow Condensed (SIL OFL, self-hosted) replaces Figtree, drawn at 108 % through `size-adjust`, so type tokens keep their values. Medium (500) replaces semibold; titles and level numbers stay bold; Ioskeley Mono values are unchanged.
+Change, role circle in the nav bar (L0 to L4): gradient from the level colour to a darker tone, 2 px edge lit from above, same size. The level marks in the user lists stay flat.
+After the merge with DT-90 to DT-92 (2026-12-23): the taller capitals moved a few icons and labels more than 1 px off the middle. Back and Menu (portrait) stand 1 px higher; the warning icon on Speed Test, IO-Test and the progress view stand 1 px lower, the save icon on "Overwrite instead" half a pixel.
+Technical: only transform and opacity animate. The home screen now updates in place (`src/ui/morph.js`) instead of being rebuilt, so the light keeps its position.
+Where: `components/StartLight.js`, `styles/start-light.css`, `styles/fonts.css`, `styles/components.css`, `styles/tokens.css`, `HomeScreen.js`, `src/ui/morph.js`
+Status: code (Figma: font, start button and role circle to update with the deferred Figma pass; real panel not checked, P4-14)
+
+
 ## DT-90 · Layout: message banner in landscape, broken words, moving screen (2026-12-22, P4-11)
 
 Source: plan P4-11, layout check on the states it did not visit before

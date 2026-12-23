@@ -162,12 +162,10 @@
     color: var(--hmi-on-brand);
   }
 
-  /* running / warning / alarm: the state glow breathes (DT-46). The glow sits on a pseudo-element
+  /* running: a soft, steady glow under the circling light (DT-89, start-light.css). Warning / alarm:
+     the state glow pulses (DT-46) around a thin border. The glow sits on a pseudo-element
      and only its opacity animates, so the GPU composites it instead of repainting the 140 px halo
      every frame (docx §3: basic animations only). */
-  .home__run[data-pulse] {
-    position: relative;
-  }
   .home__run[data-pulse]::after {
     content: '';
     position: absolute;
@@ -178,7 +176,9 @@
     will-change: opacity;
   }
   .home__run[data-pulse='run']::after {
+    inset: -12px;
     box-shadow: var(--hmi-glow-run);
+    animation: none;
   }
   .home__run[data-pulse='warning']::after {
     box-shadow: var(--hmi-glow-warning);
@@ -209,7 +209,7 @@
 
   /* ---- type helpers ------------------------------------------------------- */
   .t-caption {
-    @apply text-caption font-semibold uppercase tracking-[0.08em]; /* 0.15em at 13 px; tighter at 18 px (DT-15) */
+    @apply text-caption font-medium uppercase tracking-[0.08em]; /* 0.15em at 13 px; tighter at 18 px (DT-15) */
   }
   .t-param {
     @apply font-mono font-semibold;
@@ -243,10 +243,50 @@
   .nav-bar__user {
     min-height: var(--spacing-touch);
   }
+  /* the taller capitals of Barlow Condensed set icon and caption 1.4 px too low (DT-89) */
+  [data-orientation^='portrait'] .nav-bar__btn {
+    padding-bottom: 2px;
+  }
   /* portrait: the level badge breaks out of the bar and sits on the state line (DT-06);
      screens keep 32 px clearance above the nav bar for it */
   .nav-bar__user {
     position: relative;
+  }
+  /* role circle (DT-89): a domed fill in the level colour with a thin edge lit from above. The fill
+     only gets darker than the level colour, less so under black text, so the number stays readable */
+  .nav-bar__badge {
+    --lv: var(--hmi-level-0);
+    --lv-shade: 66%;
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(160deg, var(--lv) 15%, color-mix(in srgb, var(--lv) var(--lv-shade), #14061e) 100%),
+      linear-gradient(
+        170deg,
+        color-mix(in srgb, var(--lv) 40%, #fff),
+        var(--lv) 45%,
+        color-mix(in srgb, var(--lv) 50%, #14061e)
+      );
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.45);
+  }
+  [data-theme='dark'] .nav-bar__badge.text-black {
+    --lv-shade: 78%;
+  }
+  [data-theme='light'] .nav-bar__badge {
+    box-shadow: 0 2px 6px rgb(32 60 83 / 0.3);
+  }
+  .nav-bar[data-level='1'] .nav-bar__badge {
+    --lv: var(--hmi-level-1);
+  }
+  .nav-bar[data-level='2'] .nav-bar__badge {
+    --lv: var(--hmi-level-2);
+  }
+  .nav-bar[data-level='3'] .nav-bar__badge {
+    --lv: var(--hmi-level-3);
+  }
+  .nav-bar[data-level='4'] .nav-bar__badge {
+    --lv: var(--hmi-level-4);
   }
   [data-orientation^='portrait'] .nav-bar__badge {
     position: absolute;
@@ -652,6 +692,10 @@
 /* placeholders and counters: the solid faint already is the quiet tone; 60 % of it fell to 1.7:1 */
 .text-faint\/60 {
   color: var(--hmi-text-faint);
+}
+/* Ioskeley Mono has no medium weight: values keep semibold where a medium label style meets them (DT-89) */
+.t-param.font-medium {
+  font-weight: 600;
 }
 /* Menu before login stays dimmed, but readable (it still leads to the login) */
 .nav-bar__btn.opacity-60 {

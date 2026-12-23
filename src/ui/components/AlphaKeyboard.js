@@ -21,7 +21,7 @@ export function renderTextField({ value = '', placeholder = '', error = null, ma
         <span class="flex-1 t-param text-body-sm leading-[35px] ${wrap ? '[overflow-wrap:anywhere] land:truncate' : 'truncate'} ${value === '' ? 'text-faint/60' : 'text-text'}" data-fit="14" data-entry>${esc(value === '' ? placeholder : value)}</span>
         ${max ? `<span class="t-caption text-faint/60 shrink-0" data-count>${value.length}/${max}</span>` : ''}
       </div></div>
-      <div class="text-label text-status-error-ink font-semibold min-h-5 px-1 [overflow-wrap:anywhere]" data-error aria-live="polite">${esc(error ?? '')}</div>
+      <div class="text-label text-status-error-ink font-medium min-h-5 px-1 [overflow-wrap:anywhere]" data-error aria-live="polite">${esc(error ?? '')}</div>
     </div>`;
 }
 

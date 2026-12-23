@@ -26,6 +26,7 @@ export const EXCEPTIONS = [
   { kind: 'line', icon: 'useradd', most: 2.5, why: 'icon drawing: the person stands low in its 24 px box' },
   { kind: 'line', icon: 'usb', most: 2, why: 'icon drawing: the plug stands low in its 24 px box' },
   { kind: 'line', icon: 'chevron', path: /action=template/, most: 1.5, why: 'the ParamID beside it is set in the code font, whose digits stand 1 px higher in the line' },
+  { kind: 'edge', side: 'text', path: /action=openUser/, most: 2, why: 'user list: the level is centred in its round badge, and "L1" is narrower than "L2" to "L4"' },
   { kind: 'margin', side: 'left', path: /quicklinks/, most: 400, why: 'landscape Home: the start column stands to the left of the cards (DT-11, DT-34)' },
   { kind: 'margin', side: 'right', path: /mgmt=/, most: 400, why: 'landscape, account of another administrator: no parameter lists, so the right column is empty' },
 ];

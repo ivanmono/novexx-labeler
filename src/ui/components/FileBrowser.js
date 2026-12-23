@@ -25,7 +25,7 @@ export function renderPathBar(path = []) {
   const parts = shown
     .map(
       (p, i) =>
-        `<span class="${i === shown.length - 1 ? 'min-w-0 text-text font-semibold [overflow-wrap:anywhere]' : 'max-w-[28%] shrink-0 truncate text-muted'}">${esc(p)}</span>`,
+        `<span class="${i === shown.length - 1 ? 'min-w-0 text-text font-medium [overflow-wrap:anywhere]' : 'max-w-[28%] shrink-0 truncate text-muted'}">${esc(p)}</span>`,
     )
     .join('<span class="text-faint" aria-hidden="true">›</span>');
   return `<div class="path-bar card-border" data-cmp="PathBar" data-cmp-props="State=default"><div class="flex items-center gap-3 px-4 py-2 min-h-touch-row">

@@ -146,7 +146,7 @@ export function render(ctx, { arg }, nodeOverride = null) {
         (n) =>
           `<button type="button" class="pressable w-full text-left flex items-center gap-3 px-4 min-h-touch-row" data-action="goto" data-id="${esc(n.id)}">
             <span class="text-label text-muted">${esc(ctx.t('list.seeAlso'))}</span>
-            <span class="text-body font-semibold flex-1 truncate text-branch-${esc(n.branch)}">${esc(ctx.t(`screen.${n.id}`))}</span>
+            <span class="text-body font-medium flex-1 truncate text-branch-${esc(n.branch)}">${esc(ctx.t(`screen.${n.id}`))}</span>
             ${'<svg class="icon shrink-0 text-faint" width="22" height="22" aria-hidden="true"><use href="#icon-chevron"></use></svg>'}
           </button>`,
       )

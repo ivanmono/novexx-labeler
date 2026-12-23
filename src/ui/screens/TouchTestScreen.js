@@ -28,7 +28,7 @@ import {
 const STORE_KEY = 'hmi.touchtest';
 const PASSES = 2;
 const SIZE_TRIALS = 6;
-const BIG = 'min-h-[84px] px-5 rounded-md text-body-lg font-semibold pressable';
+const BIG = 'min-h-[84px] px-5 rounded-md text-body-lg font-medium pressable';
 const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 const signed = (v) => `${v >= 0 ? '+' : '−'}${f1(Math.abs(v))}`;
 
@@ -116,7 +116,7 @@ export function mountTouchTest({ onClose }) {
           <div>Viewport ${esc(d.viewport)} · DPR ${esc(d.dpr)} · screen ${esc(d.screen)} · ${esc(d.maxTouchPoints)} touch points</div>
           <div>Assumed display 4.3" 800 × 480: ${f1(PX_PER_MM)} px/mm (60 px = ${f1(toMm(60))} mm, 48 px = ${f1(toMm(48))} mm)</div>
           <div data-tt-last>Last pointer: ${esc(last.type)} · contact ${Math.round(last.w)}×${Math.round(last.h)} px</div>
-          ${scaled ? '<div class="text-status-error-ink font-semibold">Not 1:1 with the 800 × 480 panel (expected viewport 480×800 or 800×480 at DPR 1): the browser scales CSS pixels, so everything renders smaller or larger than designed. Fine on a desktop browser; on the device, check the browser zoom / scale factor.</div>' : ''}
+          ${scaled ? '<div class="text-status-error-ink font-medium">Not 1:1 with the 800 × 480 panel (expected viewport 480×800 or 800×480 at DPR 1): the browser scales CSS pixels, so everything renders smaller or larger than designed. Fine on a desktop browser; on the device, check the browser zoom / scale factor.</div>' : ''}
         </div>
         <button type="button" class="${BIG} bg-brand text-on-brand text-left" data-tt="accuracy">Accuracy<span class="block text-label font-normal">${9 * PASSES} crosshairs over the whole panel: is the touch mapped correctly?</span></button>
         <button type="button" class="${BIG} bg-surface-2 text-left" data-tt="sizes">Sizes<span class="block text-label font-normal text-muted">${SIZES_MM.length * SIZE_TRIALS} buttons from 5 to 12 mm: which size is hit reliably?</span></button>
@@ -154,7 +154,7 @@ export function mountTouchTest({ onClose }) {
           <line x1="0" y1="30" x2="60" y2="30" stroke="currentColor" stroke-width="2"/><line x1="30" y1="0" x2="30" y2="60" stroke="currentColor" stroke-width="2"/>
           <circle cx="30" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         <div class="absolute inset-x-0 text-center pointer-events-none" style="top:${textY}">
-          <div class="text-title font-semibold">${samples.length + 1} / ${queue.length}</div>
+          <div class="text-title font-medium">${samples.length + 1} / ${queue.length}</div>
           <div class="text-body text-muted">Tap the centre of the cross</div>
         </div>
         <span class="absolute size-3 -ml-1.5 -mt-1.5 rounded-pill bg-status-error hidden" data-tt-dot></span>`,
@@ -202,7 +202,7 @@ export function mountTouchTest({ onClose }) {
         <dt class="text-muted">Drift</dt><dd>${f1(s.drift)} mm while pressed (median)</dd>
         <dt class="text-muted">Pointer</dt><dd>${esc(last.type)} · contact ${Math.round(last.w)}×${Math.round(last.h)} px</dd>
       </dl>
-      <div class="text-body font-semibold" data-tt-verdict="${s.verdict}">${esc(VERDICT_TEXT[s.verdict])}</div>`,
+      <div class="text-body font-medium" data-tt-verdict="${s.verdict}">${esc(VERDICT_TEXT[s.verdict])}</div>`,
       accuracy,
     );
   }
@@ -225,10 +225,10 @@ export function mountTouchTest({ onClose }) {
         'sizes',
         `
         <div class="absolute inset-x-0 text-center pointer-events-none" style="top:${textY}">
-          <div class="text-title font-semibold">${samples.length + 1} / ${queue.length}</div>
+          <div class="text-title font-medium">${samples.length + 1} / ${queue.length}</div>
           <div class="text-body text-muted">Tap the button</div>
         </div>
-        <button type="button" class="absolute rounded-sm bg-brand text-on-brand text-label font-semibold pressable" style="left:${cx - px / 2}px;top:${cy - px / 2}px;width:${px}px;height:${px}px" data-tt-button="${mm}">${mm}</button>`,
+        <button type="button" class="absolute rounded-sm bg-brand text-on-brand text-label font-medium pressable" style="left:${cx - px / 2}px;top:${cy - px / 2}px;width:${px}px;height:${px}px" data-tt-button="${mm}">${mm}</button>`,
         {
           down(e) {
             const r = layer.querySelector('[data-tt-button]').getBoundingClientRect();
@@ -268,7 +268,7 @@ export function mountTouchTest({ onClose }) {
           .join('')}</tbody>
       </table>
       <div class="text-label text-muted">Today: primary targets 60 px = ${f1(toMm(60))} mm, list rows 48 px = ${f1(toMm(48))} mm. "Lost clicks": pressed inside, but the browser sent no click (the finger moved while pressing).</div>
-      <div class="text-body font-semibold" data-tt-verdict="${s.smallestSafe ?? 'none'}">${s.smallestSafe ? `Hit every time from ${s.smallestSafe} mm (${toPx(s.smallestSafe)} px) upwards.` : 'No size was hit every time: check the Accuracy test for a calibration fault.'}</div>`,
+      <div class="text-body font-medium" data-tt-verdict="${s.smallestSafe ?? 'none'}">${s.smallestSafe ? `Hit every time from ${s.smallestSafe} mm (${toPx(s.smallestSafe)} px) upwards.` : 'No size was hit every time: check the Accuracy test for a calibration fault.'}</div>`,
       sizes,
     );
   }

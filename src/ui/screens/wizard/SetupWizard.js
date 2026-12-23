@@ -69,7 +69,7 @@ export function render(ctx, info, opts = {}) {
         <p class="text-label text-muted leading-snug" data-step-purpose>${esc(ctx.t(`wizard.${step.key}.purpose`))}</p>
         ${
           step.params && isMandatory(step)
-            ? `<p class="text-label font-semibold text-status-warning-ink" data-required>${esc(ctx.t('wizard.required', { list: step.params.filter((p) => p.mandatory).map((p) => paramLabel(ctx, ctx.param(p.id))).join(', ') }))}</p>`
+            ? `<p class="text-label font-medium text-status-warning-ink" data-required>${esc(ctx.t('wizard.required', { list: step.params.filter((p) => p.mandatory).map((p) => paramLabel(ctx, ctx.param(p.id))).join(', ') }))}</p>`
             : ''
         }
       </div>`;
@@ -79,7 +79,7 @@ export function render(ctx, info, opts = {}) {
     const next =
       step.key === 'summary'
         ? `<div class="${cx('grid', !canFinish(run) && 'opacity-40')}">${renderButton({ label: ctx.t('wizard.finish'), action: canFinish(run) ? 'finish' : 'finishBlocked', tone: 'primary', icon: 'check', iconStroke: 3 })}</div>`
-        : `<button type="button" class="pressable h-touch rounded-md bg-brand text-on-brand text-body font-semibold flex items-center justify-center gap-2" data-action="next" data-cmp="Button" data-cmp-props="Tone=primary,Icon=yes"><span>${esc(ctx.t('wizard.next'))}</span>${icon('chevron', { size: 24, stroke: 2 })}</button>`;
+        : `<button type="button" class="pressable h-touch rounded-md bg-brand text-on-brand text-body font-medium flex items-center justify-center gap-2" data-action="next" data-cmp="Button" data-cmp-props="Tone=primary,Icon=yes"><span>${esc(ctx.t('wizard.next'))}</span>${icon('chevron', { size: 24, stroke: 2 })}</button>`;
     return `<div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-3 gap-3" data-wizard-nav>${back}${skip}${next}</div>`;
   };
 
@@ -139,7 +139,7 @@ export function render(ctx, info, opts = {}) {
     const groups = summary(run, ctx.store.getParam);
     const fmt = (id, v) => formatParamValue(ctx, ctx.param(id), v);
     return frame('summary', `
-          <div class="card-border"><div class="flex items-center gap-3 px-4 py-3" data-sum="password"><span class="flex-1 text-label font-semibold">${esc(ctx.t('wizard.password.title'))}</span>${chip(run.status.password === 'done' ? 'changed' : 'open')}</div></div>
+          <div class="card-border"><div class="flex items-center gap-3 px-4 py-3" data-sum="password"><span class="flex-1 text-label font-medium">${esc(ctx.t('wizard.password.title'))}</span>${chip(run.status.password === 'done' ? 'changed' : 'open')}</div></div>
           ${groups
             .map(
               (g) => `<div class="card-border"><div class="py-1" data-sum="${g.key}">
@@ -156,7 +156,7 @@ export function render(ctx, info, opts = {}) {
               </div></div>`,
             )
             .join('')}
-          ${canFinish(run) ? '' : `<p class="text-label text-status-warning-ink font-semibold px-1" data-finish-blocked>${esc(ctx.t('wizard.finishBlocked'))}</p>`}`);
+          ${canFinish(run) ? '' : `<p class="text-label text-status-warning-ink font-medium px-1" data-finish-blocked>${esc(ctx.t('wizard.finishBlocked'))}</p>`}`);
   };
 
   const view = () => {

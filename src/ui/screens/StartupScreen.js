@@ -22,7 +22,7 @@ export function render(ctx) {
     html: `
       <div class="startup flex-1 flex flex-col items-center justify-center gap-8 p-8 text-center select-none" data-startup>
         <div class="startup__logo">${renderLogo(ctx, { size: 160 })}</div>
-        <div class="text-hero font-semibold [overflow-wrap:anywhere] line-clamp-2 w-full text-center" data-fit="24">${esc(name)}</div>
+        <div class="text-hero font-medium [overflow-wrap:anywhere] line-clamp-2 w-full text-center" data-fit="24">${esc(name)}</div>
         <div class="w-full max-w-[320px] flex flex-col gap-2">
           ${renderProgressBar({ value: m.bootProgress ?? 0, tone: m.bootError ? 'error' : 'brand' })}
           <div class="text-label text-muted" data-msg>${esc(ctx.t('startup.booting'))}</div>
@@ -39,7 +39,7 @@ export function render(ctx) {
           bar.parentElement.dataset.cmpProps = `Tone=${mm.bootError ? 'error' : 'brand'}`;
           if (mm.bootError) {
             bar.className = 'h-full rounded-pill bg-status-error';
-            msg.innerHTML = `<span class="text-status-error-ink font-semibold">${esc(ctx.t('startup.failed'))}</span><br>${esc(mm.bootError)}`;
+            msg.innerHTML = `<span class="text-status-error-ink font-medium">${esc(ctx.t('startup.failed'))}</span><br>${esc(mm.bootError)}`;
           } else if (mm.bootLong) msg.textContent = ctx.t('startup.stillStarting');
           else msg.textContent = ctx.t('startup.booting');
         },
