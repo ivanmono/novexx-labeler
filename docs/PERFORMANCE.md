@@ -39,7 +39,7 @@ Not done: preloading the fonts. First load is far below its target; see the live
 
 ## Live website (2026-12-24)
 
-https://novexx-labeler.vercel.app, single user, median of 3 loads, CPU not slowed. It served the version **before** the fixes (same script file as the baseline build).
+https://novexx-labeler.vercel.app, single user, median of 3 loads, CPU not slowed. The table shows the version **before** the fixes (same script file as the baseline build).
 
 | | Office line | Slow 4G (simulated: 1.6 Mbit/s, 150 ms) |
 |---|---|---|
@@ -47,13 +47,15 @@ https://novexx-labeler.vercel.app, single user, median of 3 loads, CPU not slowe
 | Home usable, reload | 0.15 s | 0.57 s |
 | Parameter values visible (Ioskeley Mono loaded) | 0.31 s | 2.4 s |
 
+After the fixes were deployed the same day (`1f3d79c`): first visit 0.29 s / 1.4 s, reload 0.13 s / 0.58 s, parameter values visible on slow 4G after 2.0 s; the first visit downloads about 246 KB instead of 304 KB.
+
 - Compression (Brotli) is on, and files come from Vercel's cache.
 - **Caching can be better:** files in `assets/` are sent with `max-age=0, must-revalidate`, so the browser asks for each one again on every visit. Their names change with their content, so they can be kept for a year. Suggested `vercel.json`, not applied:
 
   ```json
   { "headers": [{ "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }] }
   ```
-- The source map is not readable there (the server answers 403).
+- Source maps: not readable before (403), no longer deployed now (404).
 - Preloading the bold Ioskeley Mono font would only help first visits on slow lines; not needed for the panel.
 
 ## Open
@@ -61,7 +63,7 @@ https://novexx-labeler.vercel.app, single user, median of 3 loads, CPU not slowe
 - **Start light on the panel.** To our knowledge the i.MX93 has no 3D GPU, so its much slower cores have to draw the light. Versions compared on the PC on 2026-12-24: as built about 9 %, 30 steps per second with a still glow about 4 % (**in the app**), steady ring without motion about 0.5 %. If the panel still struggles, take the steady ring.
 - **Warning and alarm.** The pulsing ring still draws 60 frames per second, 7–8 % on the PC. Left as designed, because these states are short and must be noticed.
 - **Transitions.** The ticket allows 150 ms; the start light fades in and out over 400 ms (`start-light.css`, DT-89). Left as designed.
-- **Live website.** Cache header (below), and repeat the check after the fixes are deployed.
+- **Live website.** Cache header, suggested above, not applied.
 
 ## How to repeat
 

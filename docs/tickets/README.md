@@ -146,7 +146,7 @@ Separate tasks since 2026-12-22, created with `node scripts/redmine-questions.mj
 | [G4-3](G4-3.md)     | **Gate: German, touch targets, states, performance**    | -    | todo   |
 | [P4-04](P4-04.md)   | Touch target audit                                      | S    | in progress   |
 | [P4-05](P4-05.md)   | Empty, loading, error states audit                      | M    | todo   |
-| [P4-06](P4-06.md)   | Performance budget                                      | S    | in progress |
+| [P4-06](P4-06.md)   | Performance budget                                      | S    | done   |
 | [P4-07](P4-07.md)   | Accessibility basics                                    | S    | todo   |
 | [P4-08](P4-08.md)   | Screenshot matrix baseline                              | S    | todo   |
 | [P4-09a](P4-09a.md) | Figma: light-theme portrait frames                      | L    | todo   |
