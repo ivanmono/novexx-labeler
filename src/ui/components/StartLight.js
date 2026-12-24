@@ -68,6 +68,7 @@ const ORBIT = layer(
   'start-orbit',
   `<g class="start-orbit__glow">${glow}</g>${comet(300, 5.2)}${rim(190, 2)}`,
 );
+const ORBIT_EMPTY = layer('start-orbit', '');
 
 /** Light that falls from the comet onto the button's face; goes inside the face, under the icon. */
 export const START_SPILL = '<span class="start-spill" aria-hidden="true" data-static></span>';
@@ -77,7 +78,9 @@ export const START_SPILL = '<span class="start-spill" aria-hidden="true" data-st
  * @param {string} button markup of the button
  * @param {'run'|'pause'|'ready'|'locked'|'warning'|'alarm'|'off'} light
  * @param {string} [attrs] attributes for the root (the Figma component marker)
+ * @param {{ shapes?: boolean }} [opts] shapes false: only the empty `data-static` layers, for patching a
+ *   button that is already on the page; its 1,000 shapes never change (P4-06)
  */
-export function renderStartLight(button, light, attrs = '') {
-  return `<div class="start-stage shrink-0" data-light="${light}" ${attrs}><span class="start-bloom" aria-hidden="true" data-static></span>${button}${RING}${ORBIT}</div>`;
+export function renderStartLight(button, light, attrs = '', { shapes = true } = {}) {
+  return `<div class="start-stage shrink-0" data-light="${light}" ${attrs}><span class="start-bloom" aria-hidden="true" data-static></span>${button}${RING}${shapes ? ORBIT : ORBIT_EMPTY}</div>`;
 }

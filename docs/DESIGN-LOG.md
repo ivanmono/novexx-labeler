@@ -476,7 +476,7 @@ Status: both (2026-11-10; Figma landscape NavBar variants set to match the desig
 Source: chat — "Download this font and use it instead Fira Code: https://ahatem.github.io/IoskeleyMono/"
 Change:
 - The monospace face for parameter values, codes, counters and the password field is Ioskeley Mono v2.2.0 (built on Iosevka; SIL OFL 1.1, like Fira Code). Figtree stays the text face.
-- Code: Regular / SemiBold / Bold from the release's web subset (Latin, punctuation, arrows, math; about 95 KB each) self-hosted in `src/assets/fonts/ioskeley-mono/` with the licence; `@fontsource/fira-code` removed. Token `--font-mono`.
+- Code: Regular / SemiBold / Bold from the release's web subset (Latin, punctuation, arrows, math; about 95 KB each; cut to the characters the HMI needs, 36 KB each, on 2026-12-24, P4-06) self-hosted in `src/assets/fonts/ioskeley-mono/` with the licence; `@fontsource/fira-code` removed. Token `--font-mono`.
 - Ioskeley is narrower than Fira Code, so values take less width at the same size.
 - Figma: the font has to be installed on the machine running Figma (desktop TTF, Normal / Hinted). Then `type/family/mono` switches to it and every mono text follows; the builder maps both names to that variable.
 Where: `src/styles/fonts.css`, `src/styles/app.css`, `src/styles/tokens.css`, `scripts/figma/build-frames.js`
@@ -1026,3 +1026,11 @@ Change: as drawn, the knob read 2.1:1 on amber in light and about 2:1 on teal in
 - The disabled amber switch follows. The switched-off state is unchanged.
 Where: `src/styles/tokens.css`, `src/styles/components.css`, `scripts/figma/serialize-dom.js`
 Status: both
+
+## DT-103 · Start light: lighter motion (2026-12-24, chat)
+
+Source: chat — "we need app to be as light as possible"; chosen from three versions side by side: "B, lighter"
+Change: while the machine runs, the light still circles once in 4 s, but in 30 steps per second. The glow behind the button (60 %), the light on the quicklink card edges (45 %) and the nav bar line stand still; before, they faded in and out (DT-89). Pause, warning and alarm are unchanged.
+Why: without a GPU the panel draws every frame on its processor. Measured on a PC: about 4 % of a core instead of about 9 % (docs/PERFORMANCE.md).
+Where: `src/styles/start-light.css`
+Status: code only; the still Figma frames show one moment of the light and are not compared yet; real panel not checked (P4-14)

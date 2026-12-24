@@ -64,12 +64,16 @@ export function renderStatusBar({ machine, getParam, session, orientation = layo
   </div>`;
 }
 
-/** Mount once; patches itself on store changes. */
+/** Mount once; redraws only when what it shows has changed: the machine slice changes every second (P4-06). */
 export function mountStatusBar(host, ctx) {
-  let current = el(renderStatusBar(snapshot(ctx)));
+  let html = renderStatusBar(snapshot(ctx));
+  let current = el(html);
   host.replaceWith(current);
   const rerender = () => {
-    const fresh = el(renderStatusBar(snapshot(ctx)));
+    const next = renderStatusBar(snapshot(ctx));
+    if (next === html) return;
+    html = next;
+    const fresh = el(html);
     current.replaceWith(fresh);
     current = fresh;
   };

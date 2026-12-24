@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Target display: 4.3", 800x480. Portrait = 480x800, landscape = 800x480.
 export default defineConfig({
   testDir: 'tests/e2e',
+  testIgnore: 'perf.spec.js', // measured on its own: npm run test:perf
   fullyParallel: true,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],

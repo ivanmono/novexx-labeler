@@ -1,6 +1,7 @@
 /* The start button's light and the screen's echo of it while the machine runs (DT-89).
    Motion means production: the light turns only while the machine runs and stops where it is
-   otherwise. Only transform and opacity animate. Markup: src/ui/components/StartLight.js */
+   otherwise. Without a GPU every frame costs processor time, so the light moves in 30 steps per second and
+   everything around it stands still (P4-06, DT-103). Markup: src/ui/components/StartLight.js */
 @layer components {
   .start-stage {
     --light: var(--raw-green-500);
@@ -123,7 +124,7 @@
   .start-spill {
     opacity: 0;
     transition: opacity 0.4s linear;
-    animation: start-orbit 4s linear infinite paused;
+    animation: start-orbit 4s steps(120) infinite paused; /* 30 steps per second */
     will-change: transform;
   }
   .start-orbit {
@@ -157,7 +158,7 @@
     }
   }
 
-  /* ---- echo on the home screen: soft light behind the button, a slow light on the card edges and
+  /* ---- echo on the home screen: soft light behind the button, a still light on the card edges and
      the nav bar's state line ---- */
   .home {
     overflow: clip; /* the light ends at the bars */
@@ -198,8 +199,7 @@
     );
   }
   .home [data-light='run'] .start-bloom {
-    animation: start-bloom 3s ease-in-out infinite alternate;
-    will-change: opacity;
+    opacity: 0.6;
   }
   .home__quick > .card-border {
     position: relative;
@@ -221,53 +221,11 @@
     background: linear-gradient(90deg, transparent, var(--raw-brand-500) 50%, transparent);
   }
   .home[data-state='run'] .home__quick > .card-border::before {
-    animation: start-edge 6s ease-in-out var(--edge-delay, 0.4s) infinite;
-    will-change: opacity;
+    opacity: 0.45;
   }
-  /* the cards nearer to the button light up first */
-  [data-orientation^='portrait'] .home__quick > .card-border:nth-child(n + 3),
-  [data-orientation^='landscape'] .home__quick > .card-border:is(:nth-child(1), :nth-child(4)) {
-    --edge-delay: 0.9s;
-  }
-  .hmi:has(.home[data-state='run']) .nav-bar__line {
-    animation: start-line 3s ease-in-out infinite alternate;
-    will-change: opacity;
-  }
-  @keyframes start-bloom {
-    from {
-      opacity: 0.3;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes start-edge {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    45% {
-      opacity: 0.95;
-    }
-  }
-  @keyframes start-line {
-    from {
-      opacity: 0.55;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .start-stage :is(.start-ring, .start-orbit, .start-spill),
-    .home [data-light='run'] .start-bloom,
-    .home[data-state='run'] .home__quick > .card-border::before,
-    .hmi:has(.home[data-state='run']) .nav-bar__line {
+    .start-stage :is(.start-ring, .start-orbit, .start-spill) {
       animation: none;
-    }
-    .home [data-light='run'] .start-bloom {
-      opacity: 0.6;
     }
   }
 }
