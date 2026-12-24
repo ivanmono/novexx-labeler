@@ -46,7 +46,7 @@ export function renderQuickCard(ctx, p, { tight = false, landscape = isLandscape
 }
 
 export function renderQuickEmpty(ctx, { landscape = isLandscape() } = {}) {
-  return `<div class="card-border opacity-50" data-cmp="QuicklinkCard" data-cmp-props="State=empty,Layout=${landscape ? 'row' : 'tile'}"><div class="p-3 min-h-[114px] land:min-h-0 flex flex-col justify-center gap-1"><div class="text-label text-muted">${esc(ctx.t('home.quicklinkEmpty'))}</div><div class="text-caption text-faint">${esc(ctx.t('home.quicklinkHint'))}</div></div></div>`;
+  return `<div class="card-border opacity-50" data-cmp="QuicklinkCard" data-cmp-props="State=empty,Layout=${landscape ? 'row' : 'tile'}"><div class="p-3 min-h-[114px] land:min-h-0 flex flex-col justify-center gap-1"><div class="text-label text-muted">${esc(ctx.t('home.quicklinkEmpty'))}</div><div class="text-caption tracking-[1px] text-faint">${esc(ctx.t('home.quicklinkHint'))}</div></div></div>`;
 }
 
 /** Start / pause control (Figma StartButton · Machine=ready|run|pause|warning|alarm × Locked=yes|no). */

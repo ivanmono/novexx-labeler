@@ -47,7 +47,7 @@ export function renderProgressResult(o) {
       : `${message ? `<p class="text-body text-text max-w-full [overflow-wrap:anywhere]">${esc(message)}</p>` : ''}
         ${
           state === 'failure' && steps.length
-            ? `<div class="w-full flex flex-col gap-2 text-left"><span class="t-caption text-muted">${esc(t('progress.nextSteps'))}</span><ol class="flex flex-col gap-1 list-decimal pl-6 text-body">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`
+            ? `<div class="w-full flex flex-col gap-2 text-left"><span class="t-caption text-muted">${esc(t('progress.nextSteps'))}</span><ol class="flex flex-col gap-1 list-decimal list-inside text-body">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`
             : ''
         }`;
   const buttons = actions.length

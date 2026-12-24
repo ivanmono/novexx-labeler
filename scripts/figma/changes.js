@@ -227,10 +227,13 @@ const hmiChanges = (() => {
     // one Promise.all each: a loop that awaits one by one never comes back through the bridge
     const mains = await Promise.all(instances.map((n) => n.getMainComponentAsync()));
     const mainOf = new Map(instances.map((n, i) => [n.id, mains[i]]));
-    const wanted = [];
-    for (const n of instances) for (const o of n.overrides) if (o.id !== n.id) wanted.push(o.id);
-    const found = await Promise.all(wanted.map((id) => figma.getNodeByIdAsync(id)));
-    const nodes = new Map(wanted.map((id, i) => [id, found[i]]));
+    // read from the instance itself: thousands of getNodeByIdAsync calls run into Figma's 10 s limit
+    const nodes = new Map();
+    for (const n of instances) {
+      const wanted = new Set(n.overrides.map((o) => o.id));
+      wanted.delete(n.id);
+      if (wanted.size) for (const x of n.findAll((l) => wanted.has(l.id))) nodes.set(x.id, x);
+    }
     const out = new Map();
     for (const [n, parent, index] of list) {
       const main = mainOf.get(n.id);

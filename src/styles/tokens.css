@@ -70,6 +70,7 @@
   --hmi-brand-deep: var(--raw-brand-700);
   --hmi-on-brand: #04121a;
   --hmi-on-brand-deep: var(--raw-navy-100); /* text and icons on brand-deep (buttons, Enter keys, choices): 4.75:1, both themes (DT-96) */
+  --hmi-on-warning: var(--raw-navy-700); /* knob on the amber switch: 5.8:1, both themes (DT-102) */
   --hmi-brand-mark: var(--raw-brand-500); /* teal as a mark: radio dot, progress, "changed" dot */
 
   /* machine / status colours — same hue in both themes (docx §5.2) */

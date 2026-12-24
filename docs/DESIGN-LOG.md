@@ -971,7 +971,7 @@ Change: controls filled with teal now use `brand-deep` (#1a7a71) with light text
 - New token `on-brand-deep` (Figma `colour/on-brand-deep`) for text and icons on that fill.
 - Also changed, so that all of them match: chosen options (user level, log-off, language), the filter on IO-Test, the check mark on Backup, the action pill of a parameter row while pressed.
 - Enter keys and the icon of a selected row were grey (`chrome`) in the edit; they use the same light colour (grey reads 1.1:1 on this teal in light).
-Unchanged: the logo, the switch, and marks without text (radio dot, progress bar, tints) keep their teal.
+Unchanged: the logo, the switch (changed later, DT-102), and marks without text (radio dot, progress bar, tints) keep their teal.
 Where: `styles/tokens.css`, `styles/components.css`, `styles/app.css`, Button, Keyboard, ListRow, Toast, ModalHost and the screens with chosen options; `scripts/figma/serialize-dom.js`
 Status: both
 
@@ -993,3 +993,36 @@ Touch: each chip still reacts on 68 px (an invisible border of 10 px above and b
 Refined in Figma: the row starts at the 16 px page margin like everything below it (DT-91; it was drawn at 24 px), gap 19 → 20 px, layers named.
 Where: `src/ui/screens/service/IoTest.js`
 Status: both for landscape LH; the RH and portrait frames still show the old chips
+
+## DT-99 · Red outline on a field with an error (2026-12-24, sync from Figma)
+
+Source: figma `HMI / 02 Components`, set `Input`, State=error: number and password × portrait, landscape; text × landscape: `card-border` in `colour/status/error`
+Change: the outline of an entry field is red while its message shows, and grey again once the message goes. It applies to every entry field with a message: number, text, password, service code, parameter ID; for the password fields with the message in the heading above, the same (in landscape that heading is hidden and the message is a toast, so the outline stays as the reminder).
+Refined in Figma and app: the outline takes `colour/status-ink/error`, the red of the message, instead of `colour/status/error`. In dark the latter read only 2.3:1 on the bright corner of the page (new user, new format); 3:1 is needed.
+Not taken over: `Kind=password, State=empty, Layout=portrait` was red in Figma as well; set back to grey (chat: "No, make it grey"). Red stands for an error only.
+Where: `src/styles/components.css` (`.field-border`)
+Status: both; `Kind=text, State=error, Layout=portrait` still has the grey outline in Figma
+
+## DT-100 · Failure view: steps start at the left edge (2026-12-24, sync from Figma)
+
+Source: figma, set `ProgressResult`, State=failure, layer `ol`: left padding 24 → 0
+Change: the numbered steps under "What to do next" start in line with that caption, and long steps wrap back to the same edge.
+Where: `src/ui/components/ProgressResult.js` (backup, restore, firmware update)
+Status: both
+
+## DT-101 · Empty quicklink: tighter hint (2026-12-24, sync from Figma)
+
+Source: figma, set `QuicklinkCard`, State=empty × tile, row: letter spacing 2.7 / 1.8 → 1 px
+Change: "Configure in Settings › HMI" is set with 1 px letter spacing instead of the 0.15 em of the caption style. Other captions are unchanged.
+Where: `src/ui/screens/HomeScreen.js` (`renderQuickEmpty`)
+Status: both
+
+## DT-102 · Switch: new knob colours (2026-12-24, sync from Figma)
+
+Source: figma, set `Switch`, On=yes: knob `surface` on amber, `chrome` on teal; chat: "Readable version"
+Change: as drawn, the knob read 2.1:1 on amber in light and about 2:1 on teal in both themes; 3:1 is needed. Built so that both read well:
+- Teal switch (diagnosis recording): darker teal `brand-deep` with a light knob `on-brand-deep`, like the buttons (DT-96); 4.75:1 in both themes. The outline is unchanged.
+- Amber switch (forcing): the dark blue-grey knob drawn for dark, in both themes; 5.8:1. New token `on-warning` (Figma `colour/on-warning`, navy/700).
+- The disabled amber switch follows. The switched-off state is unchanged.
+Where: `src/styles/tokens.css`, `src/styles/components.css`, `scripts/figma/serialize-dom.js`
+Status: both

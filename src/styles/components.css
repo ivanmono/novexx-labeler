@@ -117,6 +117,11 @@
   .field-border {
     background: var(--hmi-control-line);
   }
+  /* red while its message shows: below the field, or in the heading above a password (DT-99) */
+  .field-border:has(+ [data-error]:not(:empty), + * > [data-error]:not(:empty)),
+  [data-pw-heading]:has([data-error]) ~ * .field-border {
+    background: var(--hmi-status-error-ink);
+  }
 
   /* ---- touch feedback: no hover on a touch panel, only pressed ----------- */
   /* embedded performance budget: short, transform/opacity-only transitions, opt-in */
@@ -642,13 +647,16 @@
   }
   .hmi-switch[aria-checked='true'] .hmi-switch__knob {
     transform: translateX(28px);
-    background: var(--hmi-on-brand);
+    background: var(--hmi-on-warning);
   }
 
   /* teal variant for settings switches (diagnosis recording); amber stays for forcing */
   .hmi-switch--brand[aria-checked='true'] .hmi-switch__track {
-    background: var(--hmi-brand);
+    background: var(--hmi-brand-deep);
     box-shadow: inset 0 0 0 2px var(--hmi-brand-mark);
+  }
+  .hmi-switch--brand[aria-checked='true'] .hmi-switch__knob {
+    background: var(--hmi-on-brand-deep);
   }
 
   /* loading placeholder: a turning ring (static under reduced motion) */

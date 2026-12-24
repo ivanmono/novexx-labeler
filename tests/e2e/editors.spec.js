@@ -58,8 +58,12 @@ test.describe('parameter editors (P2-05 … P2-10)', () => {
     await sheet.locator('[data-key="↵"]').click();
     await expect(sheet.locator('[data-error]')).toContainText('between 5 and 2,000 mm');
     await expect(sheet).toBeVisible(); // not closed, not corrected
+    // the outline turns red with the message and back with the next key (DT-99)
+    const ring = () => sheet.locator('.field-border').evaluate((n) => getComputedStyle(n).backgroundColor);
+    expect(await ring()).toBe('rgb(255, 155, 167)');
     await shot(page, testInfo, 'editor-numeric-error');
     await sheet.locator('[data-key="C"]').click();
+    expect(await ring()).not.toBe('rgb(255, 155, 167)');
     for (const k of ['1', '2', '.', '5']) await sheet.locator(`[data-key="${k}"]`).click();
     await sheet.locator('[data-key="↵"]').click();
     await expect(sheet).toHaveCount(0);

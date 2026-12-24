@@ -248,7 +248,7 @@ Refilling the masters dropped the frames' per-row overrides, so the 36 presentat
 
 ## Sync from Figma (the user says "sync")
 
-The designer edits the file by hand; on "sync" the edits are picked up, checked, refined and built into the app. `scripts/figma/changes.js` finds them: it compares the file with a baseline kept in plugin data (`hmi.base`, `hmi.base.<n>`). It covers the `HMI /` and `Icons v1` pages, all variables and styles. One call takes 10–20 s.
+The designer edits the file by hand; on "sync" the edits are picked up, checked, refined and built into the app. `scripts/figma/changes.js` finds them: it compares the file with a baseline kept in plugin data (`hmi.base`, `hmi.base.<n>`). It covers the `HMI /` and `Icons v1` pages, all variables and styles. One call takes 10–30 s.
 
 ```js
 // figma_execute, timeout 120000
@@ -276,6 +276,8 @@ The rest goes through without asking; only the "ask" items wait. Changes stay un
 **After a sync in the other direction (app → Figma)** take a new baseline as well, or the generated changes look like designer edits. Run `diff()` before building, so that open edits are not lost.
 
 **After a rebuild of the `Input` set** repeat DT-94 (centre the label of `action/mode` in the password variants).
+
+**After a rebuild of the `Switch` set** check the knobs of the On=yes variants (DT-102): `colour/on-warning` on amber, `colour/on-brand-deep` on teal. A dark capture binds them to `surface` and `text`, which have the same value in dark only.
 
 After a change to `changes.js`, store it again as plugin data `hmi.changes`: `carrier.mjs <out.png> hmi.changes=scripts/figma/changes.js`, `figma_import_image`, `hmi.read`, `setPluginData`, delete the image layer (tools from P4-09b).
 

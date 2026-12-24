@@ -41,6 +41,7 @@
     'brand-deep',
     'on-brand',
     'on-brand-deep',
+    'on-warning',
     'overlay',
     'brand-mark',
     'control-line',
