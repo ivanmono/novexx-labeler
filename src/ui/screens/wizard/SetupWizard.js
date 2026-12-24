@@ -79,7 +79,7 @@ export function render(ctx, info, opts = {}) {
     const next =
       step.key === 'summary'
         ? `<div class="${cx('grid', !canFinish(run) && 'opacity-40')}">${renderButton({ label: ctx.t('wizard.finish'), action: canFinish(run) ? 'finish' : 'finishBlocked', tone: 'primary', icon: 'check', iconStroke: 3 })}</div>`
-        : `<button type="button" class="pressable h-touch rounded-md bg-brand text-on-brand text-body font-semibold flex items-center justify-center gap-2" data-action="next" data-cmp="Button" data-cmp-props="Tone=primary,Icon=yes"><span>${esc(ctx.t('wizard.next'))}</span>${icon('chevron', { size: 24, stroke: 2 })}</button>`;
+        : `<button type="button" class="pressable h-touch rounded-md bg-brand-deep text-on-brand-deep text-body font-semibold flex items-center justify-center gap-2" data-action="next" data-cmp="Button" data-cmp-props="Tone=primary,Icon=yes"><span>${esc(ctx.t('wizard.next'))}</span>${icon('chevron', { size: 24, stroke: 2 })}</button>`;
     return `<div class="px-4 pt-2 pb-8 land:pb-3 border-t border-line-soft grid grid-cols-3 gap-3" data-wizard-nav>${back}${skip}${next}</div>`;
   };
 

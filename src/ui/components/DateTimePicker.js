@@ -68,7 +68,7 @@ export function renderDateTimePicker(param, value, { error = null } = {}) {
     const atMax = !f.wrap && v >= f.max;
     const text = f.digits === 4 ? String(v) : pad(v);
     return `
-      <div class="flex flex-col items-center gap-1 ${f.digits === 4 ? 'w-[120px]' : 'w-[84px]'}" data-field="${f.key}">
+      <div class="flex flex-col items-center gap-1 ${kind === 'date' ? 'flex-1 min-w-0' : 'w-[84px]'}" data-field="${f.key}">
         <span class="t-caption text-muted">${esc(t(f.label))}</span>
         <button type="button" class="pressable h-touch land:h-[60px] w-full grid place-items-center rounded-md bg-surface-2 text-chrome" data-action="step" data-key="${f.key}" data-dir="1" ${atMax ? 'aria-disabled="true"' : ''} aria-label="${esc(t(f.label))} +1">${icon('chevron', { size: 30, stroke: 3, class: '-rotate-90' })}</button>
         <span class="t-param text-hero font-semibold leading-none py-2 ${cx(error && f.key !== 'y' && kind === 'date' && 'text-status-error-ink')}" data-value="${f.key}">${esc(text)}</span>
@@ -104,8 +104,9 @@ export function openDateTimePicker(ctx, param, { onConfirm, now = () => new Date
   return ctx.sheet.open({
     title: t(param.labelKey),
     wide: true,
-    // steppers on top, Now / Set at the bottom in both orientations (DT-36)
-    body: `<div><div data-picker-host>${renderDateTimePicker(param, value, { error: pickerError(param, value) })}</div>${footer}</div>`,
+    fill: true,
+    // Now / Set at the bottom in both orientations (DT-36), the steppers centred in the space above (DT-97)
+    body: `<div class="flex-1 flex flex-col"><div class="my-auto" data-picker-host>${renderDateTimePicker(param, value, { error: pickerError(param, value) })}</div>${footer}</div>`,
     mount(body, close) {
       const host = body.querySelector('[data-picker-host]');
       const setBtn = body.querySelector('[data-action="set"]');

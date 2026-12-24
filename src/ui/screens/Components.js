@@ -352,7 +352,7 @@ export function render(ctx) {
     renderNumpadKey('7', 'bg-key text-title t-param'),
     renderNumpadKey('C', 'bg-surface-2 text-body-sm'),
     renderNumpadKey('⌫', 'bg-surface-2', icon('back', { size: 24 })),
-    renderNumpadKey('↵', 'bg-brand text-on-brand', icon('check', { size: 32, stroke: 3 })),
+    renderNumpadKey('↵', 'bg-brand-deep text-on-brand-deep', icon('check', { size: 32, stroke: 3 })),
   ].map((h) => `<div class="w-[110px] h-[60px] grid">${h}</div>`);
   const progress = [
     renderProgressBar({ value: 0.45 }),

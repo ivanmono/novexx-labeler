@@ -22,7 +22,7 @@ import { esc, onAction } from '../html.js';
 const COLOR_GROUPS = [
   ['Surfaces', ['bg', 'surface', 'surface-2', 'line', 'line-soft', 'overlay']],
   ['Text', ['text', 'muted', 'faint', 'chrome']],
-  ['Brand', ['brand', 'brand-hi', 'brand-deep', 'on-brand']],
+  ['Brand', ['brand', 'brand-hi', 'brand-deep', 'on-brand', 'on-brand-deep']],
   [
     'Machine status',
     [

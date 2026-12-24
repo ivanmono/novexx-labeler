@@ -83,7 +83,7 @@ export function renderAdmin(ctx, info, opts, rerender) {
         <div class="t-caption text-muted px-1">${esc(ctx.t(`user.${field}`))}</div>
         <div class="flex flex-wrap gap-2" role="radiogroup">${options
           .map(
-            (o) => `<button type="button" role="radio" aria-checked="${o === current}" ${enabled ? '' : 'data-locked="true"'} class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-semibold grid place-items-center', o === current ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text', !enabled && 'opacity-40')}" data-action="${enabled ? 'set' : 'setLocked'}" data-field="${field}" data-value="${o}">${esc(text(o))}</button>`,
+            (o) => `<button type="button" role="radio" aria-checked="${o === current}" ${enabled ? '' : 'data-locked="true"'} class="${cx('pressable min-h-touch-row min-w-[96px] px-4 rounded-md text-body font-semibold grid place-items-center', o === current ? 'bg-brand-deep text-on-brand-deep' : 'bg-surface-2 text-text', !enabled && 'opacity-40')}" data-action="${enabled ? 'set' : 'setLocked'}" data-field="${field}" data-value="${o}">${esc(text(o))}</button>`,
           )
           .join('')}</div>
       </div>`;

@@ -943,3 +943,53 @@ Change: Figtree is the text face again, with its own proportions (no 108 % scali
 The Barlow Condensed version is kept on branch `design/barlow-condensed` (`1c5aae3`).
 Where: `styles/app.css`, `styles/fonts.css`, `styles/tokens.css`, `styles/components.css`, components and screens in `src/ui`
 Status: both
+
+## DT-94 · ABC / 123 label centred in its button (2026-12-24, sync from Figma)
+
+Source: figma `HMI / 02 Components`, set `Input`, `Kind=password` × empty, filled, error × portrait, landscape: layer `action/mode` centred across
+Change: the label stood at the left padding in Figma. The app needed no change: the browser centres it already (measured, both orientations and themes). The offset came from the generator, which does not carry over the centring a browser gives a button's text.
+Where: Figma only; centre it again after a rebuild of the `Input` set
+Status: both
+
+## DT-95 · Lower password field (2026-12-24, sync from Figma)
+
+Source: figma, same six variants, edited by hand after the build of 2026-12-23; confirmed in chat ("Your design exactly")
+Change:
+- The password field is 68 px high in both orientations, like the other entry fields (was 90 px in portrait, 74 px in landscape, border included). The freed space goes above the field where field and keys stand at the bottom.
+- The ABC / 123 button in it is 58 px high (was 68 px) with a 20 px corner radius (was 16 px), so its corners run parallel to the field's.
+- New token `radius/control` = 20 px (`--radius-control`): the field's 24 px less the 4 px gap.
+- A long password starts to shrink a little earlier; 32 characters still show in full.
+Refined in Figma: the 20 px radius is bound to the new token; the landscape button is at least 68 px wide, as in portrait and in the app (it was 65 px).
+Exception, on purpose: the button can be tapped on 58 px = 6.8 mm only, below the 8 mm of docx §3.2 and the 68 px minimum of DT-13. The show / hide button keeps 68 px.
+Where: `src/ui/screens/LoginScreen.js` (`renderPasswordField`; also used by create user, user administration, own password and the setup wizard), `src/styles/tokens.css`, `scripts/figma/serialize-dom.js` (name of the radius)
+Status: both for the component; the screen frames show the new field, but its place on the page is still the old one (22 px too high in portrait)
+
+## DT-96 · Light text on a darker teal (2026-12-24, sync from Figma)
+
+Source: figma, 17 layers in Toast, Modal, ListRow, Button, Key, NumpadKey, ProgressResult: dark text and icons on teal made light; chat: "Darker teal"
+Change: controls filled with teal now use `brand-deep` (#1a7a71) with light text and icons (#eff6ff), the same in both themes; contrast 4.75:1. On the former teal the light text read 2.8:1.
+- New token `on-brand-deep` (Figma `colour/on-brand-deep`) for text and icons on that fill.
+- Also changed, so that all of them match: chosen options (user level, log-off, language), the filter on IO-Test, the check mark on Backup, the action pill of a parameter row while pressed.
+- Enter keys and the icon of a selected row were grey (`chrome`) in the edit; they use the same light colour (grey reads 1.1:1 on this teal in light).
+Unchanged: the logo, the switch, and marks without text (radio dot, progress bar, tints) keep their teal.
+Where: `styles/tokens.css`, `styles/components.css`, `styles/app.css`, Button, Keyboard, ListRow, Toast, ModalHost and the screens with chosen options; `scripts/figma/serialize-dom.js`
+Status: both
+
+## DT-97 · Date picker: columns fill the width, picker centred (2026-12-24, sync from Figma)
+
+Source: figma, set `DateTimePicker`, `Kind=date` × default, error × portrait, landscape; frame `editor / dark / portrait / date-error`
+Change:
+- Day, month and year share the width equally (were 84, 84 and 120 px), so the steppers are 121 px wide in portrait and wider in landscape. The time picker keeps its 84 px columns.
+- The picker stands in the middle between the title bar and the Now / Set buttons (it stood right above the buttons). The time picker follows, so both editors look alike.
+Refined in Figma: the picker in the frame moved 3 px to the exact middle; the component set hugs its variants again (it had empty space below).
+Where: `src/ui/components/DateTimePicker.js`, `src/ui/shell/SheetHost.js` (`fill`)
+Status: both; other frames with the date or time editor keep the old place of the picker
+
+## DT-98 · IO-Test: smaller filter chips (2026-12-24, sync from Figma)
+
+Source: figma, frames `iotest / dark|light / landscape-lh / read-L1|forced-L3`
+Change: the chips All, MIO card and CPU board are 48 px high (were 68 px), 20 px apart (were 8 px), with 16 px at the sides; unselected ones have the card colour, which also makes them visible in light. The list below stays where it was. Same in portrait.
+Touch: each chip still reacts on 68 px (an invisible border of 10 px above and below, 6 px left and right), so the rule of DT-13 holds.
+Refined in Figma: the row starts at the 16 px page margin like everything below it (DT-91; it was drawn at 24 px), gap 19 → 20 px, layers named.
+Where: `src/ui/screens/service/IoTest.js`
+Status: both for landscape LH; the RH and portrait frames still show the old chips

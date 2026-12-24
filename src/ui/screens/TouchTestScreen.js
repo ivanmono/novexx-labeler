@@ -118,7 +118,7 @@ export function mountTouchTest({ onClose }) {
           <div data-tt-last>Last pointer: ${esc(last.type)} · contact ${Math.round(last.w)}×${Math.round(last.h)} px</div>
           ${scaled ? '<div class="text-status-error-ink font-semibold">Not 1:1 with the 800 × 480 panel (expected viewport 480×800 or 800×480 at DPR 1): the browser scales CSS pixels, so everything renders smaller or larger than designed. Fine on a desktop browser; on the device, check the browser zoom / scale factor.</div>' : ''}
         </div>
-        <button type="button" class="${BIG} bg-brand text-on-brand text-left" data-tt="accuracy">Accuracy<span class="block text-label font-normal">${9 * PASSES} crosshairs over the whole panel: is the touch mapped correctly?</span></button>
+        <button type="button" class="${BIG} bg-brand-deep text-on-brand-deep text-left" data-tt="accuracy">Accuracy<span class="block text-label font-normal">${9 * PASSES} crosshairs over the whole panel: is the touch mapped correctly?</span></button>
         <button type="button" class="${BIG} bg-surface-2 text-left" data-tt="sizes">Sizes<span class="block text-label font-normal text-muted">${SIZES_MM.length * SIZE_TRIALS} buttons from 5 to 12 mm: which size is hit reliably?</span></button>
         <button type="button" class="${BIG} bg-surface-2 text-left" data-tt="draw">Draw<span class="block text-label font-normal text-muted">Raw touch points over a 10 mm grid</span></button>
         ${acc ? `<div class="text-label"><b>Last accuracy:</b> ${accuracyLine(acc)}</div>` : ''}
@@ -228,7 +228,7 @@ export function mountTouchTest({ onClose }) {
           <div class="text-title font-semibold">${samples.length + 1} / ${queue.length}</div>
           <div class="text-body text-muted">Tap the button</div>
         </div>
-        <button type="button" class="absolute rounded-sm bg-brand text-on-brand text-label font-semibold pressable" style="left:${cx - px / 2}px;top:${cy - px / 2}px;width:${px}px;height:${px}px" data-tt-button="${mm}">${mm}</button>`,
+        <button type="button" class="absolute rounded-sm bg-brand-deep text-on-brand-deep text-label font-semibold pressable" style="left:${cx - px / 2}px;top:${cy - px / 2}px;width:${px}px;height:${px}px" data-tt-button="${mm}">${mm}</button>`,
         {
           down(e) {
             const r = layer.querySelector('[data-tt-button]').getBoundingClientRect();
@@ -281,7 +281,7 @@ export function mountTouchTest({ onClose }) {
       <div class="absolute inset-0 overflow-auto flex flex-col gap-3 p-5">
         ${body}
         <div class="flex flex-wrap gap-3 mt-auto pt-2">
-          <button type="button" class="${BIG} bg-brand text-on-brand" data-tt="again">Again</button>
+          <button type="button" class="${BIG} bg-brand-deep text-on-brand-deep" data-tt="again">Again</button>
           <button type="button" class="${BIG} bg-surface-2" data-tt="copy">Copy JSON</button>
           <button type="button" class="${BIG} bg-surface-2" data-tt="back">Back</button>
         </div>

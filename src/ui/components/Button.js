@@ -8,7 +8,7 @@ import { esc, cx } from '../html.js';
 
 const TONE = {
   secondary: 'btn-secondary bg-surface-2',
-  primary: 'bg-brand text-on-brand',
+  primary: 'bg-brand-deep text-on-brand-deep',
   danger: 'bg-status-error-fill text-white',
 };
 

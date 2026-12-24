@@ -158,8 +158,8 @@
   .param-row:active .param-action,
   .param-row[data-pressed='true'] .param-action,
   .param-row[data-armed='true'] .param-action {
-    background: var(--hmi-brand);
-    color: var(--hmi-on-brand);
+    background: var(--hmi-brand-deep);
+    color: var(--hmi-on-brand-deep);
   }
 
   /* running: a soft, steady glow under the circling light (DT-89, start-light.css). Warning / alarm:

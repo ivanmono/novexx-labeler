@@ -18,11 +18,12 @@ export function renderPasswordField({ value = ' ', error = null, shown = false, 
   return `
     <div class="password-field" data-cmp="Input" data-cmp-props="Kind=password,State=${state}">
       <div class="card-border field-border">
-        <div class="flex items-center gap-1 pl-4 pr-1 h-touch land:h-[72px]">
+        <div class="flex items-center gap-1 pl-4 pr-1 h-[66px]">
           <!-- up to 32 characters: two lines, then smaller, so the last one typed is always in sight (DT-92) -->
-          <span class="flex-1 min-w-0 t-param text-title leading-[1.2] ${value.length > 16 ? 'tracking-normal' : 'tracking-[0.3em]'} [overflow-wrap:anywhere] max-h-[68px] overflow-hidden" data-fit="14" data-field aria-label="${esc(t('login.password'))}">${esc(value)}</span>
+          <span class="flex-1 min-w-0 t-param text-title leading-[1.2] ${value.length > 16 ? 'tracking-normal' : 'tracking-[0.3em]'} [overflow-wrap:anywhere] max-h-[62px] overflow-hidden" data-fit="14" data-field aria-label="${esc(t('login.password'))}">${esc(value)}</span>
           <button type="button" class="pressable size-touch-row grid place-items-center rounded-md text-chrome" data-action="toggleShow" aria-label="${esc(t(shown ? 'login.hide' : 'login.show'))}" data-show>${icon(shown ? 'listeye' : 'lock', { size: 26 })}</button>
-          <button type="button" class="pressable h-touch-row min-w-touch-row px-3 rounded-md bg-surface-2 text-label font-semibold" data-action="mode" data-mode>${esc(modeLabel)}</button>
+          <!-- 58 px high on purpose, below the 68 px touch minimum (DT-95) -->
+          <button type="button" class="pressable h-[58px] min-w-touch-row px-3 rounded-control bg-surface-2 text-label font-semibold" data-action="mode" data-mode>${esc(modeLabel)}</button>
         </div>
       </div>
       ${errorLine ? `<div class="text-label text-status-error-ink font-semibold min-h-6 mt-1 mb-1 px-1" data-error aria-live="polite">${esc(error ?? '')}</div>` : ''}

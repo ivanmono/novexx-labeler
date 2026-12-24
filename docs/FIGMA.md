@@ -103,7 +103,7 @@ Components are generated from the same markup as the screens, so a screen frame 
   A builder change is applied to the stored copy with the same string replace on both sides and verified with a
   checksum, or re-stored whole.
 
-Figma → code: `get_variable_defs` + `get_design_context` on `HMI /` pages are diffed against the last sync; token or variant changes are ported to `tokens.css` / the component module and logged as `DT-nn` in `docs/DESIGN-LOG.md`.
+Figma → code: see "Sync from Figma" below.
 
 Priority order: portrait dark complete first, then light, then landscape. Roughly 54 screens × 6 variants ≈ 324 frames, created in batches per area.
 
@@ -245,6 +245,39 @@ Refilling the masters dropped the frames' per-row overrides, so the 36 presentat
 - **Rebuild without a payload:** each frame keeps its packed source in `hmi.src`. After a builder or component change, `hmi.rebuild` builds the frames of a page again (55 in 10–40 s). The 32 Portrait frames were built before that and have no source yet.
 - **Helpers in the file** (plugin data on the root): `bridge-helpers.js` lists them. The dictionary `pack-dict.json` must not change while frames use it.
 - **Builder** (length 45395, checksum 1355575510, same in Figma): waits are batched (one `Promise.all` for fonts and icon masters, text styles at the end), which is why a frame takes less than a second instead of minutes. Linear gradients keep their CSS angle on non-square layers (before, card edges came out too dark). Also new: a leading text run (`lead`), texts the screen hides, line breaks for long parameter values (a maximum width cannot be changed on an instance).
+
+## Sync from Figma (the user says "sync")
+
+The designer edits the file by hand; on "sync" the edits are picked up, checked, refined and built into the app. `scripts/figma/changes.js` finds them: it compares the file with a baseline kept in plugin data (`hmi.base`, `hmi.base.<n>`). It covers the `HMI /` and `Icons v1` pages, all variables and styles. One call takes 10–20 s.
+
+```js
+// figma_execute, timeout 120000
+const c = new Function(figma.root.getPluginData('hmi.changes') + '\nreturn hmiChanges;')();
+return await c.diff(); // { page: 'Portrait', offset: 80 } narrows or pages a long list
+```
+
+1. **Pick up:** `diff()`, then screenshots of the changed layers. A copy such as `… - tweak` goes through `compare(<original id>, <copy id>)`. An instance shows only its own overrides; the edit of a component is one entry on the component.
+2. **Check:**
+   - Colours, radii and type use a variable or an `HMI/*` style. (Nearly) the same value as a token: bind it. A clearly new value: ask.
+   - Spacing on the 4 px scale: snap within 1–2 px, otherwise ask.
+   - Colours work in Dark and Light; contrast 4.5:1 for text, 3:1 for controls.
+   - Touch targets 88 / 68 px: report, never shrink silently.
+   - Instances not detached, variants still in their set, icons from the 24 px set.
+   - An edit on one screen that belongs in the component: treat it as a component change when it fits all uses, otherwise ask.
+   - A conflict with the requirements docx: ask (docx wins).
+3. **Refine in Figma:** only layers the designer changed, only bindings and small snaps. Never the pages Presentation#1, Icons, Icon rules, Icons v1. Never rebuild a frame that holds unsynced edits (`hmi.run`, `hmi.rebuild` replace it).
+4. **Implement:** variable or style → `tokens.css` (both themes); component → its module by `data-cmp`, or `components.css`; screen → `src/ui/screens`; icon → "Icon export"; text → `src/data/i18n` (English and German). Other `src/data/*.json` only through `overrides.json`.
+5. **Record:** one `DT-nn` per change in `docs/DESIGN-LOG.md`, with what was refined.
+6. **Verify:** `npm run check`, `npm run build`, the Playwright specs of the touched screens plus contrast, alignment and layout audit; all of `npm run test:e2e` when a token or shared component changed. Compare Figma and app in both orientations and themes.
+7. **New baseline:** `c.baseline({ note: 'DT-nn', keep: ['<id>', …] })`. `keep` lists the layers that wait for an answer; they are reported again next time. Run `diff()` right before: anything new since step 1 is an edit made meanwhile and goes into `keep` too.
+
+The rest goes through without asking; only the "ask" items wait. Changes stay uncommitted in the main folder until the user asks for a commit.
+
+**After a sync in the other direction (app → Figma)** take a new baseline as well, or the generated changes look like designer edits. Run `diff()` before building, so that open edits are not lost.
+
+**After a rebuild of the `Input` set** repeat DT-94 (centre the label of `action/mode` in the password variants).
+
+After a change to `changes.js`, store it again as plugin data `hmi.changes`: `carrier.mjs <out.png> hmi.changes=scripts/figma/changes.js`, `figma_import_image`, `hmi.read`, `setPluginData`, delete the image layer (tools from P4-09b).
 
 ## Icon export
 

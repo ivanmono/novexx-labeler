@@ -16,6 +16,7 @@ export function renderSheet({
   closeLabel,
   wide = false,
   page = false,
+  fill = false, // page: the body takes the full height and places its parts itself
   branch = '',
 }) {
   if (page)
@@ -27,7 +28,7 @@ export function renderSheet({
     </header>
     <section class="sheet__panel flex-1 min-h-0" role="dialog" aria-modal="true" aria-label="${esc(title ?? '')}" data-cmp="Sheet" data-cmp-props="State=page"${wide ? ' data-wide' : ''}>
       <div class="sheet__body flex-1 min-h-0 scroll-y p-4 pb-7 land:pb-4 flex flex-col" data-sheet-body data-cmp-slot="body">
-        <div class="${wide ? 'mt-auto' : ''}">${body}</div>
+        <div class="${fill ? 'flex-1 flex flex-col' : wide ? 'mt-auto' : ''}">${body}</div>
       </div>
     </section>
   </div>`;

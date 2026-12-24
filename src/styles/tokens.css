@@ -69,6 +69,7 @@
   --hmi-brand-hi: var(--raw-brand-300);
   --hmi-brand-deep: var(--raw-brand-700);
   --hmi-on-brand: #04121a;
+  --hmi-on-brand-deep: var(--raw-navy-100); /* text and icons on brand-deep (buttons, Enter keys, choices): 4.75:1, both themes (DT-96) */
   --hmi-brand-mark: var(--raw-brand-500); /* teal as a mark: radio dot, progress, "changed" dot */
 
   /* machine / status colours — same hue in both themes (docx §5.2) */
@@ -287,6 +288,7 @@
   --color-brand-hi: var(--hmi-brand-hi);
   --color-brand-deep: var(--hmi-brand-deep);
   --color-on-brand: var(--hmi-on-brand);
+  --color-on-brand-deep: var(--hmi-on-brand-deep);
   --color-overlay: var(--hmi-overlay);
   --color-brand-mark: var(--hmi-brand-mark);
   --color-control: var(--hmi-control-line);
@@ -352,6 +354,7 @@
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 16px;
+  --radius-control: 20px; /* control inside a card-radius field: 24 less the 4 px gap (DT-95) */
   --radius-card: 24px;
   --radius-card-inner: 24px; /* same as the border so inner surface and gradient ring read as one shape (DT-05) */
   --radius-pill: 9999px;

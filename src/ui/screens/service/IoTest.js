@@ -55,10 +55,11 @@ export function render(ctx, { arg }) {
     shapeAtRender = [ctx.level, ...forcedPins().map((p) => p.pin)].join('|');
     const canForce = canActNode(node, ctx.level);
     const shown = filter === 'all' ? groups : groups.filter((g) => g.id === filter);
+    // 48 px chips; the ::before widens the touch area to 68 px (DT-98)
     const chips = [{ id: 'all', name: ctx.t('io.all') }, ...groups]
       .map(
         (g) =>
-          `<button type="button" class="${cx('pressable shrink-0 h-touch-row px-5 rounded-pill text-label font-semibold', g.id === filter ? 'bg-brand text-on-brand' : 'bg-surface-2 text-text')}" data-action="filter" data-id="${esc(g.id)}" ${g.id === filter ? 'aria-pressed="true"' : ''}>${esc(g.name)}</button>`,
+          `<button type="button" class="${cx("pressable relative shrink-0 h-12 px-4 rounded-card text-label font-semibold before:absolute before:-inset-x-1.5 before:-inset-y-2.5 before:content-['']", g.id === filter ? 'bg-brand-deep text-on-brand-deep' : 'bg-surface text-text')}" data-action="filter" data-id="${esc(g.id)}" ${g.id === filter ? 'aria-pressed="true"' : ''}>${esc(g.name)}</button>`,
       )
       .join('');
     const list = shown
@@ -76,7 +77,7 @@ export function render(ctx, { arg }) {
       : `<div class="flex items-center gap-2 text-label text-muted px-1" data-io-readonly>${icon('lock', { size: 24, class: 'shrink-0' })}<span>${esc(ctx.t('io.readOnly'))}</span></div>`;
     return `
       <div class="flex-1 min-h-0 flex flex-col" data-io-test>
-        <div class="flex gap-2 px-4 pt-4 overflow-x-auto scroll-y" role="tablist" data-io-filter>${chips}</div>
+        <div class="flex gap-5 px-4 pt-6 pb-3 overflow-x-auto scroll-y" role="tablist" data-io-filter>${chips}</div>
         <div class="scroll-hint flex-1 min-h-0">
           <div class="scroll-y h-full px-4 pt-1" data-scroll>
             <div class="flex items-center gap-2 t-caption text-muted px-1 pt-2"><span class="status-dot size-2.5 rounded-pill bg-status-run" aria-hidden="true"></span>${esc(ctx.t('io.live'))}</div>

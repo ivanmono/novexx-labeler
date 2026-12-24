@@ -46,7 +46,7 @@ export function renderListRow(row) {
   const selected = state === 'selected';
   const disabled = state === 'disabled';
   const lead = iconName
-    ? `<span class="${cx('grid place-items-center size-11 rounded-md shrink-0', selected ? 'bg-brand text-on-brand' : 'bg-surface-2 text-chrome')}">${icon(iconName, { size: 28 })}</span>`
+    ? `<span class="${cx('grid place-items-center size-11 rounded-md shrink-0', selected ? 'bg-brand-deep text-on-brand-deep' : 'bg-surface-2 text-chrome')}">${icon(iconName, { size: 28 })}</span>`
     : '';
   const trail =
     kind === 'select'
