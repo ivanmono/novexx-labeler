@@ -38,21 +38,49 @@ export function saveSnapshot(state) {
   }
 }
 
-/** Debounced auto-save wired to the store. Returns a stop function. */
-export function autoSave(store, delay = 300) {
+let stopActive = null;
+
+/**
+ * Auto-save wired to the store. Returns a stop function. A change is saved after `delay`; values the
+ * running machine counts up (written with `{ source: 'live' }`) at most every `liveDelay`, because each
+ * save writes the whole snapshot to the device's flash (P4-06). Leaving the page saves what is open.
+ */
+export function autoSave(store, delay = 300, liveDelay = 30_000) {
   let timer = null;
+  let liveTimer = null;
+  const clear = () => {
+    clearTimeout(timer);
+    clearTimeout(liveTimer);
+    timer = liveTimer = null;
+  };
+  const save = () => {
+    clear();
+    saveSnapshot(store.state);
+  };
   const schedule = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => saveSnapshot(store.state), delay);
+    timer = setTimeout(save, delay);
   };
-  const unsubs = PERSISTED.map((slice) => store.subscribe((s) => s[slice], schedule));
-  return () => {
-    clearTimeout(timer);
+  const scheduleLive = () => {
+    liveTimer ??= setTimeout(save, liveDelay);
+  };
+  const flush = () => (timer || liveTimer) && save();
+  const unsubs = PERSISTED.filter((slice) => slice !== 'params').map((slice) => store.subscribe((s) => s[slice], schedule));
+  unsubs.push(store.onAnyParam((_id, _value, _prev, meta) => (meta?.source === 'live' ? scheduleLive() : schedule())));
+  globalThis.addEventListener?.('pagehide', flush);
+  const stop = () => {
+    clear();
     unsubs.forEach((u) => u());
+    globalThis.removeEventListener?.('pagehide', flush);
+    if (stopActive === stop) stopActive = null;
   };
+  stopActive = stop;
+  return stop;
 }
 
+/** Forget everything. Auto-save stops too, or leaving the page would write the old data back. */
 export function factoryReset() {
+  stopActive?.();
   try {
     storage?.removeItem(KEY);
   } catch {

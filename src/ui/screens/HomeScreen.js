@@ -50,7 +50,7 @@ export function renderQuickEmpty(ctx, { landscape = isLandscape() } = {}) {
 }
 
 /** Start / pause control (Figma StartButton · Machine=ready|run|pause|warning|alarm × Locked=yes|no). */
-export function renderStartButton(ctx, machine, level) {
+export function renderStartButton(ctx, machine, level, opts) {
   const st = statusOf(machine);
   const running = machine.state === 'run';
   // running, warning and alarm glow: drawn by .home__run[data-pulse]; warning and alarm pulse (DT-46)
@@ -76,7 +76,7 @@ export function renderStartButton(ctx, machine, level) {
   const button = `<button type="button" class="home__run pressable shrink-0 grid place-items-center rounded-pill size-36 card-border card-border--strong" data-action="toggle" aria-label="${esc(ctx.t(running ? 'home.pause' : 'home.start'))}" ${disabled ? 'aria-disabled="true"' : ''} ${pulse ? `data-pulse="${pulse}"` : ''}>
             <span class="home__face grid place-items-center rounded-pill size-full ${tone}">${START_SPILL}${icon(running ? 'pause' : 'play', { size: 64 })}</span>
           </button>`;
-  return renderStartLight(button, light, `data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}"`);
+  return renderStartLight(button, light, `data-cmp="StartButton" data-cmp-props="Machine=${machineKey},Locked=${locked ? 'yes' : 'no'}"`, opts);
 }
 
 /** Machine-state pill under the start control (Figma StatePill · State). */
@@ -94,7 +94,7 @@ export function render(ctx) {
       return p ? renderQuickCard(ctx, p, { tight }) : renderQuickEmpty(ctx);
     }).join('');
 
-  const draw = () => {
+  const draw = (opts) => {
     const m = ctx.store.get('machine');
     const st = statusOf(m);
     const name = ctx.store.getParam(600) ?? '';
@@ -112,7 +112,7 @@ export function render(ctx) {
         </div>
         <div class="home__center flex-1 min-h-0 flex flex-col items-center justify-center gap-6 land:gap-2 py-2 land:py-4 land:col-start-1 land:row-start-1 land:row-span-2">
           <div class="hidden land:block land:mb-auto">${renderLogo(ctx, { size: 140, variant: 'word' })}</div>
-          ${renderStartButton(ctx, m, ctx.level)}
+          ${renderStartButton(ctx, m, ctx.level, opts)}
           ${renderStatePill(ctx, st)}
           ${ctx.level < 1 ? `<div class="text-body-sm text-muted text-center px-4">${icon('lock', { size: 20, class: 'inline-block align-[-3px] mr-1' })}${esc(ctx.t('home.loginToOperate'))}</div>` : ''}
           ${machineData('hidden land:flex land:mt-auto items-center text-center')}
@@ -222,7 +222,7 @@ export function render(ctx) {
         const wasOpen = !!overlay;
         closeOverlay();
         // patched in place, so the start button's light keeps its position (DT-89)
-        morph(el.querySelector('[data-home]'), parse(draw()));
+        morph(el.querySelector('[data-home]'), parse(draw({ shapes: false })));
         fitAll(el);
         if (
           wasOpen &&

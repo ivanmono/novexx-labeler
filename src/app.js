@@ -7,7 +7,6 @@
 import paramsJson from './data/params.json';
 import optionsJson from './data/options.json';
 import treeJson from './data/menu-tree.json';
-import masksJson from './data/masks.json';
 import machineSeed from './data/seed/machine.json';
 import usersSeed from './data/seed/users.json';
 import formatsSeed from './data/seed/formats.json';
@@ -45,7 +44,7 @@ export async function boot(root, { skipBoot = false } = {}) {
     nodesById.set(n.id, n);
     n.children?.forEach(walk);
   })(treeJson);
-  const data = { params: paramsJson, paramsById, options: optionsJson, optionsById: new Map(optionsJson.map((o) => [o.id, o])), tree: treeJson, nodesById, masks: masksJson, machine: machineSeed };
+  const data = { params: paramsJson, paramsById, options: optionsJson, optionsById: new Map(optionsJson.map((o) => [o.id, o])), tree: treeJson, nodesById, machine: machineSeed };
 
   // ---- store ---------------------------------------------------------------
   const initialParams = Object.fromEntries(paramsJson.map((p) => [String(p.id), p.value ?? p.default ?? null]));

@@ -9,6 +9,7 @@ npm run dev            # Vite on http://127.0.0.1:5173 (styleguide at #/stylegui
 npm run build          # production build → dist/ (relative base, works from file://)
 npm test               # Vitest unit tests (tests/unit)
 npm run test:e2e       # Playwright flows + screenshots (projects: portrait 480×800, landscape 800×480)
+npm run test:perf      # performance of the production build, ~75 s, see docs/PERFORMANCE.md
 npm run data:sync      # regenerate src/data/*.json from docs/sources + overrides.json
 npm run data:validate  # fail on data problems (run after data:sync)
 npm run icons:sprite   # normalise src/assets/icons/*.svg and rebuild sprite.svg

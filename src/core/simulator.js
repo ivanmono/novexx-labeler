@@ -85,6 +85,9 @@ const COUNTER_IDS = {
   missing: 708,
 };
 
+/** Marks values the machine itself keeps changing, so that they are saved less often (persist.js). */
+const LIVE = { source: 'live' };
+
 /** A forced output goes back to normal after this long (docx §8.5 "reset after a timeout"). */
 export const FORCE_TIMEOUT_MS = 60_000;
 
@@ -365,7 +368,7 @@ export function createSimulator(store, { machine, now = () => Date.now(), interv
     },
 
     _dispense() {
-      const inc = (id, by = 1) => store.setParam(id, Number(store.getParam(id) ?? 0) + by);
+      const inc = (id, by = 1) => store.setParam(id, Number(store.getParam(id) ?? 0) + by, LIVE);
       const labelLen = Number(store.getParam(117) ?? 100);
       inc(COUNTER_IDS.totalLabels);
       inc(COUNTER_IDS.labelsDispensed);
@@ -385,7 +388,7 @@ export function createSimulator(store, { machine, now = () => Date.now(), interv
       tick++;
       const cur = m();
       if (!cur.booted) return;
-      const inc = (id, by = 1) => store.setParam(id, Number(store.getParam(id) ?? 0) + by);
+      const inc = (id, by = 1) => store.setParam(id, Number(store.getParam(id) ?? 0) + by, LIVE);
 
       // time counters (minutes stored as fractional minutes)
       inc(COUNTER_IDS.opTime, 1 / 60);
@@ -406,7 +409,7 @@ export function createSimulator(store, { machine, now = () => Date.now(), interv
       const ppr = Number(store.getParam(125) ?? 500);
       const dia = Number(store.getParam(124) ?? 36);
       const hz = mmin > 0 ? Math.round(((mmin * 1000) / 60 / (Math.PI * dia)) * ppr) : 0;
-      store.setParam(730, Number(mmin.toFixed(2)));
+      store.setParam(730, Number(mmin.toFixed(2)), LIVE);
 
       // dispensing while running: one label per cycle depending on speed and label length
       if (running) {
@@ -416,7 +419,7 @@ export function createSimulator(store, { machine, now = () => Date.now(), interv
         for (let i = 0; i < n; i++) sim._dispense();
         // roll diameter shrinks slowly
         const d = Number(store.getParam(141) ?? 300);
-        if (d > 80) store.setParam(141, Number((d - 0.05).toFixed(2)));
+        if (d > 80) store.setParam(141, Number((d - 0.05).toFixed(2)), LIVE);
       }
 
       // IO inputs flicker to look alive; outputs follow state unless forced

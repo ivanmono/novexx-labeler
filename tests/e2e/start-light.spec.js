@@ -37,6 +37,22 @@ test('the light circles while running, stops where it is on pause and goes on fr
   await expect.poll(async () => (await lights(page))[0].at).toBeGreaterThan(stopped.at);
 });
 
+test('running: only the light moves, in 30 steps per second (DT-103)', async ({ page }) => {
+  await open(page, 'home', { level: 2 });
+  await state(page, 'run');
+  await expect(page.locator('.start-stage')).toHaveAttribute('data-light', 'run');
+  const moving = await page.evaluate(() =>
+    document
+      .querySelector('.hmi')
+      .getAnimations({ subtree: true })
+      .filter((a) => a.animationName && a.playState === 'running')
+      .map(
+        (a) => `${a.animationName} ${getComputedStyle(a.effect.target).animationTimingFunction}`,
+      ),
+  );
+  expect(moving).toEqual(['start-orbit steps(120)', 'start-orbit steps(120)']);
+});
+
 test('warning and alarm: no circling light, the ring pulses with the glow', async ({ page }) => {
   await open(page, 'home', { level: 2 });
   for (const [s, ms] of [
